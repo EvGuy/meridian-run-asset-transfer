@@ -34,18 +34,47 @@ export function checkFeed(item) {
   return null;
 }
 
-export const dayNumber = (worldTime, offset = 0) => Math.floor(worldTime / 86400) + offset;
+/** The three ways to win an item back change with whoever is awake. */
+export const CHALLENGES = {
+  berty: [
+    { id: "prf", label: "Performance", skill: "prf" },
+    { id: "ath", label: "Athletics", skill: "ath" },
+    { id: "con", label: "Eat the treat (Con save)", save: "con" }
+  ],
+  dowager: [
+    { id: "per", label: "Persuasion", skill: "per" },
+    { id: "his", label: "History", skill: "his" },
+    { id: "dec", label: "Deception", skill: "dec" }
+  ],
+  hinge: [
+    { id: "slt", label: "Sleight of Hand", skill: "slt" },
+    { id: "ste", label: "Stealth", skill: "ste" },
+    { id: "itm", label: "Intimidation", skill: "itm" }
+  ]
+};
 
-export function canPersuade(held, day) {
+export const findChallenge = (voice, id) => CHALLENGES[voice]?.find((c) => c.id === id) ?? null;
+
+/** Berty's d6. */
+export const TREATS = [
+  "A pickled egg older than anyone in the party.",
+  "Wedding cake with a boot print in it.",
+  "A big swig from an unlabeled jug.",
+  "A sausage, still warm, though nobody knows why.",
+  "Cheese wearing a fine coat of sock fuzz.",
+  "A half-sucked lozenge from \"somebody's grandmother.\""
+];
+
+export function canPersuade(held, rest) {
   if (!held) return "He isn't holding that one.";
-  if (held.lastTry === day) return "You've had your one try for this item today.";
+  if (held.lastTry === rest) return "That item has had its one try. Wait for a long rest.";
   return null;
 }
 
-/** Result of one attempt. The third failed day releases the item anyway. */
-export function resolveAttempt(held, { total, dc, day }) {
+/** Result of one attempt. The third failed attempt releases the item anyway. */
+export function resolveAttempt(held, { total, dc, rest }) {
   if (total >= dc) return { released: true, pity: false, held: null };
   const fails = (held.fails ?? 0) + 1;
   if (fails >= PITY_AT) return { released: true, pity: true, held: null };
-  return { released: false, pity: false, held: { fails, lastTry: day } };
+  return { released: false, pity: false, held: { fails, lastTry: rest } };
 }

@@ -1,6 +1,16 @@
-/* Layout only. */
-.mbt { overflow-y: auto; }
+/* Layout only. Portrait on top, the working part underneath. */
+.meridian-bertrude-window .window-content { display: flex; flex-direction: column; overflow: hidden; }
+.mbt-top { flex: 0 0 auto; text-align: center; }
+.mbt-top p { margin: 2px 0; }
+.mbt-face { display: block; width: 100%; height: auto; padding: 0; border: 0; background: none; cursor: pointer; }
+.mbt-face:hover { background: none; }
+.mbt-face img { display: block; width: 100%; max-height: 300px; object-fit: contain; border: 0; margin: 0 auto; }
+.mbt-name { font-weight: bold; }
+.mbt-line { font-style: italic; }
+.mbt-bottom { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 .mbt-row { display: flex; gap: 8px; align-items: center; margin: 4px 0; }
 .mbt-row span { flex: 1; overflow-wrap: anywhere; }
 .mbt-row button { width: auto; flex: 0 0 auto; }
-.mbt-line { font-style: italic; }
+.mbt-held { margin: 6px 0; overflow-wrap: anywhere; }
+.mbt-tries { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.mbt-tries button { flex: 1 1 140px; width: auto; height: auto; min-height: 30px; white-space: normal; }
