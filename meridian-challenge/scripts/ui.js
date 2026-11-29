@@ -222,6 +222,9 @@ async function handle(act, n) {
   }
 }
 
+/** The race opens wide for its two pages, but never larger than the screen. */
+const raceSize = () => ({ width: Math.min(1500, window.innerWidth - 40), height: Math.min(920, window.innerHeight - 60) });
+
 /** socketlib "sync" handler: runs on every client. */
 export function onSync(view) {
   if (view?.closed) {
@@ -231,7 +234,7 @@ export function onSync(view) {
     return;
   }
   state.view = view;
-  if (!state.window) state.window = new ChallengeWindow();
+  if (!state.window) state.window = new ChallengeWindow(view.kind === "race" ? { position: raceSize() } : {});
   state.window.render({ force: true });
 }
 

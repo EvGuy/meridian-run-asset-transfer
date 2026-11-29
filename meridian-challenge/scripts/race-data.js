@@ -1,5 +1,5 @@
 /** Catch the Boggle. Table text mirrors Session 02-01. Only player-safe text and rule numbers live here. */
-const img = (name) => `modules/meridian-challenge/assets/scenes/boggle-${name}.png`;
+const img = (name) => `modules/meridian-challenge/assets/scenes/boggle-${name}.webp`;
 
 export const CATCH_THE_BOGGLE = {
   id: "catch-the-boggle",
@@ -44,8 +44,8 @@ export const CATCH_THE_BOGGLE = {
   ],
   finalLoss: "The catch takes everything he has left. Only the ribbon survives.",
   endings: {
-    player: { image: img("win"), text: "Pudding is held high with only his ribbon and a well-placed pie, still complaining. \"I had a cramp.\"" },
-    rival: { image: img("maud"), title: "Granny Maud wins!", text: "Granny holds out her jar. Pudding, down to his ribbon, sighs and climbs in. \"Hello, Maud.\"" }
+    player: { image: img("win"), text: "The hedge wizard raises Pudding's arm like a prizefighter's. Pudding scowls, down to his ribbon and a borrowed floppy hat held out in front. \"I had a cramp.\"" },
+    rival: { image: img("maud"), title: "Granny Maud wins!", text: "Granny calmly takes Pudding by one long ear and leads him away, bundled in her shawl with his ribbon pinned to it. He sighs. \"Hello, Maud.\"" }
   }
 };
 
