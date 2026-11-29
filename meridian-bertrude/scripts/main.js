@@ -11,6 +11,8 @@ const artFor = (v) => chest()?.getFlag(MOD, "art")?.[v] ?? null;
 
 async function say(kind, extra = "", whisper = null) {
   const l = line(voice(), kind);
+  // While he's hidden, only the GM hears him.
+  if (!revealed()) whisper = game.users.filter((u) => u.isGM).map((u) => u.id);
   if (game.user.isGM) await game.settings.set(MOD, "lineKind", kind);
   await ChatMessage.create({ speaker: { alias: l.speaker }, content: `<p><em>${esc(l.text)}</em></p>${extra}`,
     ...(whisper ? { whisper } : {}) });
@@ -33,8 +35,7 @@ async function longRest() {
   await game.settings.set(MOD, "rest", get("rest") + 1);
   await game.settings.set(MOD, "voice", nextVoice(voice()));
   await wear();
-  // While he's hidden, only the GM hears who woke up.
-  await say("greet", "", revealed() ? null : game.users.filter((u) => u.isGM).map((u) => u.id));
+  await say("greet");
 }
 
 /* ---------- Actions: always run on the active GM, one at a time ---------- */
@@ -232,14 +233,14 @@ function makeClass() {
   };
 }
 
-let Window, greeted = null;
+let Window;
 async function open() {
   if (!chest()) return ui.notifications.warn("No actor is set up as Bertrude yet.");
   if (!game.user.isGM && !revealed()) return;
   Window ??= makeClass();
   win ??= new Window();
+  // Opening never posts to chat; the window already shows his line.
   await win.render({ force: true });
-  if (greeted !== get("rest")) { greeted = get("rest"); await say("greet"); }
 }
 
 Hooks.once("init", () => {

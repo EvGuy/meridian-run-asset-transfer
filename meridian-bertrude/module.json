@@ -2,7 +2,7 @@
   "id": "meridian-bertrude",
   "title": "Meridian Bertrude",
   "description": "Bertrude the mimic chest: party storage, Taste Test, three personalities that change on a long rest, and winning items back.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
