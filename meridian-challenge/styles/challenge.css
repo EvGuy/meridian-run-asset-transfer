@@ -188,4 +188,5 @@
 
 /* Cover page: one line of script across the whole parchment. */
 .mc-cover .mc-card-in { container-type: size; align-items: center; justify-content: center; }
-.mc-cover-title { font-family: "MC Great Vibes", "Snell Roundhand", cursive; font-size: min(14cqw, 34cqh); line-height: 1.3; color: #5a1c1c; text-align: center; white-space: nowrap; text-shadow: 0 1px 0 rgba(255,240,200,.5); animation: mc-fadein 1s ease both; }
+.mc-cover-title { display: flex; flex-direction: column; align-items: center; font-family: "MC Great Vibes", "Snell Roundhand", cursive; font-size: min(19cqw, 33cqh); line-height: 1.12; color: #5a1c1c; text-align: center; white-space: nowrap; -webkit-text-stroke: .016em currentColor; paint-order: stroke fill; text-shadow: 0 .012em 0 rgba(255,240,200,.55); animation: mc-fadein 1s ease both; }
+.mc-cover-title span { display: block; padding: 0 .15em; }
