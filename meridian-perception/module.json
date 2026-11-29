@@ -14,5 +14,5 @@
   },
   "documentTypes": { "RegionBehavior": { "room": {} } },
   "manifest": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/main/meridian-perception/module.json",
-  "download": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/81e94feec1a0ac892305b518b036cd8bc8b6606a/meridian-perception/meridian-perception.zip"
+  "download": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/9adc41864792cc14998c1828fad303c41bf76823/meridian-perception/meridian-perception.zip"
 }
