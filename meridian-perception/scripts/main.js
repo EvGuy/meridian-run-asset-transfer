@@ -1,7 +1,8 @@
-// Meridian Perception 1.4.0 (Points of Interest: items are taken, details are investigated)
+// Meridian Perception 1.5.0 (Points of Interest: items are taken, details are investigated)
 // Region behavior "Room Perception": first entry by a player character -> secret skill roll -> whisper tiered text.
 import "./exits.js";
 import "./map-pins.js";
+import { openPuzzle, isLocked, registerPuzzleSocket } from "./puzzle.js";
 const ID = "meridian-perception";
 const pending = new Set();
 
@@ -222,6 +223,7 @@ function setupSocket() {
   if (socket || typeof socketlib === "undefined") return;
   socket = socketlib.registerModule(ID);
   socket.register("gmNote", postGmNote);
+  registerPuzzleSocket(socket);
   socket.register("trapResolve", async (regionUuid, ok) => {
     const region = await fromUuid(regionUuid); if (!region) return false;
     await region.setFlag(ID, "trapState", ok ? "safe" : "sprung");
@@ -256,6 +258,22 @@ async function openPoi(region) {
   const actor = sel ?? mine.find(a => (a.getFlag(ID, "revealed") ?? {})[pkey(scene, poi)]) ?? mine[0];
   if (!actor) { ui.notifications.warn("Select your character first."); return; }
   const key = pkey(scene, poi), lock = `${actor.id}${key}`;
+  if (!game.user.isGM && isLocked(region, poi)) return;
+  if (poi.puzzle) {
+    if (busyPoi.has(lock)) return;
+    busyPoi.add(lock);
+    try {
+      const img = imageHtml(region, poi), tiers = parseTiers(poi.tiers);
+      await openPuzzle(region, actor, {
+        key, image: img, socket, tokenFor, squaresAway, bounds: regionBounds,
+        tierHtml: (n) => tiers.filter(t => n >= t.min).map(t => `<p>${t.text}</p>`).join(""),
+        countdown: () => countdownPoi(poi, img, Number(poi.seconds ?? 20)),
+        roll: () => secretRoll(actor, poi.skill || "inv")
+      });
+      refreshPois();
+    } finally { busyPoi.delete(lock); }
+    return;
+  }
   if (!game.user.isGM) { const tk = tokenFor(actor); if (!tk || squaresAway(tk, regionBounds(region)) > 2) { ui.notifications.warn(TOO_FAR); return; } }
   if (busyPoi.has(lock)) return;
   busyPoi.add(lock);
@@ -365,7 +383,8 @@ function refreshPois() {
     const poi = poiOf(region); if (!poi) continue;
     const key = pkey(scene, poi);
     if (region.getFlag(ID, "taken")) continue;
-    const seen = actors.some(a => (a.getFlag(ID, "revealed") ?? {})[key]);
+    if (!isGM && isLocked(region, poi)) continue;
+    const seen = !!poi.puzzle?.alwaysVisible || actors.some(a => (a.getFlag(ID, "revealed") ?? {})[key]);
     if (!seen && !isGM) continue;
     const b = regionBounds(region); if (!(b.w > 0)) continue;
     if (!isGM && !actors.some(ac => canSee(tokenFor(ac), b))) continue;
@@ -418,7 +437,7 @@ Hooks.once("ready", () => {
     /** GM: add/replace a point of interest on a region. */
     async setPoi(region, poi) { await region.setFlag(ID, "poi", poi); return poi; },
     /** GM: forget reveals/investigations for every character. */
-    async resetPois(scene = canvas.scene) { for (const a of game.actors) { await a.unsetFlag(ID, "revealed"); await a.unsetFlag(ID, "done"); } for (const r of scene?.regions ?? []) await r.unsetFlag(ID, "taken"); return true; },
+    async resetPois(scene = canvas.scene) { for (const a of game.actors) { await a.unsetFlag(ID, "revealed"); await a.unsetFlag(ID, "done"); } for (const r of scene?.regions ?? []) await r.unsetFlag(ID, "taken"); await r.unsetFlag(ID, "puzzle"); await r.unsetFlag(ID, "unlocked"); return true; },
     refreshPois
   };
 });
