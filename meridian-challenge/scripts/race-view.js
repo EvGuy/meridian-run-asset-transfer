@@ -4,6 +4,7 @@ const SIGN = (n) => (n >= 0 ? `+${n}` : `${n}`);
 export function raceBodyHtml(v, { me, isCtl, esc, names }) {
   const r = v.race;
   const parts = [];
+  const skillHtml = (s) => `<span class="mc-skill-name">${esc(names[s])}</span><span class="mc-skill-action">${esc(r.actions?.[s] ?? "")}</span>`;
   const board = r.runners.map((p) => {
     const pips = Array.from({ length: r.target }, (_, i) => `<span class="mc-pip ${i < p.score ? "on" : ""}"></span>`).join("");
     const state = r.result || r.finished ? "" : p.picked ? "ready" : "";
@@ -21,10 +22,10 @@ export function raceBodyHtml(v, { me, isCtl, esc, names }) {
     if (r.power) parts.push(`<div class="mc-power"><b>${esc(r.power.name)}.</b> ${esc(r.power.text)}</div>`);
     const mine = r.runners.find((p) => p.id === me);
     if (mine) {
-      const buttons = r.skills.map((s) => `<button class="mc-skill ${mine.skill === s ? "mine" : ""}" data-act="race-pick" data-id="${s}">${esc(names[s])}</button>`).join("");
+      const buttons = r.skills.map((s) => `<button type="button" class="mc-skill ${mine.skill === s ? "mine" : ""}" data-act="race-pick" data-id="${s}">${skillHtml(s)}</button>`).join("");
       parts.push(`<div class="mc-skills">${buttons}</div><div class="mc-wait">${mine.picked ? "Locked in. You can change it until the GM rolls." : "Pick your skill."}</div>`);
     } else {
-      parts.push(`<div class="mc-skills-list">${r.skills.map((s) => esc(names[s])).join(" · ")}</div>`);
+      parts.push(`<div class="mc-skills-list">${r.skills.map((s) => `<div class="mc-skill-row">${skillHtml(s)}</div>`).join("")}</div>`);
       if (!isCtl) parts.push(`<div class="mc-wait">You are not in this race.</div>`);
     }
   } else {

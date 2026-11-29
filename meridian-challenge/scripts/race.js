@@ -26,6 +26,7 @@ export function racePublicView() {
       phase, target: race.target, rounds: race.rounds.length, roundNo: playedIdx + 1,
       title: round.title, text: phase === "intro" ? race.intro.text : round.text,
       skills: round.skills,
+      actions: round.actions,
       power: phase === "pick" ? activePower(race, run) : null,
       finished: run.finished,
       runners: party.map((p) => ({ id: p.id, name: p.name, userId: p.userId, userName: p.userName, score: run.score[p.id], picked: !!ui.picks[p.id], skill: ui.picks[p.id] ?? "" })),

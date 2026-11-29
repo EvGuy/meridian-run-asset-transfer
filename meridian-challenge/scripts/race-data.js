@@ -30,15 +30,39 @@ export const CATCH_THE_BOGGLE = {
   ],
   rounds: [
     { title: "Open Lawn", image: img("round1"), skills: ["ath", "acr", "ste", "prc"],
+      actions: {
+        ath: "Put your head down and run him down across the open grass.",
+        acr: "Dive, roll and come up right in his path.",
+        ste: "Slip behind the garden gnomes and creep up while he's busy complaining.",
+        prc: "Spot which way he favors his bad knee, then head him off."
+      },
       text: "Pudding trots across the lawn, loudly complaining about his knees. \"I've ssseen sssoup move fasssster, sssssweet pea.\"",
       loses: "his hat", lossLine: "\"That wasss my good hat, sssweet pea!\"" },
     { title: "Pie Tables", image: img("round2"), skills: ["acr", "slt", "per", "inv"],
+      actions: {
+        acr: "Hop across the tables without putting a foot in a pie.",
+        slt: "Offer him a pie with one hand and snatch him with the other.",
+        per: "Sweet-talk him closer by praising his excellent taste in pie.",
+        inv: "Stand back and watch Pudding's movements, waiting for the perfect moment to cut him off."
+      },
       text: "He tiptoes among the pies, sampling each one with the same finger. \"Big talk for sssomeone with custard in their earsss, sssugarplum.\"",
       loses: "his coat" },
     { title: "Dance Floor", image: img("round3"), skills: ["prf", "ath", "dec", "ins"],
+      actions: {
+        prf: "Dance so well that he can't resist cutting in on you.",
+        ath: "Shoulder through the dancers and grab him mid-spin.",
+        dec: "Act like you've given up, then spin your dance partner straight toward him.",
+        ins: "Read his footwork and guess which way he'll twirl next."
+      },
       text: "Pudding cuts in on the dancers as an enchanted fiddle speeds up. \"You dance like your bootsss are arguing, ssstring bean.\"",
       loses: "his shirt and boots" },
     { title: "The Cake", image: img("round4"), skills: ["ath", "slt", "ani", "itm"],
+      actions: {
+        ath: "Scramble up after him and pry him off the top tier.",
+        slt: "Reach around the cake and pluck him off before he notices.",
+        ani: "Coax him down like a nervous goat, with a calm voice and a snack.",
+        itm: "Fix him with a hard stare and tell him exactly what happens next."
+      },
       text: "He hugs the top tier. \"One more ssstep and the cake getsss it!\" \"Take your time, sssnickerdoodle. I brought a ssspoon.\"",
       loses: "his trousers" }
   ],

@@ -4,6 +4,7 @@ import * as store from "./store.js";
 import * as R from "./race.js";
 import { RACES, SKILL_NAMES } from "./race-data.js";
 import { raceBodyHtml, raceEndingHtml, raceGmHtml } from "./race-view.js";
+import { fitRaceText } from "./race-fit.js";
 import { SAMPLE_CHALLENGE } from "./sample-challenge.js";
 
 const { ApplicationV2 } = foundry.applications.api;
@@ -170,11 +171,18 @@ export class ChallengeWindow extends ApplicationV2 {
 
   _onRender() {
     const el = this.element;
+    fitRaceText(el);
+    document.fonts?.ready.then(() => fitRaceText(el));
     el.querySelectorAll("[data-act]").forEach((n) => {
       const act = n.dataset.act;
       const evt = n.tagName === "SELECT" ? "change" : "click";
       n.addEventListener(evt, () => handle(act, n));
     });
+  }
+
+  _onPosition(position) {
+    super._onPosition?.(position);
+    requestAnimationFrame(() => this.element && fitRaceText(this.element));
   }
 
   async close(options) {
@@ -223,7 +231,7 @@ async function handle(act, n) {
 }
 
 /** The race opens wide for its two pages, but never larger than the screen. */
-const raceSize = () => ({ width: Math.min(1500, window.innerWidth - 40), height: Math.min(920, window.innerHeight - 60) });
+const raceSize = () => ({ width: Math.min(1700, window.innerWidth - 40), height: Math.min(1000, window.innerHeight - 60) });
 
 /** socketlib "sync" handler: runs on every client. */
 export function onSync(view) {
