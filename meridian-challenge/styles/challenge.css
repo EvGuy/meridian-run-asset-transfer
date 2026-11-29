@@ -4,8 +4,8 @@
 .meridian-challenge .mc-gm { flex: 0 0 15.5rem; border-left: 1px solid #3a2f1c; padding-left: .8rem; font-family: system-ui, sans-serif; font-size: .8rem; }
 .meridian-challenge .mc-gm-title { color: #e8c968; font-weight: 600; margin-bottom: .4rem; }
 .meridian-challenge .mc-gm-box { border: 1px solid #3a2f1c; border-radius: 4px; padding: .45rem .55rem; margin-bottom: .5rem; background: rgba(0,0,0,.3); }
-.meridian-challenge button { background: #1d160b; color: #e8c968; border: 1px solid #c9a227; border-radius: 3px; padding: 2px 10px; cursor: pointer; margin: .2rem .25rem 0 0; font-family: inherit; line-height: 1.5; }
-.meridian-challenge button:hover:not(:disabled) { background: #2b2111; }
+.meridian-challenge :where(.window-content) button { background: #1d160b; color: #e8c968; border: 1px solid #c9a227; border-radius: 3px; padding: 2px 10px; cursor: pointer; margin: .2rem .25rem 0 0; font-family: inherit; line-height: 1.5; }
+.meridian-challenge :where(.window-content) button:hover:not(:disabled) { background: #2b2111; }
 .meridian-challenge select { background: #0e0b06; color: #e8dcc0; border: 1px solid #3a2f1c; max-width: 100%; }
 .meridian-challenge .mc-hint { color: #8d8672; font-size: .74rem; }
 .meridian-challenge .mc-track { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; align-items: center; padding: .4rem .6rem; background: rgba(0,0,0,.35); border: 1px solid #3a2f1c; border-radius: 4px; }
