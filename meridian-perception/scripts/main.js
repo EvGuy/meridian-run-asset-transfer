@@ -1,6 +1,7 @@
-// Meridian Perception 1.2.3 (Points of Interest: items are taken, details are investigated)
+// Meridian Perception 1.4.0 (Points of Interest: items are taken, details are investigated)
 // Region behavior "Room Perception": first entry by a player character -> secret skill roll -> whisper tiered text.
 import "./exits.js";
+import "./map-pins.js";
 const ID = "meridian-perception";
 const pending = new Set();
 
@@ -204,10 +205,23 @@ async function countdownPoi(poi, img, seconds) {
 }
 
 
+// GM-only notes must be authored by a GM: Foundry shows every message to its author.
+async function postGmNote(alias, content) {
+  const gms = game.users.filter(u => u.isGM).map(u => u.id);
+  await ChatMessage.create({ speaker: { alias }, whisper: gms, content });
+  return true;
+}
+async function sendGmNote(alias, content) {
+  if (game.user.isGM) return postGmNote(alias, content);
+  try { return await socket.executeAsGM("gmNote", alias, content); }
+  catch (e) { console.warn(ID, "GM note not delivered (is a GM connected?)", e); return false; }
+}
+
 let socket;
 function setupSocket() {
   if (socket || typeof socketlib === "undefined") return;
   socket = socketlib.registerModule(ID);
+  socket.register("gmNote", postGmNote);
   socket.register("trapResolve", async (regionUuid, ok) => {
     const region = await fromUuid(regionUuid); if (!region) return false;
     await region.setFlag(ID, "trapState", ok ? "safe" : "sprung");
@@ -304,7 +318,7 @@ async function openPoi(region) {
     } else {
       await DV.prompt({ window: { title: poi.name }, position: { width: 520 }, content: `${img}<p style="margin-top:.6em"><em>You look again and notice nothing new. Your earlier findings stand.</em></p>${asText(best)}`, ok: { label: "Close" }, rejectClose: false });
     }
-    await ChatMessage.create({ speaker: { alias: "Point of Interest" }, whisper: gms, content: `<p><strong>${foundry.utils.escapeHTML(actor.name)}</strong> investigated <em>${foundry.utils.escapeHTML(poi.name)}</em>${best !== undefined ? " again" : ""}. Investigation <strong>${total}</strong>${best !== undefined ? ` (best ${Math.max(best, total)})` : ""}. ${all.filter(t => Math.max(best ?? 0, total) >= t.min).length} of ${all.length} tiers.</p>` });
+    await sendGmNote("Point of Interest", `<p><strong>${foundry.utils.escapeHTML(actor.name)}</strong> investigated <em>${foundry.utils.escapeHTML(poi.name)}</em>${best !== undefined ? " again" : ""}. Investigation <strong>${total}</strong>${best !== undefined ? ` (best ${Math.max(best, total)})` : ""}. ${all.filter(t => Math.max(best ?? 0, total) >= t.min).length} of ${all.length} tiers.</p>`);
     refreshPois();
   } finally { busyPoi.delete(lock); }
 }
@@ -329,8 +343,7 @@ async function openTrap(region) {
     const ok = total >= Number(trap.dc ?? 13);
     await socket?.executeAsGM("trapResolve", region.uuid, ok);
     await DV.prompt({ window: { title: trap.name ?? "Something here" }, position: { width: 480 }, content: `<div>${ok ? trap.success : trap.failure}</div>`, ok: { label: "Close" }, rejectClose: false });
-    const gms = game.users.filter(u => u.isGM).map(u => u.id);
-    await ChatMessage.create({ speaker: { alias: "Trap" }, whisper: gms, content: `<p><strong>${foundry.utils.escapeHTML(actor.name)}</strong> tried to set off <em>${foundry.utils.escapeHTML(trap.title ?? region.name)}</em> safely: <strong>${total}</strong> vs DC ${trap.dc}. ${ok ? "Safe. Trap disabled." : "FAILED. It goes off; run the trap macro / resolve it."}</p>` });
+    await sendGmNote("Trap", `<p><strong>${foundry.utils.escapeHTML(actor.name)}</strong> tried to set off <em>${foundry.utils.escapeHTML(trap.title ?? region.name)}</em> safely: <strong>${total}</strong> vs DC ${trap.dc}. ${ok ? "Safe. Trap disabled." : "FAILED. It goes off; run the trap macro / resolve it."}</p>`);
     refreshPois();
   } finally { busyPoi.delete(lock); }
 }
