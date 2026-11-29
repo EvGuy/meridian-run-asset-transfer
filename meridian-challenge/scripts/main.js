@@ -1,6 +1,7 @@
 import { MODULE_ID, state } from "./state.js";
 import * as store from "./store.js";
 import * as C from "./controller.js";
+import { pickSkill } from "./race.js";
 import { ChallengeManager, ChallengeWindow, onSync } from "./ui.js";
 import { SAMPLE_CHALLENGE } from "./sample-challenge.js";
 
@@ -12,6 +13,7 @@ Hooks.once("socketlib.ready", () => {
   state.socket = socketlib.registerModule(MODULE_ID);
   state.socket.register("sync", onSync);
   state.socket.register("castVote", C.castVote);
+  state.socket.register("pickSkill", pickSkill);
 });
 
 Hooks.once("ready", () => {
@@ -25,6 +27,7 @@ Hooks.once("ready", () => {
   game.modules.get(MODULE_ID).api = {
     openManager,
     start: (id, actors) => C.startChallenge(id, actors),
+    startRace: (id, actors) => C.startRace(id, actors),
     close: () => C.closeAll(),
     store,
     sample: SAMPLE_CHALLENGE,

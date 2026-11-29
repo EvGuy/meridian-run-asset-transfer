@@ -9,6 +9,8 @@ import {
   createRun, availableOptions, resolveOption, applyResult, confirmConsequence, dismissConsequence,
   tallyVotes, effectiveDc, bestRoller, ROLL_MODES, DEGREES, DEFAULTS
 } from "./engine.js";
+import { RACES } from "./race-data.js";
+import { newRaceCtl, racePublicView, raceGmView } from "./race.js";
 
 const SKILL_KEYS = ["acr", "ani", "arc", "ath", "dec", "his", "ins", "itm", "inv", "med", "nat", "prc", "prf", "per", "rel", "slt", "ste", "sur"];
 
@@ -86,6 +88,16 @@ export async function startChallenge(seqId, actorsOverride) {
   await broadcast();
 }
 
+export async function startRace(raceId, actorsOverride) {
+  if (!game.user.isGM) return ui.notifications.warn("Only a GM can start a race.");
+  const race = RACES[raceId];
+  if (!race) return ui.notifications.error("Meridian Challenge: race not found.");
+  const actors = actorsOverride ?? (await pickParty());
+  if (!actors?.length) return;
+  state.ctl = newRaceCtl(race, actors.map(toParty));
+  await broadcast();
+}
+
 export async function closeAll() {
   state.ctl = null;
   await state.socket.executeForEveryone("sync", { closed: true });
@@ -93,6 +105,10 @@ export async function closeAll() {
 
 export async function restart() {
   if (!isController()) return;
+  if (state.ctl.kind === "race") {
+    state.ctl = newRaceCtl(state.ctl.race, state.ctl.party);
+    return broadcast();
+  }
   const { seq, party } = state.ctl;
   state.ctl = { seq, run: createRun(seq), party, ui: freshUi(), controllerId: game.user.id };
   await broadcast();
@@ -210,6 +226,7 @@ export function publicView() {
 /** Controller-only data: never broadcast. */
 export function gmView() {
   if (!isController()) return null;
+  if (state.ctl.kind === "race") return raceGmView();
   const { seq, run, party, ui } = state.ctl;
   const node = currentNode();
   let winner = null;
@@ -243,7 +260,7 @@ export function gmView() {
 
 export async function broadcast() {
   if (!state.ctl) return;
-  await state.socket.executeForEveryone("sync", publicView());
+  await state.socket.executeForEveryone("sync", state.ctl.kind === "race" ? racePublicView() : publicView());
 }
 
 // ---------------------------------------------------------------------------
@@ -270,7 +287,7 @@ function optionOpen(optionId) {
 
 /** Runs on the controller; players reach it through socketlib executeAsUser. */
 export async function castVote(userId, optionId) {
-  if (!isController()) return;
+  if (!isController() || state.ctl.kind === "race") return;
   const { party, ui, run } = state.ctl;
   if (run.finished || ui.lastResult) return;
   const member = party.find((p) => p.userId && p.userId === userId);

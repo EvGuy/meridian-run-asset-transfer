@@ -147,3 +147,28 @@
 .mc-chat .mc-chat-verdict { font-family: "MC Great Vibes", cursive; font-size: 2.6em; margin: 0; line-height: 1.1; }
 .mc-chat .mc-chat-verdict.ok { color: #2d6b34; } .mc-chat .mc-chat-verdict.bad { color: #a3241c; }
 .mc-card .mc-learned { font-size: 1.15rem; }
+
+/* v0.5: race mode. The text must fit inside the parchment, so the picture gives up height first. */
+.mc-race .mc-scene { max-height: 40%; flex: 0 1 auto; min-height: 0; margin-bottom: 8px; }
+.mc-race .mc-main { gap: .6rem; justify-content: flex-start; }
+.mc-race .mc-desc { font-size: 1.3rem; line-height: 1.45; margin: 0; }
+.mc-race .mc-race-head { text-align: center; font-size: 1.45rem; color: #5a1c1c; font-variant: small-caps; letter-spacing: .03em; }
+.mc-race .mc-board { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem .6rem; }
+.mc-race .mc-runner { display: inline-flex; align-items: center; gap: .45rem; padding: .15rem .6rem; border: 1px solid rgba(90,28,28,.3); border-radius: 12px; font-size: 1rem; }
+.mc-race .mc-runner.ready { border-color: #5a1c1c; background: rgba(90,28,28,.12); }
+.mc-race .mc-skills { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.mc-race .mc-skill { font-size: 1.25rem; padding: .5rem .4rem; margin: 0; height: auto; line-height: 1.25; white-space: normal; }
+.mc-race .mc-card button.mc-skill.mine, .mc-race .mc-card button.mc-skill.mine:hover { background: #5a1c1c; color: #f4e8c6; }
+.mc-race .mc-skills-list { text-align: center; font-size: 1.15rem; color: #5a1c1c; }
+.mc-race .mc-power { font-size: 1.05rem; border-left: 3px solid #5a1c1c; padding-left: .6rem; }
+.mc-race .mc-wait { text-align: center; font-size: 1.05rem; }
+.mc-race .mc-roll-list { display: grid; grid-template-columns: 1fr 1fr; gap: .15rem 1.2rem; font-size: 1.1rem; }
+.mc-race .mc-roll-line { display: flex; justify-content: space-between; gap: .5rem; border-bottom: 1px dotted rgba(90,28,28,.35); }
+.mc-race .mc-roll-line em { font-size: .85em; color: #6a5a44; }
+.mc-race .mc-roll-line.ok b { color: #2d6b34; } .mc-race .mc-roll-line.bad b { color: #a3241c; }
+.mc-race .mc-taunt { font-size: 1.1rem; font-style: italic; line-height: 1.35; }
+.mc-race .mc-taunt span { font-style: normal; color: #6a5a44; font-size: .85em; }
+.mc-race .mc-loss { font-size: 1.15rem; text-align: center; color: #5a1c1c; }
+.mc-race .mc-ending { text-align: center; font-size: 1.15rem; }
+.mc-race .mc-ending-title { font-size: 1.4rem; color: #5a1c1c; font-variant: small-caps; }
+.mc-race .mc-gm select { width: 100%; margin-top: 2px; }

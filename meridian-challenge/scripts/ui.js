@@ -1,6 +1,9 @@
 import { MODULE_ID, state } from "./state.js";
 import * as C from "./controller.js";
 import * as store from "./store.js";
+import * as R from "./race.js";
+import { RACES, SKILL_NAMES } from "./race-data.js";
+import { raceBodyHtml, raceEndingHtml, raceGmHtml } from "./race-view.js";
 import { SAMPLE_CHALLENGE } from "./sample-challenge.js";
 
 const { ApplicationV2 } = foundry.applications.api;
@@ -150,12 +153,19 @@ export class ChallengeWindow extends ApplicationV2 {
     const fade = state.lastScene !== v.scene;
     state.lastScene = v.scene;
     const scene = `<div class="mc-scene">${v.scene ? `<img class="${fade ? "mc-fade" : ""}" src="${esc(v.scene)}" alt="">` : ""}</div>`;
+    if (v.kind === "race") {
+      const o = { me: myActorId({ party: v.race.runners }), isCtl: !!g, esc, names: SKILL_NAMES };
+      const body = v.race.phase === "ending" ? raceEndingHtml(v, o) : raceBodyHtml(v, o);
+      return `<div class="mc-frame mc-race"><div class="mc-stone"><div class="mc-card"><div class="mc-card-in">${scene}<div class="mc-wrap"><div class="mc-main">${body}</div></div></div></div>${g ? raceGmHtml(v, g, o) : ""}</div></div>`;
+    }
     const main = `<div class="mc-main">${trackHtml(v)}${v.revealed.length ? `<div class="mc-learned"><b>What you've read in the room</b>${v.revealed.map((r) => `<div>· ${esc(r.text)}</div>`).join("")}</div>` : ""}${bodyHtml(v, !!g)}</div>`;
     return `<div class="mc-frame"><div class="mc-stone"><div class="mc-card"><div class="mc-card-in">${scene}<div class="mc-wrap">${main}</div></div></div>${g ? gmHtml(v, g) : ""}</div></div>`;
   }
 
   _replaceHTML(result, content) {
     content.innerHTML = result;
+    // A picture that is not made yet leaves no broken frame behind.
+    content.querySelector(".mc-scene img")?.addEventListener("error", (ev) => ev.target.closest(".mc-scene").remove());
   }
 
   _onRender() {
@@ -185,6 +195,20 @@ async function handle(act, n) {
       }
       return;
     }
+    case "race-pick": {
+      const ctl = state.view?.controllerId;
+      if (ctl === game.user.id) return;
+      try { await state.socket.executeAsUser("pickSkill", ctl, game.user.id, n.dataset.id); }
+      catch (err) { ui.notifications.warn("Meridian Challenge: the GM running this race is not connected."); }
+      return;
+    }
+    case "race-begin": return R.begin();
+    case "race-gmpick": return R.gmPick(n.dataset.actor, n.value);
+    case "race-edge": return R.setEdge(n.dataset.actor, n.value);
+    case "race-roll": return R.roll();
+    case "race-next": return R.next();
+    case "race-end": return R.showEnding();
+    case "start-race": return C.startRace(n.dataset.id);
     case "gmvote": return C.gmVote(n.dataset.actor, n.value);
     case "autovote": return C.autoVote(true);
     case "tie": return C.breakTie(n.dataset.id);
@@ -248,7 +272,9 @@ export class ChallengeManager extends ApplicationV2 {
           <button data-act="start" data-id="${s.id}">Start</button><button data-act="edit" data-id="${s.id}">Edit JSON</button>
           <button data-act="dup" data-id="${s.id}">Duplicate</button><button data-act="del" data-id="${s.id}">Delete</button></div>`).join("")
       : `<div class="mc-hint" style="padding:.6rem">No sequences yet. Add the sample to try it.</div>`;
-    return `<div class="mc-wrap mc-mgr">${rows}
+    const races = Object.values(RACES).map((r) => `<div class="mc-mgr-row"><span class="mc-mgr-name">${esc(r.name)}<em>built-in race · ${r.rounds.length} rounds</em></span>
+      <button data-act="start-race" data-id="${r.id}">Start</button></div>`).join("");
+    return `<div class="mc-wrap mc-mgr">${races}${rows}
       <div class="mc-actions"><button data-act="sample">+ Add sample challenge</button><button data-act="new">+ New (JSON)</button></div></div>`;
   }
 
@@ -261,6 +287,7 @@ export class ChallengeManager extends ApplicationV2 {
   }
 
   async #act(act, id) {
+    if (act === "start-race") return void (await C.startRace(id));
     if (act === "start") return void (await C.startChallenge(id));
     if (act === "sample") {
       await store.save({ ...foundry.utils.deepClone(SAMPLE_CHALLENGE), id: foundry.utils.randomID() });
