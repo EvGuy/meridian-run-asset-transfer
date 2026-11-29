@@ -181,4 +181,7 @@
 .mc-race .mc-ending-title { font-size: 1.35em; color: #5a1c1c; font-variant: small-caps; }
 .mc-race .mc-card .mc-actions button { font-size: 1.1em; padding: .35em 1.2em; height: auto; line-height: 1.4; }
 .mc-race .mc-gm select { width: 100%; margin-top: 2px; }
-.mc-race .mc-stone .mc-gm { flex-basis: 13.5rem; }
+.mc-race .mc-stone .mc-gm { flex-basis: clamp(14rem, 21%, 20rem); }
+.mc-race .mc-readaloud { border-color: #c9a227; }
+.mc-race .mc-say { margin-top: .5em; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; line-height: 1.4; color: #f4e8c6; }
+.mc-race .mc-say span { display: block; font-family: system-ui, sans-serif; font-size: .75rem; color: #e8c968; }

@@ -1,4 +1,5 @@
-/** Catch the Boggle. Table text mirrors Session 02-01. Only player-safe text and rule numbers live here. */
+/** Catch the Boggle. Table text mirrors Session 02-01. Only player-safe text and rule numbers live here.
+    `text` is shown to everyone. `speech` is read aloud by the GM and is only ever put on the GM panel. */
 const img = (name) => `modules/meridian-challenge/assets/scenes/boggle-${name}.webp`;
 
 export const CATCH_THE_BOGGLE = {
@@ -9,7 +10,8 @@ export const CATCH_THE_BOGGLE = {
   rival: "Granny Maud",
   intro: {
     image: img("announce"),
-    text: "The hedge wizard climbs onto a table, one boot in a pie. \"Game One: Catch the Boggle!\" A greasy little man in a prize ribbon waves from the cake. \"Sssame winner asss lassst year. Me.\""
+    text: "The hedge wizard clambers onto a feast table, plants one boot squarely in a pie and announces the first of the wedding games: Catch the Boggle. Over by the cake, a greasy little man in a prize ribbon gives the crowd a lazy wave. He won this game last year, and he looks very pleased about it.",
+    speech: [{ who: "Hedge wizard", line: "Game One: Catch the Boggle!" }, { who: "Pudding", line: "Sssame winner asss lassst year. Me." }]
   },
   pets: ["sssprout", "dumpling", "buttercup", "muffin", "sssausage", "sssunshine"],
   taunts: [
@@ -36,7 +38,8 @@ export const CATCH_THE_BOGGLE = {
         ste: "Slip behind the garden gnomes and creep up while he's busy complaining.",
         prc: "Spot which way he favors his bad knee, then head him off."
       },
-      text: "Pudding trots across the lawn, loudly complaining about his knees. \"I've ssseen sssoup move fasssster, sssssweet pea.\"",
+      text: "Pudding trots out across the open lawn, grumbling and clutching his knees as though every step might be his last. He is much quicker than he looks. Guests drag their chairs out of the way, and a few garden gnomes offer the only cover.",
+      speech: [{ who: "Pudding", line: "I've ssseen sssoup move fasssster, sssssweet pea." }],
       loses: "his hat", lossLine: "\"That wasss my good hat, sssweet pea!\"" },
     { title: "Pie Tables", image: img("round2"), skills: ["acr", "slt", "per", "inv"],
       actions: {
@@ -45,7 +48,8 @@ export const CATCH_THE_BOGGLE = {
         per: "Sweet-talk him closer by praising his excellent taste in pie.",
         inv: "Stand back and watch Pudding's movements, waiting for the perfect moment to cut him off."
       },
-      text: "He tiptoes among the pies, sampling each one with the same finger. \"Big talk for sssomeone with custard in their earsss, sssugarplum.\"",
+      text: "The chase spills over to the long tables, where what looks like every pie in the county has been set out. Pudding tiptoes between the dishes, sampling each one with the same finger. One wrong step and someone is going to be wearing dessert.",
+      speech: [{ who: "Pudding", line: "Big talk for sssomeone with custard in their earsss, sssugarplum." }],
       loses: "his coat" },
     { title: "Dance Floor", image: img("round3"), skills: ["prf", "ath", "dec", "ins"],
       actions: {
@@ -54,7 +58,8 @@ export const CATCH_THE_BOGGLE = {
         dec: "Act like you've given up, then spin your dance partner straight toward him.",
         ins: "Read his footwork and guess which way he'll twirl next."
       },
-      text: "Pudding cuts in on the dancers as an enchanted fiddle speeds up. \"You dance like your bootsss are arguing, ssstring bean.\"",
+      text: "Pudding scampers onto the dance floor and starts cutting in on one couple after another. The enchanted fiddle notices and begins to play faster, and then faster still. Skirts swirl, boots stamp, and somewhere in the middle of it all is one very smug boggle.",
+      speech: [{ who: "Pudding", line: "You dance like your bootsss are arguing, ssstring bean." }],
       loses: "his shirt and boots" },
     { title: "The Cake", image: img("round4"), skills: ["ath", "slt", "ani", "itm"],
       actions: {
@@ -63,13 +68,14 @@ export const CATCH_THE_BOGGLE = {
         ani: "Coax him down like a nervous goat, with a calm voice and a snack.",
         itm: "Fix him with a hard stare and tell him exactly what happens next."
       },
-      text: "He hugs the top tier. \"One more ssstep and the cake getsss it!\" \"Take your time, sssnickerdoodle. I brought a ssspoon.\"",
+      text: "Running out of places to go, Pudding scrambles up the wedding cake and wraps both arms around the top tier. The whole thing begins to lean and wobble. The bride's family holds its breath as one greasy foot sinks into the frosting.",
+      speech: [{ who: "Pudding", line: "One more ssstep and the cake getsss it!" }, { who: "Pudding", line: "Take your time, sssnickerdoodle. I brought a ssspoon." }],
       loses: "his trousers" }
   ],
   finalLoss: "The catch takes everything he has left. Only the ribbon survives.",
   endings: {
-    player: { image: img("win"), text: "The hedge wizard raises Pudding's arm like a prizefighter's. Pudding scowls, down to his ribbon and a borrowed floppy hat held out in front. \"I had a cramp.\"" },
-    rival: { image: img("maud"), title: "Granny Maud wins!", text: "Granny calmly takes Pudding by one long ear and leads him away, bundled in her shawl with his ribbon pinned to it. He sighs. \"Hello, Maud.\"" }
+    player: { image: img("win"), text: "The hedge wizard hauls Pudding's arm into the air like a prizefighter's while the crowd cheers. Pudding scowls, down to his ribbon, with the wizard's big floppy hat held firmly out in front.", speech: [{ who: "Pudding", line: "I had a cramp." }] },
+    rival: { image: img("maud"), title: "Granny Maud wins!", text: "While everyone else is still catching their breath, Granny Maud strolls up and takes Pudding by one long ear. She leads him off across the fairground, bundled in her shawl with his ribbon pinned to it. He sighs, and doesn't even argue.", speech: [{ who: "Pudding", line: "Hello, Maud." }] }
   }
 };
 

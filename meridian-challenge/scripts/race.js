@@ -33,12 +33,24 @@ export function racePublicView() {
       // Totals and DCs stay on the GM client.
       result: res ? {
         rolls: res.rolls.map((x) => ({ name: x.name, skill: x.skill, success: x.success })),
-        taunts: res.taunts.map((t) => ({ name: t.name, text: t.text })),
-        worry: res.worry, loss: res.loss, lossLine: res.lossLine, verdict: end?.title ?? ""
+        loss: res.loss, verdict: end?.title ?? ""
       } : null,
       ending: phase === "ending" ? { title: end.title, text: end.text } : null
     }
   };
+}
+
+/** The lines the GM reads for the current screen. Never part of the public view. */
+function gmSpeech() {
+  const { race, run, party, ui } = state.ctl;
+  if (ui.phase === "intro") return race.intro.speech;
+  if (ui.phase === "ending") return ending(race, run, party).speech;
+  if (ui.phase === "pick") return race.rounds[run.round].speech;
+  const res = ui.result;
+  const lines = res.taunts.map((t) => ({ who: `Pudding to ${t.name}`, line: t.text }));
+  if (res.worry) lines.push({ who: `Pudding to ${res.worry.name}`, line: res.worry.text });
+  if (res.lossLine) lines.push({ who: "Pudding", line: res.lossLine.replace(/^"|"$/g, "") });
+  return lines;
 }
 
 export function raceGmView() {
@@ -46,6 +58,7 @@ export function raceGmView() {
   const round = race.rounds[ui.result ? ui.result.played : run.round];
   return {
     edges: ui.edges,
+    speech: gmSpeech(),
     dcs: Object.fromEntries(party.map((p) => [p.id, dcFor(race, run.score[p.id])])),
     mods: Object.fromEntries(party.map((p) => [p.id, Object.fromEntries(round.skills.map((s) => [s, p.skills[s] ?? 0]))])),
     ready: party.every((p) => ui.picks[p.id]),

@@ -33,10 +33,7 @@ export function raceBodyHtml(v, { me, isCtl, esc, names }) {
     const rows = res.rolls.map((x) => `<div class="mc-roll-line ${x.success ? "ok" : "bad"}"><span>${esc(x.name)} <em>${esc(names[x.skill])}</em></span><b>${x.success ? "Success" : "Miss"}</b></div>`).join("");
     if (res.verdict) parts.push(`<div class="mc-ending-title mc-ending">${esc(res.verdict)}</div>`);
     parts.push(`<div class="mc-roll-list">${rows}</div>`);
-    const lines = res.taunts.map((t) => `<div class="mc-taunt"><span>To ${esc(t.name)}:</span> "${esc(t.text)}"</div>`);
-    if (res.worry) lines.push(`<div class="mc-taunt"><span>To ${esc(res.worry.name)}:</span> "${esc(res.worry.text)}"</div>`);
-    parts.push(lines.join(""));
-    parts.push(`<div class="mc-loss">${esc(res.loss)}${res.lossLine ? ` ${esc(res.lossLine)}` : ""}</div>`);
+    parts.push(`<div class="mc-loss">${esc(res.loss)}</div>`);
     
     if (isCtl) {
       const next = !r.finished ? `<button data-act="race-next">Next round</button>`
@@ -57,6 +54,10 @@ export function raceEndingHtml(v, { isCtl, esc }) {
 export function raceGmHtml(v, g, { esc, names }) {
   const r = v.race;
   const parts = [];
+  if (g.speech?.length) {
+    const lines = g.speech.map((x) => `<div class="mc-say"><span>${esc(x.who)}</span>"${esc(x.line)}"</div>`).join("");
+    parts.push(`<div class="mc-gm-box mc-readaloud"><b>Read aloud</b>${lines}</div>`);
+  }
   if (r.phase === "pick") {
     const rows = r.runners.map((p) => {
       const who = p.userId ? `${esc(p.name)} <span class="mc-hint">(${esc(p.userName)}) DC ${g.dcs[p.id]}</span>` : `${esc(p.name)} <span class="mc-hint">(GM picks) DC ${g.dcs[p.id]}</span>`;
