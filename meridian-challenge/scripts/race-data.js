@@ -5,6 +5,7 @@ const img = (name) => `modules/meridian-challenge/assets/scenes/boggle-${name}.w
 export const CATCH_THE_BOGGLE = {
   id: "catch-the-boggle",
   type: "race",
+  category: "skill",
   name: "Catch the Boggle",
   target: 3, dc: 13, catchDc: 15,
   rival: "Granny Maud",

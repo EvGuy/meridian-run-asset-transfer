@@ -3,11 +3,12 @@ import { state } from "./state.js";
 import { createRace, playRound, activePower, dcFor, ending } from "./race-engine.js";
 import { SKILL_NAMES } from "./race-data.js";
 import { broadcast, controllerActive } from "./controller.js";
+import { coverTitle } from "./cover.js";
 
 const freshUi = () => ({ phase: "pick", picks: {}, edges: {}, result: null });
 
 export function newRaceCtl(race, party) {
-  return { kind: "race", race, party, run: createRace(race, party), ui: { ...freshUi(), phase: "intro" }, controllerId: game.user.id };
+  return { kind: "race", race, party, run: createRace(race, party), ui: { ...freshUi(), phase: "intro" }, controllerId: game.user.id, runId: foundry.utils.randomID() };
 }
 
 const live = () => controllerActive() && state.ctl.kind === "race";
@@ -22,6 +23,7 @@ export function racePublicView() {
   const res = ui.result;
   return {
     closed: false, kind: "race", controllerId: state.ctl.controllerId, name: race.name, scene: image,
+    runId: state.ctl.runId, cover: coverTitle(race.category), atStart: phase === "intro",
     race: {
       phase, target: race.target, rounds: race.rounds.length, roundNo: playedIdx + 1,
       title: round.title, text: phase === "intro" ? race.intro.text : round.text,

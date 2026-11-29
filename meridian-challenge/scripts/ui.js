@@ -5,6 +5,7 @@ import * as R from "./race.js";
 import { RACES, SKILL_NAMES } from "./race-data.js";
 import { raceBodyHtml, raceEndingHtml, raceGmHtml } from "./race-view.js";
 import { fitRaceText } from "./race-fit.js";
+import { COVER_MS, needsCover, coverHtml } from "./cover.js";
 import { SAMPLE_CHALLENGE } from "./sample-challenge.js";
 
 const { ApplicationV2 } = foundry.applications.api;
@@ -150,6 +151,10 @@ export class ChallengeWindow extends ApplicationV2 {
   async _renderHTML() {
     const v = state.view;
     if (!v) return "";
+    if (Date.now() < state.cover.until) {
+      state.lastScene = null; // so the first picture fades in after the cover
+      return coverHtml(esc(v.cover));
+    }
     const g = C.gmView();
     const fade = state.lastScene !== v.scene;
     state.lastScene = v.scene;
@@ -242,6 +247,12 @@ export function onSync(view) {
     return;
   }
   state.view = view;
+  if (needsCover(view, state.cover.runId)) {
+    clearTimeout(state.cover.timer);
+    state.cover.runId = view.runId;
+    state.cover.until = Date.now() + COVER_MS;
+    state.cover.timer = setTimeout(() => { state.cover.until = 0; state.window?.render(); }, COVER_MS);
+  }
   if (!state.window) state.window = new ChallengeWindow(view.kind === "race" ? { position: raceSize() } : {});
   state.window.render({ force: true });
 }

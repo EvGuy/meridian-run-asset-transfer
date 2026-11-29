@@ -17,6 +17,9 @@ Hooks.once("socketlib.ready", () => {
 });
 
 Hooks.once("ready", () => {
+  // Load the cover script font early so the first cover does not flash a fallback.
+  document.fonts?.load('48px "MC Great Vibes"').catch(() => {});
+
   let manager = null;
   const openManager = () => {
     if (!game.user.isGM) return ui.notifications.warn("Only a GM can manage challenges.");

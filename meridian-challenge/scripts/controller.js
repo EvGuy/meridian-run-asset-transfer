@@ -11,6 +11,7 @@ import {
 } from "./engine.js";
 import { RACES } from "./race-data.js";
 import { newRaceCtl, racePublicView, raceGmView } from "./race.js";
+import { coverTitle } from "./cover.js";
 
 const SKILL_KEYS = ["acr", "ani", "arc", "ath", "dec", "his", "ins", "itm", "inv", "med", "nat", "prc", "prf", "per", "rel", "slt", "ste", "sur"];
 
@@ -84,7 +85,7 @@ export async function startChallenge(seqId, actorsOverride) {
   if (!seq) return ui.notifications.error("Meridian Challenge: sequence not found.");
   const actors = actorsOverride ?? (await pickParty());
   if (!actors) return;
-  state.ctl = { seq, run: createRun(seq), party: actors.map(toParty), ui: freshUi(), controllerId: game.user.id };
+  state.ctl = { seq, run: createRun(seq), party: actors.map(toParty), ui: freshUi(), controllerId: game.user.id, runId: foundry.utils.randomID() };
   await broadcast();
 }
 
@@ -110,7 +111,7 @@ export async function restart() {
     return broadcast();
   }
   const { seq, party } = state.ctl;
-  state.ctl = { seq, run: createRun(seq), party, ui: freshUi(), controllerId: game.user.id };
+  state.ctl = { seq, run: createRun(seq), party, ui: freshUi(), controllerId: game.user.id, runId: foundry.utils.randomID() };
   await broadcast();
 }
 
@@ -187,6 +188,9 @@ export function publicView() {
   return {
     closed: false,
     controllerId: state.ctl.controllerId,
+    runId: state.ctl.runId,
+    cover: coverTitle(seq.type),
+    atStart: run.round === 0 && !run.finished && !ui.lastResult && !ui.winnerId && !ui.tie && !Object.values(ui.votes).some(Boolean),
     name: seq.name,
     scene: sceneNode?.image || "",
     track: seq.track ? { lanes: seq.track.lanes, threshold: seq.track.threshold, max: DEFAULTS.laneMax } : null,
