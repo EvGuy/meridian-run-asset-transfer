@@ -2,7 +2,7 @@
   "id": "meridian-challenge",
   "title": "Meridian Challenge",
   "description": "Branching skill and social challenges: players vote on an approach, rolls resolve by roll mode, a track moves, and the story routes to the next node.",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -34,5 +34,5 @@
     ]
   },
   "manifest": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/main/meridian-challenge/module.json",
-  "download": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/5187be9f661cbc31fba9359e22406165a3a2d522/meridian-challenge/meridian-challenge.zip"
+  "download": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/1e564081cd1045d9eebba7f4de92f38ef9b02032/meridian-challenge/meridian-challenge.zip"
 }
