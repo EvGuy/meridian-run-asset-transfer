@@ -3,17 +3,59 @@ const DEFAULTS = { dc: 13, seconds: 20, minutes: 10 };
 const busy = new Set();
 let socket;
 
+const PILE_FLAG = "flags.item-piles.data";
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Item Piles reads an unlinked pile's settings from the placed token, and a linked pile's from the actor.
+function pileState(actor) {
+  return foundry.utils.getProperty(actor.token ?? actor, PILE_FLAG) ?? {};
+}
+function isOpen(actor) {
+  const s = pileState(actor);
+  return !s.locked && !s.closed;
+}
+
+// Item Piles only updates the token copy for tokens drawn on the GM's current canvas.
+// With the GM on another scene that copy stays locked, so write it directly.
+async function repairToken(actor) {
+  const token = actor.token;
+  if (!token) return;
+  const state = pileState(actor);
+  const update = {};
+  for (const root of [PILE_FLAG, "delta." + PILE_FLAG]) {
+    update[root + ".locked"] = false;
+    update[root + ".closed"] = false;
+  }
+  if (state.openedImage) update["texture.src"] = state.openedImage;
+  await token.update(update, { animate: false });
+}
+
+// Runs on a GM client. Returns true only if the pile reads back unlocked and open.
+export async function unlockAsGM(actorUuid, { settle = 750 } = {}) {
+  const actor = await fromUuid(actorUuid);
+  if (!actor) return false;
+  const API = game.itempiles.API;
+  try {
+    await API.unlockItemPile(actor);
+    await API.openItemPile(actor);
+  } catch (e) {
+    console.warn(ID, "Item Piles unlock failed", e);
+  }
+  await sleep(settle);
+  if (isOpen(actor)) return true;
+  try {
+    await repairToken(actor);
+  } catch (e) {
+    console.warn(ID, "token repair failed", e);
+  }
+  await sleep(settle);
+  return isOpen(actor);
+}
+
 function setupSocket() {
   if (socket || typeof socketlib === "undefined") return;
   socket = socketlib.registerModule(ID);
-  socket.register("unlock", async (actorUuid) => {
-    const API = game.itempiles.API;
-    const actor = await fromUuid(actorUuid);
-    if (!actor) return false;
-    await API.unlockItemPile(actor);
-    await API.openItemPile(actor);
-    return true;
-  });
+  socket.register("unlock", unlockAsGM);
   socket.register("advance", async (seconds) => {
     if (game.time.advance) await game.time.advance(seconds);
     else await game.time.advanceTime(seconds);
@@ -106,11 +148,15 @@ async function attempt(pile, interacting) {
     const say = (html) => ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: html });
 
     if (total >= cfg.dc) {
-      await say(`<p><strong>${actor.name}</strong> works at the lock for about ${cfg.minutes} minutes, and it finally clicks open.</p>`);
-      let opened = false;
-      try { await game.itempiles.API.unlockItemPile(pile); await game.itempiles.API.openItemPile(pile); opened = true; } catch (e) { console.warn(ID, "direct unlock failed", e); }
-      if (!opened) opened = !!(await gm("unlock", pile.uuid));
-      if (!opened) ChatMessage.create({ whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id), content: "The lock on " + pile.name + " was picked but could not be opened automatically. Unlock it by hand." });
+      // Always unlock through a GM client, which reads the result back before reporting it.
+      const opened = (await gm("unlock", pile.uuid)) === true;
+      if (opened) {
+        await say(`<p><strong>${actor.name}</strong> works at the lock for about ${cfg.minutes} minutes, and it finally clicks open.</p>`);
+      } else {
+        ui.notifications.warn("You picked the lock, but it did not open. Tell the GM.", { permanent: true });
+        await say(`<p><strong>${actor.name}</strong> works at the lock for about ${cfg.minutes} minutes and beats it, but it has not opened. The GM needs to unlock it.</p>`);
+        await ChatMessage.create({ whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id), content: "The lock on " + pile.name + " was picked, but it could not be confirmed open. Check it and unlock it by hand." });
+      }
     } else if (total <= cfg.dc - 10) {
       const qty = pick.system.quantity ?? 1;
       if (qty <= 1) await pick.delete();
