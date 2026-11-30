@@ -178,6 +178,8 @@ export class ChallengeWindow extends ApplicationV2 {
     const el = this.element;
     fitRaceText(el);
     document.fonts?.ready.then(() => fitRaceText(el));
+    // Measure again once Foundry's own styles and the window size have settled.
+    for (const wait of [150, 700]) setTimeout(() => el.isConnected && fitRaceText(el), wait);
     el.querySelectorAll("[data-act]").forEach((n) => {
       const act = n.dataset.act;
       const evt = n.tagName === "SELECT" ? "change" : "click";
