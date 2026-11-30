@@ -1,0 +1,6 @@
+.mc-bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 2px; }
+.mc-bar .mc-icon { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; min-height: 0; padding: 0; flex: none; font-size: 11px; line-height: 1; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit; }
+.mc-bar span.mc-icon { cursor: default; }
+.mc-bar .mc-icon i { margin: 0; }
+.mc-bar .mc-used { opacity: 0.4; text-decoration: line-through; background: rgba(128, 128, 128, 0.35); }
+.mc-bar .mc-left { font-size: 11px; white-space: nowrap; margin-left: 2px; }

@@ -1,0 +1,17 @@
+{
+  "id": "meridian-combat",
+  "title": "Meridian Combat",
+  "description": "In combat, limits player characters to their movement on their turn, offers their Dash options, allows undoing a move, and shows Action, Bonus Action and Reaction use in the combat tracker.",
+  "version": "0.1.0",
+  "socket": true,
+  "compatibility": { "minimum": "14", "verified": "14" },
+  "authors": [{ "name": "Evan" }],
+  "esmodules": ["scripts/main.js"],
+  "styles": ["styles/combat.css"],
+  "relationships": {
+    "systems": [{ "id": "dnd5e", "type": "system" }],
+    "requires": [{ "id": "socketlib", "type": "module" }]
+  },
+  "manifest": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/main/meridian-combat/module.json",
+  "download": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/main/meridian-combat/meridian-combat.zip"
+}
