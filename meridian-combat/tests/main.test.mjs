@@ -85,3 +85,63 @@ test("enemies are not limited", () => {
   assert.equal(hooks.preMoveToken(token, move(500)), undefined);
   actor.type = "character";
 });
+
+const prone = (extra = []) => {
+  const effect = { statuses: new Set(["prone", ...extra]), parent: actor, deleted: 0 };
+  effect.delete = async () => { if (hooks.preDeleteActiveEffect(effect) !== false) effect.deleted++; };
+  return effect;
+};
+const spend = (cost) => { token.movementHistory = [{ cost, action: "walk", userId: "p", movementId: "m1" }]; };
+const fresh = () => { flags.turn = undefined; item.system.uses.spent = 0; current = combatant; game.user = users[1]; };
+
+test("standing with enough movement is not stopped", () => {
+  fresh(); spend(10);
+  assert.equal(hooks.preDeleteActiveEffect(prone()), undefined);
+});
+test("standing while short is stopped; staying put spends nothing", async () => {
+  fresh(); spend(15); pick = "stop";
+  const effect = prone();
+  assert.equal(hooks.preDeleteActiveEffect(effect), false);
+  await tick();
+  assert.deepEqual([flags.turn, effect.deleted, item.system.uses.spent], [undefined, 0, 0]);
+});
+test("choosing Dash while short stands the character up", async () => {
+  fresh(); spend(15); pick = "dash";
+  const effect = prone();
+  assert.equal(hooks.preDeleteActiveEffect(effect), false);
+  await tick();
+  assert.deepEqual([flags.turn.action, flags.turn.dashes, effect.deleted], [true, 1, 1]);
+});
+test("with no option left, or speed 0, the character stays down with a warning", async () => {
+  fresh(); spend(15); flags.turn = { action: true, bonus: true };
+  const effect = prone();
+  assert.equal(hooks.preDeleteActiveEffect(effect), false);
+  await tick();
+  assert.match(warnings.at(-1), /Not enough movement to stand: 12 ft needed, 10 ft left/);
+  fresh(); spend(0); actor.system.attributes.movement.walk = 0;
+  assert.equal(hooks.preDeleteActiveEffect(effect), false);
+  assert.match(warnings.at(-1), /speed is 0/);
+  actor.system.attributes.movement.walk = 25;
+  assert.equal(effect.deleted, 0);
+});
+test("GM, off turn, enemies and combined effects are not stopped", () => {
+  fresh(); spend(25);
+  assert.equal(hooks.preDeleteActiveEffect(prone(["unconscious"])), undefined);
+  game.user = users[0];
+  assert.equal(hooks.preDeleteActiveEffect(prone()), undefined);
+  game.user = users[1]; current = null;
+  assert.equal(hooks.preDeleteActiveEffect(prone()), undefined);
+  current = combatant; actor.type = "npc";
+  assert.equal(hooks.preDeleteActiveEffect(prone()), undefined);
+  actor.type = "character";
+});
+test("standing charges half speed, or only what is left after a GM override", async () => {
+  fresh(); spend(0);
+  hooks.deleteActiveEffect(prone());
+  await tick();
+  assert.equal(flags.turn.stood, 12);
+  fresh(); spend(20);
+  hooks.deleteActiveEffect(prone());
+  await tick();
+  assert.equal(flags.turn.stood, 5);
+});

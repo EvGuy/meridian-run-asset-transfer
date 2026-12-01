@@ -1,4 +1,4 @@
-import { turnState, startTurn, pathCost, checkMove, budget, dashOptions, applyDash, applyUse, resetSlot, seal, undoable } from "./logic.js";
+import { turnState, startTurn, pathCost, checkMove, budget, dashOptions, applyDash, applyUse, resetSlot, seal, undoable, standCheck } from "./logic.js";
 
 const ID = "meridian-combat";
 const asking = new Set();
@@ -89,23 +89,23 @@ function replayWaypoints(path) {
   return path.filter((w) => !w.intermediate).map((w) => Object.fromEntries(keys.filter((k) => w[k] !== undefined).map((k) => [k, w[k]])));
 }
 
-async function offerMore(token, combatant, result, replay) {
-  if (asking.has(token.id)) return;
-  asking.add(token.id);
+// Offers the character's Dash options, then retries what was stopped.
+async function offerMore(tokenId, combatant, { text, refusal }, replay) {
+  if (asking.has(tokenId)) return;
+  asking.add(tokenId);
   let held = true;
   // Release only our own hold: the replayed move may open a new window.
-  const release = () => { if (held) { held = false; asking.delete(token.id); } };
+  const release = () => { if (held) { held = false; asking.delete(tokenId); } };
   try {
     const actor = combatant.actor;
     const options = dashOptions(ownItems(actor), stateFor(combatant));
-    const text = `<p>That move is ${Math.ceil(result.over)} ft more than you have left (${Math.floor(result.remaining)} ft).</p>`;
     if (!options.length) {
-      ui.notifications.warn(`Not enough movement: ${Math.floor(result.remaining)} ft left.`);
+      ui.notifications.warn(refusal);
       return;
     }
     const choice = await foundry.applications.api.DialogV2.wait({
       window: { title: "Out of movement" },
-      content: text + "<p>Use something to move farther?</p>",
+      content: `<p>${text}</p><p>Use something to get more movement?</p>`,
       buttons: [...options.map((o) => ({ action: o.key, label: o.label })), { action: "stop", label: "Stay here", default: true }],
       rejectClose: false
     });
@@ -119,9 +119,9 @@ async function offerMore(token, combatant, result, replay) {
       await item.update({ "system.uses.spent": Number(item.system.uses.spent || 0) + 1 });
     }
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p><strong>${foundry.utils.escapeHTML(actor.name)}</strong> uses ${foundry.utils.escapeHTML(option.label)}.${option.note ? " " + option.note : ""}</p>` });
-    // If the move is still too long, the limit check opens this window again.
+    // If there is still not enough movement, the limit check opens this window again.
     release();
-    await token.move(replay.waypoints, replay.options);
+    await replay();
   } finally {
     release();
   }
@@ -149,7 +149,32 @@ function onPreMove(token, movement) {
     waypoints: replayWaypoints(path),
     options: { method: movement.method, autoRotate: movement.autoRotate, showRuler: movement.showRuler, constrainOptions: { ...movement.constrainOptions } }
   };
-  offerMore(token, combatant, result, replay).catch((e) => console.error(ID, e));
+  const left = Math.floor(result.remaining);
+  const message = { text: `That move is ${Math.ceil(result.over)} ft more than you have left (${left} ft).`, refusal: `Not enough movement: ${left} ft left.` };
+  offerMore(token.id, combatant, message, () => token.move(replay.waypoints, replay.options)).catch((e) => console.error(ID, e));
+  return false;
+}
+
+/* ---------- standing from Prone ---------- */
+
+const spentBy = (combatant) => pathCost(historyOf(combatant), gmIds(), teleports);
+
+// Stops a player standing up without enough movement. Only a plain Prone condition is held,
+// so an effect that also does something else can still end.
+function onPreDeleteEffect(effect) {
+  if (!enabled() || game.user.isGM || !effect.statuses?.has("prone") || effect.statuses.size > 1) return;
+  const combatant = combatantForActor(effect.parent);
+  if (!combatant || !isPC(combatant.actor) || !isTurn(combatant)) return;
+  if (asking.has(combatant.tokenId)) return false;
+  const check = standCheck(speeds(combatant.actor), stateFor(combatant), spentBy(combatant));
+  if (check.ok) return;
+  if (!check.speed) {
+    ui.notifications.warn("You cannot stand up while your speed is 0.");
+    return false;
+  }
+  const left = Math.floor(check.remaining);
+  const message = { text: `Standing up takes ${check.cost} ft and you have ${left} ft left.`, refusal: `Not enough movement to stand: ${check.cost} ft needed, ${left} ft left.` };
+  offerMore(combatant.tokenId, combatant, message, () => effect.delete()).catch((e) => console.error(ID, e));
   return false;
 }
 
@@ -275,8 +300,13 @@ Hooks.on("deleteActiveEffect", (effect) => {
   const combatant = combatantForActor(effect.parent);
   if (!combatant || !isPC(combatant.actor) || !isTurn(combatant)) return;
   // Speed is read after the effect is gone.
-  write(combatant.id, game.user.id, (state) => ({ ...state, stood: state.stood + Math.floor((speeds(combatant.actor).walk || 0) / 2) }));
+  // If a GM stands someone up who is short, charge only what is left.
+  write(combatant.id, game.user.id, (state, c) => {
+    const { cost, remaining } = standCheck(speeds(c.actor), state, spentBy(c));
+    return { ...state, stood: state.stood + Math.min(cost, remaining) };
+  });
 });
+Hooks.on("preDeleteActiveEffect", onPreDeleteEffect);
 
 // Clear a creature's marks when its own turn starts. Going back within a round keeps them.
 Hooks.on("updateCombat", (combat, changes) => {

@@ -81,3 +81,13 @@ test("undo covers only your own moves made since the last deed", () => {
   assert.equal(L.undoable(sealed, [...history, { movementId: "m3", userId: "p" }], "p"), "m3");
   assert.equal(L.undoable(s(), [{ movementId: "g", userId: "gm" }], "p"), null);
 });
+
+test("standing needs half of walking speed left and a speed above 0", async () => {
+  const { standCheck, freshTurn } = await import("../scripts/logic.js");
+  const move = { walk: 30 };
+  assert.equal(standCheck(move, freshTurn(1), 15).ok, true);
+  assert.deepEqual(standCheck(move, freshTurn(1), 20), { ok: false, speed: 30, cost: 15, remaining: 10 });
+  assert.equal(standCheck({ walk: 25 }, freshTurn(1), 13).ok, true); // 12 needed, 12 left
+  assert.equal(standCheck({ walk: 0 }, freshTurn(1), 0).ok, false);
+  assert.equal(standCheck(move, { ...freshTurn(1), dashes: 1 }, 20).ok, true);
+});

@@ -92,6 +92,14 @@ export function applyDash(state, option) {
   return next;
 }
 
+// Standing from Prone costs half of walking speed. It needs that much movement left, and a speed above 0.
+export function standCheck(movement, state, spent) {
+  const speed = movement?.walk || 0;
+  const cost = Math.floor(speed / 2);
+  const remaining = Math.max(0, budget(movement, "walk", state) - spent);
+  return { ok: speed > 0 && remaining >= cost, speed, cost, remaining };
+}
+
 // What using an activity marks. Returns null when it costs none of the three.
 export function applyUse(state, { activation, isAttack, myTurn }) {
   let slot = activation;
