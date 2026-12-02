@@ -4,6 +4,7 @@ import { createRace, playRound, activePower, dcFor, ending } from "./race-engine
 import { SKILL_NAMES } from "./race-data.js";
 import { broadcast, controllerActive } from "./controller.js";
 import { coverTitle } from "./cover.js";
+import { awardRibbons } from "./ribbon.js";
 
 const freshUi = () => ({ phase: "pick", picks: {}, edges: {}, result: null });
 
@@ -104,6 +105,7 @@ export async function roll() {
     state.ctl.run = out.run;
     state.ctl.ui = { ...freshUi(), phase: "result", result: out.result };
     await chatCards(race, party, out);
+    if (out.run.finished && out.run.winners.length) await awardRibbons(out.run, party, state.ctl);
     await broadcast();
   } finally { rolling = false; }
 }
