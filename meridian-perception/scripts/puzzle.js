@@ -1,5 +1,5 @@
 /**
- * Meridian glyph puzzle: a point of interest that can be searched (also in combat), traced,
+ * Meridian glyph puzzle: a point of interest that can be investigated (also in combat, with no countdown), traced,
  * targeted and damaged.
  *
  * poi.puzzle = { dc, needed, words: [..], help, solvedText, brokenText,
@@ -17,8 +17,9 @@ export const stateOf = (region) => ({ found: 0, solved: false, broken: false, tr
 export const isLocked = (region, poi) => !!poi?.unlockOnDamage && !region.getFlag(ID, "unlocked");
 
 export function combatInfo(actor, combat = game.combat) {
-  const inCombat = !!combat?.started && combat.combatants.some((c) => c.actor?.id === actor.id);
+  const inCombat = !!combat && combat.combatants.some((c) => c.actor?.id === actor.id); // in the encounter, even before Begin Combat
   if (!inCombat) return { inCombat: false, myTurn: false, turnKey: null };
+  if (!combat.started) return { inCombat, myTurn: true, turnKey: `${combat.id}:not-started` };
   return { inCombat, myTurn: combat.combatant?.actor?.id === actor.id, turnKey: `${combat.id}:${combat.round}:${combat.turn}` };
 }
 
@@ -44,13 +45,13 @@ export function gmSearch(regionUuid, actorUuid, total) {
     let word = null;
     if (ok) { word = cfg.words?.[st.found] ?? null; st.found += 1; st.solved = st.found >= needed; }
     await region.setFlag(ID, "puzzle", st);
-    await say(`<p><strong>${esc(actor.name)}</strong> searched the glyph: <strong>${Number(total)}</strong> vs DC ${Number(cfg.dc ?? 12)}. ${ok ? `Word ${st.found} of ${needed}.` : "No word."}${ok && c.inCombat ? " Their turn ends." : ""}</p>`, gmIds());
+    await say(`<p><strong>${esc(actor.name)}</strong> investigated the glyph: <strong>${Number(total)}</strong> vs DC ${Number(cfg.dc ?? 12)}. ${ok ? `Word ${st.found} of ${needed}.` : "No word."}${ok && c.inCombat && game.combat?.started ? " Their turn ends." : ""}</p>`, gmIds());
     if (st.solved) {
       await say(`<div class="meridian-perception"><p><strong>${(cfg.words ?? []).map(esc).join(" ")}</strong></p><p>${cfg.solvedText ?? "The glyph goes dark."}</p></div>`);
       await say("<p>The glyph is off. Stop any effect that depends on it.</p>", gmIds());
     }
     let endedTurn = false;
-    if (ok && c.inCombat) { await game.combat.nextTurn(); endedTurn = true; }
+    if (ok && c.inCombat && game.combat?.started) { await game.combat.nextTurn(); endedTurn = true; }
     return { ok, word, found: st.found, needed, solved: st.solved, endedTurn };
   });
 }
@@ -105,8 +106,8 @@ export function gmDamaged(actor) {
 }
 
 const ERRORS = {
-  missing: "That could not be done. Tell the GM.", done: "The glyph is already off.", turn: "You can only search on your own turn.",
-  tried: "You already searched this turn.", combat: "You cannot trace the design during a fight.",
+  missing: "That could not be done. Tell the GM.", done: "The glyph is already off.", turn: "You can only investigate on your own turn.",
+  tried: "You already investigated this turn.", combat: "You cannot trace the design during a fight.",
   already: "You already have a tracing.", noitem: "The tracing item is missing. Tell the GM.", nogm: "The GM needs to be connected."
 };
 const warn = (code) => ui.notifications.warn(ERRORS[code] ?? ERRORS.missing);
@@ -121,11 +122,11 @@ export async function openPuzzle(region, actor, h) {
   const known = (cfg.words ?? []).slice(0, st.found).map(esc).join(", ");
   const best = (actor.getFlag(ID, "done") ?? {})[h.key];
   const buttons = [];
-  if (near && !off) buttons.push({ action: "search", label: c.inCombat ? "Search (your turn)" : "Search" });
+  if (near && !off) buttons.push({ action: "search", label: c.inCombat ? "Investigate (your turn)" : "Investigate" });
   if (near && !c.inCombat && cfg.traceItem && !st.traced.includes(actor.id)) buttons.push({ action: "trace", label: "Trace the design" });
   if (target && !st.broken) buttons.push({ action: "target", label: "Target to attack" });
   buttons.push({ action: "close", label: "Close" });
-  const content = `<div>${h.image}<p style="margin-top:.6em">${poi.basic ?? ""}</p>${off ? "<p><em>The glyph is off.</em></p>" : (cfg.help ?? "")}<p><strong>Words deciphered: ${st.found} of ${Number(cfg.needed ?? 2)}</strong>${known ? `: ${known}` : ""}</p>${best !== undefined ? `<hr>${h.tierHtml(best)}` : ""}${near ? "" : "<p><em>Get within 2 squares to search or trace.</em></p>"}</div>`;
+  const content = `<div>${h.image}<p style="margin-top:.6em">${poi.basic ?? ""}</p>${off ? "<p><em>The glyph is off.</em></p>" : (cfg.help ?? "")}<p><strong>Words deciphered: ${st.found} of ${Number(cfg.needed ?? 2)}</strong>${known ? `: ${known}` : ""}</p>${best !== undefined ? `<hr>${h.tierHtml(best)}` : ""}${near ? "" : "<p><em>Get within 2 squares to investigate or trace.</em></p>"}</div>`;
   const choice = await DV.wait({ window: { title: poi.name, icon: "fa-solid fa-magnifying-glass" }, position: { width: 520 }, content, buttons, rejectClose: false });
 
   if (choice === "target") {
@@ -157,7 +158,7 @@ export async function openPuzzle(region, actor, h) {
     ? `<p>You decipher a word: <strong>${esc(res.word)}</strong>.</p>${res.solved ? `<p>${cfg.solvedText ?? ""}</p>` : "<p>One more to find.</p>"}${res.endedTurn ? "<p><em>Your turn is over.</em></p>" : ""}`
     : "<p>The lines will not resolve into a word.</p>";
   const text = `${result}<hr>${h.tierHtml(Math.max(total, best ?? total))}`;
-  await ChatMessage.create({ speaker: { alias: `You search: ${poi.name}` }, whisper: [...new Set([game.user.id, ...gmIds()])], content: `<div class="meridian-perception">${text}</div>` });
+  await ChatMessage.create({ speaker: { alias: `You investigate: ${poi.name}` }, whisper: [...new Set([game.user.id, ...gmIds()])], content: `<div class="meridian-perception">${text}</div>` });
   await DV.prompt({ window: { title: poi.name }, position: { width: 520 }, content: `<div>${text}</div>`, ok: { label: "Close" }, rejectClose: false });
 }
 
