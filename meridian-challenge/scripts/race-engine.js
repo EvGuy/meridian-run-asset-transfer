@@ -1,4 +1,6 @@
-/** Pure race rules: no Foundry calls, so node can test them. */
+/** Pure race rules: no Foundry calls, so node can test them. Team puzzles live in team-engine.js. */
+import { teamEnding } from "./team-engine.js";
+
 export function createRace(race, runners) {
   return {
     round: 0,                                   // index of the round about to be played
@@ -74,6 +76,7 @@ export function playRound(race, runIn, runners, picks, edges = {}, rng = Math.ra
 
 export function ending(race, run, runners) {
   if (!run.finished) return null;
+  if (race.mode === "team") return teamEnding(race, run);
   if (!run.winners.length) return { ...race.endings.rival, won: false };
   const names = runners.filter((r) => run.winners.includes(r.id)).map((r) => r.name);
   const head = names.length > 1 ? `${names.join(" and ")} catch him together!` : `${names[0]} catches him!`;

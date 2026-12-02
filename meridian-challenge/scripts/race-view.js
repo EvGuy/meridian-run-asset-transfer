@@ -10,15 +10,16 @@ export function raceBodyHtml(v, { me, isCtl, esc, names }) {
     const state = r.result || r.finished ? "" : p.picked ? "ready" : "";
     return `<span class="mc-runner ${state}"><span class="mc-runner-name">${esc(p.name)}</span><span class="mc-pips">${pips}</span></span>`;
   }).join("");
-  const heading = r.phase === "intro" ? v.name : `Round ${r.roundNo} of ${r.rounds}: ${esc(r.title)}`;
+  const heading = r.phase === "intro" ? v.name : r.team ? esc(r.title) : `Round ${r.roundNo} of ${r.rounds}: ${esc(r.title)}`;
   parts.push(`<div class="mc-race-head">${heading}</div>`);
-  if (r.phase !== "intro") parts.push(`<div class="mc-board">${board}</div>`);
+  if (r.phase !== "intro") parts.push(`<div class="mc-board">${r.team ? teamBoard(r, esc) : board}</div>`);
 
   if (r.phase === "intro") {
     parts.push(`<div class="mc-desc">${esc(r.text)}</div>`);
     if (isCtl) parts.push(`<div class="mc-actions"><button data-act="race-begin">Start Round 1</button></div>`);
   } else if (r.phase === "pick") {
     parts.push(`<div class="mc-desc">${esc(r.text)}</div>`);
+    if (r.team) parts.push(`<div class="mc-power">The party needs <b>${r.team.need}</b> ${r.team.need === 1 ? "success" : "successes"} to get through this.</div>`);
     if (r.power) parts.push(`<div class="mc-power"><b>${esc(r.power.name)}.</b> ${esc(r.power.text)}</div>`);
     const mine = r.runners.find((p) => p.id === me);
     if (mine) {
@@ -42,6 +43,13 @@ export function raceBodyHtml(v, { me, isCtl, esc, names }) {
     } else if (!r.finished) parts.push(`<div class="mc-wait">Waiting for the GM to continue…</div>`);
   }
   return parts.join("");
+}
+
+/** Team puzzles show the party's latches, then everyone's name. */
+function teamBoard(r, esc) {
+  const pips = Array.from({ length: r.team.total }, (_, i) => `<span class="mc-pip ${i < r.team.opened ? "on" : ""}"></span>`).join("");
+  const names = r.runners.map((p) => `<span class="mc-runner ${!r.result && !r.finished && p.picked ? "ready" : ""}"><span class="mc-runner-name">${esc(p.name)}</span></span>`).join("");
+  return `<span class="mc-runner"><span class="mc-runner-name">Latches</span><span class="mc-pips">${pips}</span></span>${names}`;
 }
 
 /** The ending gets its own screen so its picture and text have room. */
