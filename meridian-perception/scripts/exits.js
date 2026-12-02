@@ -37,6 +37,7 @@ const centerInside = (t, r) => {
   return x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h;
 };
 
+const squaresAway = (doc, rect) => squaresBetween(tokenRect(doc), rect, doc.parent.grid.size);
 const inReach = (doc, rect) => squaresBetween(tokenRect(doc), rect, doc.parent.grid.size) <= REACH;
 
 /** Tokens this user could send through the exit. */
@@ -90,7 +91,7 @@ async function performExit({ sceneId, regionId, tokenIds, userId }) {
   const from = rectOf(region);
   const docs = tokenIds.map((id) => scene.tokens.get(id)).filter((d) =>
     d && (user.isGM || (d.testUserPermission(user, "OWNER") && inReach(d, from))));
-  if (!docs.length) return { ok: false, reason: `Get within ${REACH} squares first.` };
+  if (!docs.length) return { ok: false, reason: `You're too far away. Get within ${REACH} squares first.` };
   const to = rectOf(target);
   const spots = arrivalSpots(scene, to, docs);
   for (let i = 0; i < docs.length; i++) {
@@ -108,6 +109,14 @@ export async function openExit(region) {
   if (!target || openWindow) return;
   const docs = travellers(region);
   const label = labelOf(exit);
+  if (!game.user.isGM && !docs.length) {
+    // Visible but out of reach: say so plainly instead of opening a window with nothing to press.
+    const rect = rectOf(region);
+    const mine = region.parent.tokens.filter((t) => t.isOwner && !t.hidden);
+    const away = mine.length ? Math.ceil(Math.min(...mine.map((t) => squaresAway(t, rect)))) : null;
+    const how = away ? ` You are about ${away} squares away.` : "";
+    return ui.notifications.warn(`You're too far away to use that. Move within ${REACH} squares of it first.${how}`);
+  }
   const names = docs.map((d) => esc(d.name)).join(", ");
   const hint = docs.length ? `<p>Going: <strong>${names}</strong></p>`
     : game.user.isGM ? "<p>No token selected. Select tokens first to send them through.</p>"
@@ -198,11 +207,11 @@ function drawSymbol(region) {
   return c;
 }
 
-/** Players see a symbol only if revealed and in their current sight. */
+/** Players see a symbol only if revealed and its centre is in direct sight of one of their tokens (no remembered fog). */
 function updateVisibility() {
   if (!layer || layer.destroyed) return;
   for (const c of layer.children) {
-    c.visible = game.user.isGM || canvas.visibility.testVisibility({ x: c.x, y: c.y }, { tolerance: canvas.grid.size / 2 });
+    c.visible = game.user.isGM || canvas.visibility.testVisibility({ x: c.x, y: c.y }, { tolerance: 0 });
   }
 }
 
