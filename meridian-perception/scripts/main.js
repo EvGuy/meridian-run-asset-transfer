@@ -371,6 +371,22 @@ function clearPois() {
   if (poiTick) { canvas.app.ticker.remove(poiTick); poiTick = null; }
   if (poiLayer) { poiLayer.destroy({ children: true }); poiLayer = null; }
 }
+/** Players: a small label on an outline whose character is too far to use it. Same character choice as the click. */
+function farLabel(g, b, text) {
+  const gs = canvas.grid.size;
+  const t = new foundry.canvas.containers.PreciseText(text, new PIXI.TextStyle({
+    fontFamily: "Signika", fontSize: Math.round(gs * 0.26), fill: 0xffffff, stroke: 0x000000, strokeThickness: 5, align: "center" }));
+  t.anchor.set(0.5, 1);
+  t.position.set(b.x + b.w / 2, b.y - 6);
+  t.eventMode = "none";
+  g.addChild(t);
+}
+function tooFarFor(actor, b) {
+  if (game.user.isGM) return false;
+  const tk = actor && tokenFor(actor);
+  return !tk || squaresAway(tk, b) > 2;
+}
+
 function refreshPois() {
   clearPois();
   const scene = canvas.scene; if (!scene || !canvas.ready) return;
@@ -390,6 +406,7 @@ function refreshPois() {
     if (!isGM && !actors.some(ac => canSee(tokenFor(ac), b))) continue;
     const done = actors.some(a => (a.getFlag(ID, "done") ?? {})[key] !== undefined);
     const g = new PIXI.Graphics();
+    const pickPoi = sel.find(x => x && x.isOwner && x.type === "character") ?? actors.find(x => (x.getFlag(ID, "revealed") ?? {})[key]) ?? actors[0];
     const col = done ? 0xd9b84a : 0x3ddc5a, a = (!seen && isGM) ? 0.3 : (done ? 0.6 : 1);
     g.lineStyle(done ? 3 : 5, col, a).beginFill(col, (done ? 0.05 : 0.08) * a).drawRoundedRect(b.x, b.y, b.w, b.h, 10).endFill();
     g.eventMode = "static"; g.cursor = "pointer"; g.hitArea = new PIXI.Rectangle(b.x, b.y, b.w, b.h);
@@ -400,6 +417,7 @@ function refreshPois() {
       if (exitRegion) return globalThis.MeridianExits.openExit(exitRegion);
       openPoi(region).catch(e => console.error(ID, e));
     });
+    if (tooFarFor(pickPoi, b)) farLabel(g, b, "Too far. Move within 2 squares to investigate");
     (poiLayer ??= new PIXI.Container()).addChild(g);
     if (done) g.alpha = a; else gfxs.push([g, a]);
   }
@@ -411,6 +429,7 @@ function refreshPois() {
     if (!isGM && !actors.some(ac => canSee(tokenFor(ac), b))) continue;
     const a = (!seen && isGM) ? 0.3 : 1;
     const g = new PIXI.Graphics();
+    const pickTrap = sel.find(x => x && x.isOwner && x.type === "character") ?? actors.find(x => (x.getFlag(ID, "revealed") ?? {})[tkey(scene, region)]) ?? actors[0];
     g.lineStyle(5, 0xff2222, a).beginFill(0xff2222, 0.1 * a).drawRoundedRect(b.x, b.y, b.w, b.h, 10).endFill();
     g.eventMode = "static"; g.cursor = "pointer"; g.hitArea = new PIXI.Rectangle(b.x, b.y, b.w, b.h);
     g.on("pointerdown", (ev) => {
@@ -419,6 +438,7 @@ function refreshPois() {
       if (exitRegion) return globalThis.MeridianExits.openExit(exitRegion);
       openTrap(region).catch(e => console.error(ID, e));
     });
+    if (tooFarFor(pickTrap, b)) farLabel(g, b, "Too far. Move within 2 squares");
     (poiLayer ??= new PIXI.Container()).addChild(g); gfxs.push([g, a]);
   }
   if (!poiLayer) return;
