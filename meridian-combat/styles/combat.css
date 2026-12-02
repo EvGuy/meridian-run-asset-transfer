@@ -4,3 +4,7 @@
 .mc-bar .mc-icon i { margin: 0; }
 .mc-bar .mc-used { opacity: 0.4; text-decoration: line-through; background: rgba(128, 128, 128, 0.35); }
 .mc-bar .mc-left { font-size: 11px; white-space: nowrap; margin-left: 2px; }
+
+/* Long Dash labels wrap inside their own button instead of spilling out (FQ-48). */
+.meridian-combat-dialog .form-footer { flex-wrap: wrap; }
+.meridian-combat-dialog .form-footer button { flex: 1 1 100%; height: auto; min-height: var(--button-size, 2rem); padding: 0.35em 0.75em; line-height: 1.3; white-space: normal; text-align: center; }

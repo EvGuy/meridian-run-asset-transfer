@@ -28,6 +28,7 @@ globalThis.socketlib = { registerModule: () => ({
   register: (n, f) => (registered[n] = f),
   executeAsGM: async (n, ...a) => registered[n].call({ socketdata: { userId: game.user.id } }, ...a)
 }) };
+game.combats = [combat];
 await import("../scripts/main.js");
 hooks.init(); hooks["socketlib.ready"]();
 
@@ -142,6 +143,52 @@ test("standing charges half speed, or only what is left after a GM override", as
   assert.equal(flags.turn.stood, 12);
   fresh(); spend(20);
   hooks.deleteActiveEffect(prone());
+  await tick();
+  assert.equal(flags.turn.stood, 5);
+});
+
+const proneUpd = () => {
+  const effect = prone();
+  effect.disabled = false; effect.disabledSet = 0;
+  effect.update = async (c) => { if (hooks.preUpdateActiveEffect(effect, c) !== false) effect.disabledSet++; };
+  return effect;
+};
+test("disabling Prone from the sheet is held like deleting it", async () => {
+  fresh(); spend(15); pick = "stop";
+  const effect = proneUpd();
+  assert.equal(hooks.preUpdateActiveEffect(effect, { disabled: true }), false);
+  assert.equal(hooks.preUpdateActiveEffect(effect, { name: "x" }), undefined);
+  assert.equal(hooks.preUpdateActiveEffect(effect, { disabled: false }), undefined);
+  await tick();
+  assert.equal(effect.disabledSet, 0);
+  fresh(); spend(15); pick = "dash";
+  const second = proneUpd();
+  assert.equal(hooks.preUpdateActiveEffect(second, { disabled: true }), false);
+  await tick();
+  assert.deepEqual([flags.turn.dashes, second.disabledSet], [1, 1]);
+  fresh(); spend(0);
+  assert.equal(hooks.preUpdateActiveEffect(proneUpd(), { disabled: true }), undefined);
+});
+test("a blocked stand redraws the sheet so the switch is right", async () => {
+  fresh(); spend(15); pick = "stop";
+  let drawn = 0; actor.sheet = { render: () => drawn++ };
+  hooks.preDeleteActiveEffect(prone());
+  await tick(); await new Promise((r) => setTimeout(r, 150));
+  delete actor.sheet;
+  assert.ok(drawn >= 1);
+});
+test("Dash works while the GM views a different scene", async () => {
+  fresh(); spend(15); pick = "dash";
+  const viewed = game.combat; game.combat = { started: false, combatants: byId([]) };
+  const effect = prone();
+  assert.equal(hooks.preDeleteActiveEffect(effect), false);
+  await tick();
+  game.combat = viewed;
+  assert.deepEqual([flags.turn.dashes, effect.deleted], [1, 1]);
+});
+test("a GM disabling Prone is charged only what is left", async () => {
+  fresh(); spend(20);
+  hooks.updateActiveEffect(prone(), { disabled: true });
   await tick();
   assert.equal(flags.turn.stood, 5);
 });

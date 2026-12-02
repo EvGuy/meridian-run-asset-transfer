@@ -17,10 +17,22 @@ function combatantFor(token) {
   if (!combat?.started || !token) return null;
   return combat.combatants.find((c) => c.tokenId === token.id && c.sceneId === token.parent?.id) ?? null;
 }
+// Searches every combat, so a GM viewing another scene still finds the fight (FQ-47).
 function combatantForActor(actor) {
-  const combat = game.combat;
-  if (!combat?.started || !actor) return null;
-  return combat.combatants.find((c) => c.actor?.uuid === actor.uuid) ?? null;
+  if (!actor) return null;
+  for (const combat of [game.combat, ...game.combats]) {
+    if (!combat?.started) continue;
+    const found = combat.combatants.find((c) => c.actor?.uuid === actor.uuid);
+    if (found) return found;
+  }
+  return null;
+}
+function findCombatant(id) {
+  for (const combat of game.combats) {
+    const found = combat.combatants.get(id);
+    if (found) return found;
+  }
+  return null;
 }
 const isTurn = (combatant) => combatant.parent.combatant?.id === combatant.id;
 
@@ -31,7 +43,7 @@ const serial = (fn) => { const run = queue.then(fn, fn); queue = run.catch(() =>
 
 function write(combatantId, userId, change, { gmOnly = false } = {}) {
   return serial(async () => {
-    const combatant = game.combat?.combatants.get(combatantId);
+    const combatant = findCombatant(combatantId);
     const user = game.users.get(userId);
     if (!combatant || !user || !isPC(combatant.actor)) return false;
     if (gmOnly && !user.isGM) return false;
@@ -105,6 +117,7 @@ async function offerMore(tokenId, combatant, { text, refusal }, replay) {
     }
     const choice = await foundry.applications.api.DialogV2.wait({
       window: { title: "Out of movement" },
+      classes: ["meridian-combat-dialog"],
       content: `<p>${text}</p><p>Use something to get more movement?</p>`,
       buttons: [...options.map((o) => ({ action: o.key, label: o.label })), { action: "stop", label: "Stay here", default: true }],
       rejectClose: false
@@ -160,11 +173,15 @@ function onPreMove(token, movement) {
 const spentBy = (combatant) => pathCost(historyOf(combatant), gmIds(), teleports);
 
 // Stops a player standing up without enough movement. Only a plain Prone condition is held,
-// so an effect that also does something else can still end.
-function onPreDeleteEffect(effect) {
+// so an effect that also does something else can still end. Standing happens by deleting
+// the effect (token menu, Conditions switch) or by disabling it (Passive Effects switch).
+function holdStand(effect, retry) {
   if (!enabled() || game.user.isGM || !effect.statuses?.has("prone") || effect.statuses.size > 1) return;
   const combatant = combatantForActor(effect.parent);
   if (!combatant || !isPC(combatant.actor) || !isTurn(combatant)) return;
+  // A blocked stand leaves the sheet's switch looking changed; draw it again.
+  const refresh = () => setTimeout(() => effect.parent?.sheet?.render?.(), 100);
+  refresh();
   if (asking.has(combatant.tokenId)) return false;
   const check = standCheck(speeds(combatant.actor), stateFor(combatant), spentBy(combatant));
   if (check.ok) return;
@@ -174,9 +191,14 @@ function onPreDeleteEffect(effect) {
   }
   const left = Math.floor(check.remaining);
   const message = { text: `Standing up takes ${check.cost} ft and you have ${left} ft left.`, refusal: `Not enough movement to stand: ${check.cost} ft needed, ${left} ft left.` };
-  offerMore(combatant.tokenId, combatant, message, () => effect.delete()).catch((e) => console.error(ID, e));
+  offerMore(combatant.tokenId, combatant, message, retry).catch((e) => console.error(ID, e)).finally(refresh);
   return false;
 }
+const onPreDeleteEffect = (effect) => holdStand(effect, () => effect.delete());
+const onPreUpdateEffect = (effect, changes) => {
+  if (changes?.disabled !== true || effect.disabled) return;
+  return holdStand(effect, () => effect.update({ disabled: true }));
+};
 
 /* ---------- undo and extra movement ---------- */
 
@@ -295,7 +317,7 @@ Hooks.on("moveToken", (token) => {
 });
 
 // Standing up from Prone on your own turn costs half your speed.
-Hooks.on("deleteActiveEffect", (effect) => {
+function chargeStand(effect) {
   if (!enabled() || !game.users.activeGM?.isSelf || !effect.statuses?.has("prone")) return;
   const combatant = combatantForActor(effect.parent);
   if (!combatant || !isPC(combatant.actor) || !isTurn(combatant)) return;
@@ -305,8 +327,11 @@ Hooks.on("deleteActiveEffect", (effect) => {
     const { cost, remaining } = standCheck(speeds(c.actor), state, spentBy(c));
     return { ...state, stood: state.stood + Math.min(cost, remaining) };
   });
-});
+}
+Hooks.on("deleteActiveEffect", chargeStand);
+Hooks.on("updateActiveEffect", (effect, changes) => { if (changes?.disabled === true) chargeStand(effect); });
 Hooks.on("preDeleteActiveEffect", onPreDeleteEffect);
+Hooks.on("preUpdateActiveEffect", onPreUpdateEffect);
 
 // Clear a creature's marks when its own turn starts. Going back within a round keeps them.
 Hooks.on("updateCombat", (combat, changes) => {
