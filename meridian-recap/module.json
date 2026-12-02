@@ -13,5 +13,5 @@
     "requires": [{ "id": "socketlib", "type": "module" }]
   },
   "manifest": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/main/meridian-recap/module.json",
-  "download": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/740aac1beb13151443856a1ded82f62d5e7716af/meridian-recap/meridian-recap.zip"
+  "download": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/590ab4c810a940df3db32344eda8689c7841e11c/meridian-recap/meridian-recap.zip"
 }
