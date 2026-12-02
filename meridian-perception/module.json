@@ -2,7 +2,7 @@
   "id": "meridian-perception",
   "title": "Meridian Perception",
   "description": "Room Perception region behavior: the first time a player character enters a room, a secret Perception check is rolled and tiered, pre-written text is whispered to that player.",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "socket": true,
   "compatibility": { "minimum": "13", "verified": "14" },
   "authors": [{ "name": "Evan" }],
@@ -14,5 +14,5 @@
   },
   "documentTypes": { "RegionBehavior": { "room": {} } },
   "manifest": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/main/meridian-perception/module.json",
-  "download": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/9adc41864792cc14998c1828fad303c41bf76823/meridian-perception/meridian-perception.zip"
+  "download": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/3c8b25783aaf834fc2f9850c4282ba8771f692ff/meridian-perception/meridian-perception.zip"
 }
