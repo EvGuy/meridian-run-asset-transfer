@@ -393,7 +393,13 @@ function refreshPois() {
     const col = done ? 0xd9b84a : 0x3ddc5a, a = (!seen && isGM) ? 0.3 : (done ? 0.6 : 1);
     g.lineStyle(done ? 3 : 5, col, a).beginFill(col, (done ? 0.05 : 0.08) * a).drawRoundedRect(b.x, b.y, b.w, b.h, 10).endFill();
     g.eventMode = "static"; g.cursor = "pointer"; g.hitArea = new PIXI.Rectangle(b.x, b.y, b.w, b.h);
-    g.on("pointerdown", (ev) => { ev.stopPropagation(); openPoi(region).catch(e => console.error(ID, e)); });
+    g.on("pointerdown", (ev) => {
+      ev.stopPropagation();
+      // An exit symbol sitting inside this outline wins the click (the outline would otherwise cover it).
+      const exitRegion = globalThis.MeridianExits?.exitAtPoint?.(ev.global);
+      if (exitRegion) return globalThis.MeridianExits.openExit(exitRegion);
+      openPoi(region).catch(e => console.error(ID, e));
+    });
     (poiLayer ??= new PIXI.Container()).addChild(g);
     if (done) g.alpha = a; else gfxs.push([g, a]);
   }
@@ -407,7 +413,12 @@ function refreshPois() {
     const g = new PIXI.Graphics();
     g.lineStyle(5, 0xff2222, a).beginFill(0xff2222, 0.1 * a).drawRoundedRect(b.x, b.y, b.w, b.h, 10).endFill();
     g.eventMode = "static"; g.cursor = "pointer"; g.hitArea = new PIXI.Rectangle(b.x, b.y, b.w, b.h);
-    g.on("pointerdown", (ev) => { ev.stopPropagation(); openTrap(region).catch(e => console.error(ID, e)); });
+    g.on("pointerdown", (ev) => {
+      ev.stopPropagation();
+      const exitRegion = globalThis.MeridianExits?.exitAtPoint?.(ev.global);
+      if (exitRegion) return globalThis.MeridianExits.openExit(exitRegion);
+      openTrap(region).catch(e => console.error(ID, e));
+    });
     (poiLayer ??= new PIXI.Container()).addChild(g); gfxs.push([g, a]);
   }
   if (!poiLayer) return;

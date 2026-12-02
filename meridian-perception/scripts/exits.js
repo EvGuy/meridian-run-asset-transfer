@@ -215,6 +215,18 @@ function updateVisibility() {
   }
 }
 
+/** The visible exit symbol under a canvas point (global screen position), or null. Lets overlapping
+ *  point-of-interest outlines hand the click to the symbol instead of swallowing it. */
+export function exitAtPoint(global) {
+  if (!layer || layer.destroyed) return null;
+  for (const c of [...layer.children].reverse()) {
+    if (!c.visible) continue;
+    const p = c.toLocal(global);
+    if (c.hitArea?.contains(p.x, p.y)) return canvas.scene.regions.get(c.regionId) ?? null;
+  }
+  return null;
+}
+
 export function refreshExits() {
   if (layer && !layer.destroyed) layer.destroy({ children: true });
   layer = null;
@@ -275,7 +287,7 @@ export function registerExits() {
   for (const h of ["createRegion", "updateRegion", "deleteRegion"]) {
     Hooks.on(h, (region) => { if (region.parent?.id === canvas.scene?.id) refreshExits(); });
   }
-  globalThis.MeridianExits = { openExit, refreshExits, makeExit, setExit };
+  globalThis.MeridianExits = { openExit, refreshExits, makeExit, setExit, exitAtPoint };
   if (globalThis.canvas?.ready) refreshExits();
 }
 
