@@ -68,7 +68,9 @@
 }
 
 /* ---------- Recap Studio ---------- */
-.mrs { display: flex; flex-direction: column; gap: 10px; padding: 8px 10px; font-size: 13px; }
+/* Scroll rule (every module window): the window body clips, the form inside scrolls, action bar stays pinned. */
+.meridian-recap-studio .window-content { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 0; }
+.mrs { display: flex; flex-direction: column; gap: 10px; padding: 8px 10px 0; font-size: 13px; flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden; }
 .mrs fieldset { border: 1px solid var(--color-border-light-tertiary, #7a7971); border-radius: 4px; padding: 6px 10px 10px; margin: 0; }
 .mrs legend { font-weight: 700; padding: 0 6px; }
 .mrs .mrs-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
