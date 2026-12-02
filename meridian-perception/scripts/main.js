@@ -410,12 +410,13 @@ function refreshPois() {
     const col = done ? 0xd9b84a : 0x3ddc5a, a = (!seen && isGM) ? 0.3 : (done ? 0.6 : 1);
     g.lineStyle(done ? 3 : 5, col, a).beginFill(col, (done ? 0.05 : 0.08) * a).drawRoundedRect(b.x, b.y, b.w, b.h, 10).endFill();
     g.eventMode = "static"; g.cursor = "pointer"; g.hitArea = new PIXI.Rectangle(b.x, b.y, b.w, b.h);
+    g.mpoiOpen = () => openPoi(region).catch(e => console.error(ID, e));
     g.on("pointerdown", (ev) => {
       ev.stopPropagation();
       // An exit symbol sitting inside this outline wins the click (the outline would otherwise cover it).
       const exitRegion = globalThis.MeridianExits?.exitAtPoint?.(ev.global);
       if (exitRegion) return globalThis.MeridianExits.openExit(exitRegion);
-      openPoi(region).catch(e => console.error(ID, e));
+      g.mpoiOpen();
     });
     if (tooFarFor(pickPoi, b)) farLabel(g, b, "Too far. Move within 2 squares to investigate");
     (poiLayer ??= new PIXI.Container()).addChild(g);
@@ -432,11 +433,12 @@ function refreshPois() {
     const pickTrap = sel.find(x => x && x.isOwner && x.type === "character") ?? actors.find(x => (x.getFlag(ID, "revealed") ?? {})[tkey(scene, region)]) ?? actors[0];
     g.lineStyle(5, 0xff2222, a).beginFill(0xff2222, 0.1 * a).drawRoundedRect(b.x, b.y, b.w, b.h, 10).endFill();
     g.eventMode = "static"; g.cursor = "pointer"; g.hitArea = new PIXI.Rectangle(b.x, b.y, b.w, b.h);
+    g.mpoiOpen = () => openTrap(region).catch(e => console.error(ID, e));
     g.on("pointerdown", (ev) => {
       ev.stopPropagation();
       const exitRegion = globalThis.MeridianExits?.exitAtPoint?.(ev.global);
       if (exitRegion) return globalThis.MeridianExits.openExit(exitRegion);
-      openTrap(region).catch(e => console.error(ID, e));
+      g.mpoiOpen();
     });
     if (tooFarFor(pickTrap, b)) farLabel(g, b, "Too far. Move within 2 squares");
     (poiLayer ??= new PIXI.Container()).addChild(g); gfxs.push([g, a]);
@@ -448,6 +450,20 @@ function refreshPois() {
   poiTick = (dt) => { t += dt.deltaTime ?? dt; const pulse = 0.65 + 0.35 * Math.sin(t / 12); for (const [g, a] of gfxs) g.alpha = pulse * a; };
   canvas.app.ticker.add(poiTick);
 }
+/* A token sitting on an outline (for example the disc) can take the click before the outline does.
+ * This stage listener catches a left click the outline never saw and opens the outline under it,
+ * smallest outline first. Players only; the GM keeps normal token clicks. */
+function stageFallback(ev) {
+  if (game.user.isGM || ev.button !== 0 || !poiLayer || poiLayer.destroyed) return;
+  const p = poiLayer.toLocal(ev.global);
+  const hits = poiLayer.children.filter(g => g.visible && g.hitArea?.contains(p.x, p.y));
+  if (!hits.length) return;
+  const exitRegion = globalThis.MeridianExits?.exitAtPoint?.(ev.global);
+  if (exitRegion) return globalThis.MeridianExits.openExit(exitRegion);
+  hits.sort((a, b) => a.hitArea.width * a.hitArea.height - b.hitArea.width * b.hitArea.height);
+  hits[0].mpoiOpen?.();
+}
+Hooks.on("canvasReady", () => { try { canvas.stage.off("pointerdown", stageFallback); canvas.stage.on("pointerdown", stageFallback); } catch (e) { console.warn(ID, e); } });
 for (const h of ["canvasReady", "updateActor", "controlToken", "updateRegion", "createRegion", "deleteRegion", "updateToken"]) Hooks.on(h, () => { try { refreshPois(); } catch (e) { console.warn(ID, e); } });
 Hooks.on("canvasTearDown", clearPois);
 
