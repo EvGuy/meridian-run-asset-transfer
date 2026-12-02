@@ -1,5 +1,6 @@
 /** Catch the Boggle. Table text mirrors Session 02-01. Only player-safe text and rule numbers live here.
     `text` is shown to everyone. `speech` is read aloud by the GM and is only ever put on the GM panel. */
+import { OPEN_BERTRUDE } from "./team-data.js";
 const img = (name) => `modules/meridian-challenge/assets/scenes/boggle-${name}.webp`;
 
 export const CATCH_THE_BOGGLE = {
@@ -11,8 +12,8 @@ export const CATCH_THE_BOGGLE = {
   rival: "Granny Maud",
   intro: {
     image: img("announce"),
-    text: "The hedge wizard clambers onto a feast table, plants one boot squarely in a pie and announces the first of the wedding games: Catch the Boggle. Over by the cake, a greasy little man in a prize ribbon gives the crowd a lazy wave. He won this game last year, and he looks very pleased about it.",
-    speech: [{ who: "Hedge wizard", line: "Game One: Catch the Boggle!" }, { who: "Pudding", line: "Sssame winner asss lassst year. Me." }]
+    text: "The hedge wizard clambers onto a feast table, plants one boot squarely in a pie and announces the first of the wedding games: Catch the Boggle. He nods to his apprentice over by the cake, a wily little boggle named Pudding in a prize ribbon, who gives the crowd a lazy wave. The wizard warns that of all the folk in the world, none are more mischievous than boggles, and Pudding is the worst of the lot. Pudding won this game last year, and he looks very pleased about it.",
+    speech: [{ who: "Hedge wizard", line: "Game One: Catch the Boggle!" }, { who: "Hedge wizard", line: "Don't let Pudding fool you. Of all the folk in the world, none are more mischievous than boggles, and he's the worst of the lot." }, { who: "Pudding", line: "Sssame winner asss lassst year. Me." }]
   },
   pets: ["sssprout", "dumpling", "buttercup", "muffin", "sssausage", "sssunshine"],
   taunts: [
@@ -74,14 +75,15 @@ export const CATCH_THE_BOGGLE = {
       loses: "his trousers" }
   ],
   finalLoss: "The catch takes everything he has left. Only the ribbon survives.",
+  earlyWinNote: "Early win (caught before Round 4): Pudding tries to shake you off, wriggling out of his shirt and trousers as he twists to get free, but you hold fast. He ends up exactly as in the picture.",
   endings: {
     player: { image: img("win"), text: "The hedge wizard hauls Pudding's arm into the air like a prizefighter's while the crowd cheers. Pudding scowls, down to his ribbon, with the wizard's big floppy hat held firmly out in front.", speech: [{ who: "Pudding", line: "I had a cramp." }] },
     rival: { image: img("maud"), title: "Granny Maud wins!", text: "While everyone else is still catching their breath, Granny Maud strolls up and takes Pudding by one long ear. She leads him off across the fairground, bundled in her shawl with his ribbon pinned to it. He sighs, and doesn't even argue.", speech: [{ who: "Pudding", line: "Hello, Maud." }] }
   }
 };
 
-export const RACES = { [CATCH_THE_BOGGLE.id]: CATCH_THE_BOGGLE };
+export const RACES = { [CATCH_THE_BOGGLE.id]: CATCH_THE_BOGGLE, [OPEN_BERTRUDE.id]: OPEN_BERTRUDE };
 export const SKILL_NAMES = {
   acr: "Acrobatics", ani: "Animal Handling", ath: "Athletics", dec: "Deception", ins: "Insight", itm: "Intimidation",
-  inv: "Investigation", per: "Persuasion", prc: "Perception", prf: "Performance", slt: "Sleight of Hand", ste: "Stealth"
+  his: "History", inv: "Investigation", thf: "Thieves' Tools", per: "Persuasion", prc: "Perception", prf: "Performance", slt: "Sleight of Hand", ste: "Stealth"
 };

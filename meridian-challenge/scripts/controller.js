@@ -44,6 +44,8 @@ function toParty(actor) {
     const s = actor.system?.skills?.[k];
     skills[k] = Number(s?.total ?? s?.mod ?? 0);
   }
+  // Thieves' Tools is a tool check, not a skill. Use the actor's tool total, or their Dexterity modifier if they have none.
+  skills.thf = Number(actor.system?.tools?.thief?.total ?? actor.system?.abilities?.dex?.mod ?? 0);
   const user = userFor(actor);
   return { id: actor.id, name: actor.name, img: actor.img, skills, userId: user?.id ?? null, userName: user?.name ?? null };
 }

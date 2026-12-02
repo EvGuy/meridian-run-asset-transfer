@@ -296,7 +296,7 @@ export class ChallengeManager extends ApplicationV2 {
           <button data-act="start" data-id="${s.id}">Start</button><button data-act="edit" data-id="${s.id}">Edit JSON</button>
           <button data-act="dup" data-id="${s.id}">Duplicate</button><button data-act="del" data-id="${s.id}">Delete</button></div>`).join("")
       : `<div class="mc-hint" style="padding:.6rem">No sequences yet. Add the sample to try it.</div>`;
-    const races = Object.values(RACES).map((r) => `<div class="mc-mgr-row"><span class="mc-mgr-name">${esc(r.name)}<em>built-in race · ${r.rounds.length} rounds</em></span>
+    const races = Object.values(RACES).map((r) => `<div class="mc-mgr-row"><span class="mc-mgr-name">${esc(r.name)}<em>built-in ${r.mode === "team" ? "team puzzle" : "race"} · ${r.rounds.length} rounds</em></span>
       <button data-act="start-race" data-id="${r.id}">Start</button></div>`).join("");
     return `<div class="mc-wrap mc-mgr">${races}${rows}
       <div class="mc-actions"><button data-act="sample">+ Add sample challenge</button><button data-act="new">+ New (JSON)</button></div></div>`;
