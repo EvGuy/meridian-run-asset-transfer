@@ -1,0 +1,28 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { ribbonData, ribbonRecipients, RIBBON_FLAG } from "../scripts/ribbon.js";
+
+test("ribbon is a one-use consumable that casts the given spell", () => {
+  const d = ribbonData("Compendium.dnd5e.spells.Item.abc");
+  assert.equal(d.type, "consumable");
+  assert.equal(d.system.uses.max, "1");
+  assert.equal(d.system.uses.autoDestroy, true);
+  const [a] = Object.values(d.system.activities);
+  assert.equal(a.type, "cast");
+  assert.equal(a._id.length, 16);
+  assert.equal(a.spell.uuid, "Compendium.dnd5e.spells.Item.abc");
+  assert.equal(a.activation.type, "bonus");
+  assert.equal(a.consumption.targets[0].type, "itemUses");
+  assert.equal(d.flags["meridian-challenge"][RIBBON_FLAG], true);
+});
+
+test("only winners get one; a rival win gives nothing", () => {
+  assert.deepEqual(ribbonRecipients({ winners: ["a"] }, () => false), ["a"]);
+  assert.deepEqual(ribbonRecipients({ winners: [] }, () => false), []);
+});
+
+test("a tie shares it; holders and already-awarded are skipped", () => {
+  assert.deepEqual(ribbonRecipients({ winners: ["a", "b"] }, () => false), ["a", "b"]);
+  assert.deepEqual(ribbonRecipients({ winners: ["a", "b"] }, (id) => id === "a"), ["b"]);
+  assert.deepEqual(ribbonRecipients({ winners: ["a", "b"] }, () => false, new Set(["b"])), ["a"]);
+});

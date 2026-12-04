@@ -4,6 +4,7 @@ import * as C from "./controller.js";
 import { pickSkill } from "./race.js";
 import { ChallengeManager, ChallengeWindow, onSync } from "./ui.js";
 import { SAMPLE_CHALLENGE } from "./sample-challenge.js";
+import { giveRibbon } from "./ribbon.js";
 
 Hooks.once("init", () => {
   store.registerSettings();
@@ -31,6 +32,7 @@ Hooks.once("ready", () => {
     openManager,
     start: (id, actors) => C.startChallenge(id, actors),
     startRace: (id, actors) => C.startRace(id, actors),
+    giveRibbon,
     close: () => C.closeAll(),
     store,
     sample: SAMPLE_CHALLENGE,
