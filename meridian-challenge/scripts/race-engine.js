@@ -15,7 +15,7 @@ export function createRace(race, runners) {
 export const leaderScore = (run) => Math.max(0, ...Object.values(run.score));
 export const dcFor = (race, score) => (score >= race.target - 1 ? race.catchDc : race.dc);
 /** Powers come from the score at the START of a round, so they begin the round after it is reached. */
-export const activePower = (race, run) => race.powers.find((p) => p.leader === leaderScore(run)) ?? null;
+export const activePower = (race, run) => (race.powers ?? []).find((p) => p.leader === leaderScore(run)) ?? null;
 const die = (rng) => 1 + Math.floor(rng() * 20);
 
 export function playRound(race, runIn, runners, picks, edges = {}, rng = Math.random) {

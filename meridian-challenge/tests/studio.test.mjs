@@ -174,3 +174,12 @@ domTest("text with quotes, angle brackets and ampersands survives the form uncha
   assert.equal(back.name, nasty); assert.equal(back.intro.text, nasty); assert.equal(back.intro.image, 'a"b.webp');
   assert.equal(back.rounds[0].actions.ath, nasty);
 });
+
+test("team puzzles have no powers and activePower does not throw (FQ-71 Bertrude Start Round 1)", async () => {
+  const { activePower } = await import("../scripts/race-engine.js");
+  const { RACES } = await import("../scripts/race-data.js");
+  const { normalizeChallenge, blankChallenge } = await import("../scripts/challenge-data.js");
+  for (const c of [RACES["open-bertrude"], normalizeChallenge(structuredClone(RACES["open-bertrude"])), blankChallenge("team")]) {
+    assert.equal(activePower(c, { score: { a: 0 } }), null);
+  }
+});
