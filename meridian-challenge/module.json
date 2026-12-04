@@ -33,6 +33,6 @@
       }
     ]
   },
-  "manifest": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/main/meridian-challenge/module.json",
-  "download": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/41af2070e83d3df61d4c8b81692cfdeade2106f0/meridian-challenge/meridian-challenge.zip"
+  "manifest": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/studio-0.7.0/meridian-challenge/module.json",
+  "download": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/3eedd3cb9d29af798ab962c09125536999967824/meridian-challenge/meridian-challenge.zip"
 }
