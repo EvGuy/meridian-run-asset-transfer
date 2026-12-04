@@ -2,7 +2,9 @@ import { MODULE_ID, state } from "./state.js";
 import * as C from "./controller.js";
 import * as store from "./store.js";
 import * as R from "./race.js";
-import { RACES, SKILL_NAMES } from "./race-data.js";
+import { SKILL_NAMES } from "./race-data.js";
+import * as L from "./library.js";
+import { ChallengeStudio } from "./studio.js";
 import { raceBodyHtml, raceEndingHtml, raceGmHtml } from "./race-view.js";
 import { fitRaceText } from "./race-fit.js";
 import { COVER_MS, needsCover, coverHtml } from "./cover.js";
@@ -284,9 +286,9 @@ async function editJson(seq) {
 export class ChallengeManager extends ApplicationV2 {
   static DEFAULT_OPTIONS = {
     id: "meridian-challenge-manager",
-    classes: ["meridian-challenge"],
+    classes: ["meridian-challenge", "mc-mgr-win"],
     window: { title: "Challenges", resizable: true },
-    position: { width: 560, height: "auto" }
+    position: { width: 600, height: 560 }
   };
 
   async _renderHTML() {
@@ -295,11 +297,15 @@ export class ChallengeManager extends ApplicationV2 {
       ? all.map((s) => `<div class="mc-mgr-row"><span class="mc-mgr-name">${esc(s.name || "(untitled)")}<em>${esc(s.type || "")} · ${Object.keys(s.nodes ?? {}).length} nodes</em></span>
           <button data-act="start" data-id="${s.id}">Start</button><button data-act="edit" data-id="${s.id}">Edit JSON</button>
           <button data-act="dup" data-id="${s.id}">Duplicate</button><button data-act="del" data-id="${s.id}">Delete</button></div>`).join("")
-      : `<div class="mc-hint" style="padding:.6rem">No sequences yet. Add the sample to try it.</div>`;
-    const races = Object.values(RACES).map((r) => `<div class="mc-mgr-row"><span class="mc-mgr-name">${esc(r.name)}<em>built-in ${r.mode === "team" ? "team puzzle" : "race"} · ${r.rounds.length} rounds</em></span>
-      <button data-act="start-race" data-id="${r.id}">Start</button></div>`).join("");
-    return `<div class="mc-wrap mc-mgr">${races}${rows}
-      <div class="mc-actions"><button data-act="sample">+ Add sample challenge</button><button data-act="new">+ New (JSON)</button></div></div>`;
+      : `<div class="mc-hint" style="padding:.6rem">No branching vote challenges yet. Add the sample to try one.</div>`;
+    const races = L.allDocs().map((doc) => { const r = L.dataOf(doc); return `<div class="mc-mgr-row"><span class="mc-mgr-name">${esc(r.name)}<em>${r.mode === "team" ? "team puzzle" : "race"} · ${r.rounds.length} rounds</em></span>
+      <button data-act="play-race" data-id="${doc.id}">Play</button><button data-act="studio" data-id="${doc.id}">Edit in Studio</button></div>`; }).join("")
+      || `<div class="mc-hint" style="padding:.6rem">No races or team puzzles stored yet. Reload once the GM is connected, or make a new one.</div>`;
+    return `<div class="mc-mgr-scroll"><div class="mc-wrap mc-mgr">
+      <div class="mc-mgr-head">Races and team puzzles <em>(editable)</em></div>${races}
+      <div class="mc-actions"><button data-act="studio-new-race">+ New race</button><button data-act="studio-new-team">+ New team puzzle</button></div>
+      <div class="mc-mgr-head">Branching vote challenges <em>(JSON for now)</em></div>${rows}
+      <div class="mc-actions"><button data-act="sample">+ Add sample challenge</button><button data-act="new">+ New (JSON)</button></div></div></div>`;
   }
 
   _replaceHTML(result, content) {
@@ -311,7 +317,10 @@ export class ChallengeManager extends ApplicationV2 {
   }
 
   async #act(act, id) {
-    if (act === "start-race") return void (await C.startRace(id));
+    if (act === "play-race") return void (await C.startRace(id));
+    if (act === "studio") return void (await ChallengeStudio.openFor(id));
+    if (act === "studio-new-race") return void (await ChallengeStudio.openFor(null, { mode: "race" }));
+    if (act === "studio-new-team") return void (await ChallengeStudio.openFor(null, { mode: "team" }));
     if (act === "start") return void (await C.startChallenge(id));
     if (act === "sample") {
       await store.save({ ...foundry.utils.deepClone(SAMPLE_CHALLENGE), id: foundry.utils.randomID() });

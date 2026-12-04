@@ -9,7 +9,7 @@ import {
   createRun, availableOptions, resolveOption, applyResult, confirmConsequence, dismissConsequence,
   tallyVotes, effectiveDc, bestRoller, ROLL_MODES, DEGREES, DEFAULTS
 } from "./engine.js";
-import { RACES } from "./race-data.js";
+import { getChallenge } from "./library.js";
 import { newRaceCtl, racePublicView, raceGmView } from "./race.js";
 import { coverTitle } from "./cover.js";
 
@@ -93,7 +93,7 @@ export async function startChallenge(seqId, actorsOverride) {
 
 export async function startRace(raceId, actorsOverride) {
   if (!game.user.isGM) return ui.notifications.warn("Only a GM can start a race.");
-  const race = RACES[raceId];
+  const race = getChallenge(raceId);
   if (!race) return ui.notifications.error("Meridian Challenge: race not found.");
   const actors = actorsOverride ?? (await pickParty());
   if (!actors?.length) return;

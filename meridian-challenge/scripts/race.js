@@ -5,6 +5,7 @@ import { createTeam, playTeamRound, needFor, latchTotal } from "./team-engine.js
 import { SKILL_NAMES } from "./race-data.js";
 import { broadcast, controllerActive } from "./controller.js";
 import { coverTitle } from "./cover.js";
+import { awardRibbons } from "./ribbon.js";
 
 const freshUi = () => ({ phase: "pick", picks: {}, edges: {}, result: null });
 
@@ -54,9 +55,10 @@ function gmSpeech() {
   if (ui.phase === "pick") return race.rounds[run.round].speech;
   const res = ui.result;
   if (race.mode === "team") return res.speech;
-  const lines = res.taunts.map((t) => ({ who: `Pudding to ${t.name}`, line: t.text }));
-  if (res.worry) lines.push({ who: `Pudding to ${res.worry.name}`, line: res.worry.text });
-  if (res.lossLine) lines.push({ who: "Pudding", line: res.lossLine.replace(/^"|"$/g, "") });
+  const q = race.quarry || "The quarry";
+  const lines = res.taunts.map((t) => ({ who: `${q} to ${t.name}`, line: t.text }));
+  if (res.worry) lines.push({ who: `${q} to ${res.worry.name}`, line: res.worry.text });
+  if (res.lossLine) lines.push({ who: q, line: res.lossLine.replace(/^"|"$/g, "") });
   if (race.earlyWinNote && run.winners.length && res.played < race.rounds.length - 1) lines.push({ who: "GM note", line: race.earlyWinNote });
   return lines;
 }
@@ -110,6 +112,7 @@ export async function roll() {
     state.ctl.run = out.run;
     state.ctl.ui = { ...freshUi(), phase: "result", result: out.result };
     await chatCards(race, party, out);
+    if (race.prize === "ribbon" && out.run.finished && out.run.winners.length) await awardRibbons(out.run, party, state.ctl);
     await broadcast();
   } finally { rolling = false; }
 }

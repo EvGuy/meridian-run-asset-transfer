@@ -1,8 +1,8 @@
 {
   "id": "meridian-challenge",
   "title": "Meridian Challenge",
-  "description": "Branching skill and social challenges: players vote on an approach, rolls resolve by roll mode, a track moves, and the story routes to the next node.",
-  "version": "0.6.0",
+  "description": "Skill and social challenges. Edit races and team puzzles in a Challenge Studio, then play them with the GM controls. Branching vote challenges and the Prize Ribbon included.",
+  "version": "0.7.0",
   "compatibility": {
     "minimum": "13",
     "verified": "14"

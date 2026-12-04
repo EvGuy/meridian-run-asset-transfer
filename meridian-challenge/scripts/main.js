@@ -4,6 +4,9 @@ import * as C from "./controller.js";
 import { pickSkill } from "./race.js";
 import { ChallengeManager, ChallengeWindow, onSync } from "./ui.js";
 import { SAMPLE_CHALLENGE } from "./sample-challenge.js";
+import { giveRibbon } from "./ribbon.js";
+import * as L from "./library.js";
+import { ChallengeStudio, registerContextMenu } from "./studio.js";
 
 Hooks.once("init", () => {
   store.registerSettings();
@@ -27,10 +30,15 @@ Hooks.once("ready", () => {
     manager.render({ force: true });
     return manager;
   };
+  registerContextMenu();
+  L.seedBuiltIns().then((made) => { if (made.length) console.log(`${MODULE_ID} | stored built-in challenges:`, made.map((d) => d.name)); }).catch((e) => console.warn(`${MODULE_ID} | could not store built-ins`, e));
   game.modules.get(MODULE_ID).api = {
     openManager,
     start: (id, actors) => C.startChallenge(id, actors),
     startRace: (id, actors) => C.startRace(id, actors),
+    giveRibbon,
+    openStudio: (ref, opts) => ChallengeStudio.openFor(ref, opts),
+    library: L,
     close: () => C.closeAll(),
     store,
     sample: SAMPLE_CHALLENGE,

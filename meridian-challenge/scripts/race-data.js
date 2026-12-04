@@ -10,6 +10,8 @@ export const CATCH_THE_BOGGLE = {
   name: "Catch the Boggle",
   target: 3, dc: 13, catchDc: 15,
   rival: "Granny Maud",
+  quarry: "Pudding",
+  prize: "ribbon",
   intro: {
     image: img("announce"),
     text: "The hedge wizard clambers onto a feast table, plants one boot squarely in a pie and announces the first of the wedding games: Catch the Boggle. He nods to his apprentice over by the cake, a wily little boggle named Pudding in a prize ribbon, who gives the crowd a lazy wave. The wizard warns that of all the folk in the world, none are more mischievous than boggles, and Pudding is the worst of the lot. Pudding won this game last year, and he looks very pleased about it.",
@@ -84,6 +86,7 @@ export const CATCH_THE_BOGGLE = {
 
 export const RACES = { [CATCH_THE_BOGGLE.id]: CATCH_THE_BOGGLE, [OPEN_BERTRUDE.id]: OPEN_BERTRUDE };
 export const SKILL_NAMES = {
-  acr: "Acrobatics", ani: "Animal Handling", ath: "Athletics", dec: "Deception", ins: "Insight", itm: "Intimidation",
-  his: "History", inv: "Investigation", thf: "Thieves' Tools", per: "Persuasion", prc: "Perception", prf: "Performance", slt: "Sleight of Hand", ste: "Stealth"
+  acr: "Acrobatics", ani: "Animal Handling", arc: "Arcana", ath: "Athletics", dec: "Deception", his: "History", ins: "Insight",
+  itm: "Intimidation", inv: "Investigation", med: "Medicine", nat: "Nature", per: "Persuasion", prc: "Perception",
+  prf: "Performance", rel: "Religion", slt: "Sleight of Hand", ste: "Stealth", sur: "Survival", thf: "Thieves' Tools"
 };
