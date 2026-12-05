@@ -180,7 +180,9 @@ function holdStand(effect, retry) {
   const combatant = combatantForActor(effect.parent);
   if (!combatant || !isPC(combatant.actor) || !isTurn(combatant)) return;
   // A blocked stand leaves the sheet's switch looking changed; draw it again.
-  const refresh = () => setTimeout(() => effect.parent?.sheet?.render?.(), 100);
+  // Forced, and twice: the first draw can run before Foundry finishes cancelling the change.
+  const redraw = () => effect.parent?.sheet?.render?.({ force: true });
+  const refresh = () => { setTimeout(redraw, 100); setTimeout(redraw, 600); };
   refresh();
   if (asking.has(combatant.tokenId)) return false;
   const check = standCheck(speeds(combatant.actor), stateFor(combatant), spentBy(combatant));

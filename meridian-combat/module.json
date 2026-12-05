@@ -2,7 +2,7 @@
   "id": "meridian-combat",
   "title": "Meridian Combat",
   "description": "In combat, limits player characters to their movement on their turn, offers their Dash options, stops standing from Prone without enough movement, allows undoing a move, and shows Action, Bonus Action and Reaction use in the combat tracker.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "socket": true,
   "compatibility": { "minimum": "14", "verified": "14" },
   "authors": [{ "name": "Evan" }],
