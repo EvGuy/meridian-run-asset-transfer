@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ribbonData, ribbonRecipients, RIBBON_FLAG } from "../scripts/ribbon.js";
+import { ribbonData, ribbonRecipients, RIBBON_FLAG, landingCheck, isRefundButton } from "../scripts/ribbon.js";
 
 test("ribbon is a one-use consumable that casts the given spell", () => {
   const d = ribbonData("Compendium.dnd5e.spells.Item.abc");
@@ -25,4 +25,16 @@ test("a tie shares it; holders and already-awarded are skipped", () => {
   assert.deepEqual(ribbonRecipients({ winners: ["a", "b"] }, () => false), ["a", "b"]);
   assert.deepEqual(ribbonRecipients({ winners: ["a", "b"] }, (id) => id === "a"), ["b"]);
   assert.deepEqual(ribbonRecipients({ winners: ["a", "b"] }, () => false, new Set(["b"])), ["a"]);
+});
+
+test("landing must be empty and within 30 ft", () => {
+  assert.equal(landingCheck({ distanceFeet: 30, occupied: false }).ok, true);
+  assert.equal(landingCheck({ distanceFeet: 35, occupied: false }).ok, false);
+  assert.equal(landingCheck({ distanceFeet: 10, occupied: true }).ok, false);
+});
+
+test("Consume and Refund buttons are recognised, others are not", () => {
+  assert.equal(isRefundButton("refundResource", ""), true);
+  assert.equal(isRefundButton("", "Consume Resource"), true);
+  assert.equal(isRefundButton("rollAttack", "Attack"), false);
 });

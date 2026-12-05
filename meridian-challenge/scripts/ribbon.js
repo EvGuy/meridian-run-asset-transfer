@@ -82,3 +82,70 @@ export async function giveRibbon(actor) {
   if (!uuid) return ui.notifications.error("Misty Step was not found in a dnd5e compendium.");
   return actor.createEmbeddedDocuments("Item", [ribbonData(uuid)]);
 }
+
+/* ---------- using the ribbon (FQ-69) ---------- */
+
+export const CARD_FLAG = "ribbonCard";
+export const LAND_FEET = 30;
+
+/** Pure: is a landing point allowed? from/to are {x,y} centres; distanceFeet is the measured path length. */
+export function landingCheck({ distanceFeet, occupied }, maxFeet = LAND_FEET) {
+  if (occupied) return { ok: false, reason: "That space is taken." };
+  if (distanceFeet > maxFeet + 0.01) return { ok: false, reason: `That is ${Math.round(distanceFeet)} ft away; the most is ${maxFeet} ft.` };
+  return { ok: true };
+}
+
+/** Pure: does this button belong to dnd5e's Consume/Refund pair? */
+export function isRefundButton(action = "", label = "") {
+  return /consume|refund/i.test(action) || /^\s*(consume|refund) resource\s*$/i.test(label);
+}
+
+/** Hide the buttons on a ribbon's chat card, so the one use cannot be handed back. */
+export function stripRefundButtons(root) {
+  for (const b of root.querySelectorAll("button, a[data-action]")) {
+    if (isRefundButton(b.dataset?.action, b.textContent)) b.remove();
+  }
+}
+
+/** Click-to-land prompt for the player who used the ribbon. Updates their own token only. */
+export async function promptLanding(token) {
+  if (!token || !canvas?.ready) return null;
+  ui.notifications.info(`Click where you land (up to ${LAND_FEET} ft, an empty space you can see). Press Escape to place it by hand.`);
+  return new Promise((resolve) => {
+    const done = (value) => {
+      canvas.stage.off("pointerdown", onClick);
+      window.removeEventListener("keydown", onKey, true);
+      resolve(value);
+    };
+    const onKey = (event) => { if (event.key === "Escape") done(null); };
+    const onClick = async (event) => {
+      const point = canvas.grid.getSnappedPoint(event.getLocalPosition(canvas.stage), { mode: CONST.GRID_SNAPPING_MODES.CENTER });
+      const from = token.center;
+      const distanceFeet = canvas.grid.measurePath([from, point]).distance;
+      const occupied = canvas.tokens.placeables.some((t) => t.id !== token.id && t.bounds.contains(point.x, point.y));
+      const check = landingCheck({ distanceFeet, occupied });
+      if (!check.ok) { ui.notifications.warn(check.reason); return; }
+      await token.document.update({ x: point.x - token.w / 2, y: point.y - token.h / 2 });
+      done(point);
+    };
+    canvas.stage.on("pointerdown", onClick);
+    window.addEventListener("keydown", onKey, true);
+  });
+}
+
+/** Wire up the use of the ribbon: mark its card, then offer the landing prompt. */
+export function registerRibbonUse() {
+  Hooks.on("dnd5e.postUseActivity", async (activity, _config, results) => {
+    if (!activity?.item?.getFlag(MODULE, RIBBON_FLAG)) return;
+    const message = results?.message;
+    if (message && (message.isOwner ?? true)) await message.setFlag(MODULE, CARD_FLAG, true).catch(() => {});
+    const token = activity.actor?.getActiveTokens?.(true)?.[0];
+    if (token && token.isOwner) await promptLanding(token);
+  });
+  const strip = (message, html) => {
+    if (!message.getFlag(MODULE, CARD_FLAG)) return;
+    stripRefundButtons(html instanceof HTMLElement ? html : html?.[0]);
+  };
+  Hooks.on("renderChatMessageHTML", strip);
+  Hooks.on("renderChatMessage", strip);
+}

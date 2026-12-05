@@ -2,7 +2,7 @@
   "id": "meridian-challenge",
   "title": "Meridian Challenge",
   "description": "Skill and social challenges. Edit races and team puzzles in a Challenge Studio, then play them with the GM controls. Branching vote challenges and the Prize Ribbon included.",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
