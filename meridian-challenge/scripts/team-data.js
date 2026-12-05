@@ -72,7 +72,7 @@ export const OPEN_BERTRUDE = {
         per: "Ask Berty nicely, the way he has never once been asked.",
         ani: "Settle his stomach like a bloated cow."
       },
-      text: "The lid swings wide on a velvet cushion and one small silver bell. The groom steps up in his good jacket with a glass of cider and a speech, and leans in to take the bell. The lid claps shut. The music stops on a wrong note. Then the chest burps. Two boots stick out of the front, kicking.",
+      text: "The lid swings wide on a velvet cushion and one small silver bell. The groom steps up in his good jacket with a glass of cider and a speech, and leans in to take the bell. The lid claps shut. The music stops on a wrong note. Then the chest burps. Two boots stick out of its open mouth, kicking.",
       speech: [
         { who: "Groom (muffled)", line: "Dearly beloved..." },
         { who: "Hedge wizard", line: "Ah. Berty. Not the groom. We talked about the groom." }
