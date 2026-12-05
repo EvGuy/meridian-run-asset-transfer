@@ -33,6 +33,6 @@
       }
     ]
   },
-  "manifest": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/bertrude-lock-0.8.0/meridian-challenge/module.json",
-  "download": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/4880d7a23a2d3ad4d2c1b6ebfa43fff078c3f644/meridian-challenge/meridian-challenge.zip"
+  "manifest": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/bertrude-lock-0.8.1/meridian-challenge/module.json",
+  "download": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/7929b0e834d350c0962b06fbe74c4c1b3a887324/meridian-challenge/meridian-challenge.zip"
 }
