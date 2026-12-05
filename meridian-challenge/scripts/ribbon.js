@@ -127,7 +127,14 @@ export async function promptLanding(token) {
       const check = landingCheck({ distanceFeet, occupied });
       if (!check.ok) { ui.notifications.warn(check.reason); return; }
       try {
-        await token.document.update({ x: point.x - token.w / 2, y: point.y - token.h / 2 }, { animate: true });
+        const x = point.x - token.w / 2;
+        const y = point.y - token.h / 2;
+        // Misty Step is a teleport, so ask for one; a plain update can be turned into a walked move that gets stopped.
+        await token.document.update({ x, y }, { teleport: true, animate: false });
+        if (Math.abs(token.document.x - x) > 1 || Math.abs(token.document.y - y) > 1) {
+          console.warn(`${MODULE} | ribbon landing did not take`, { wanted: { x, y }, now: { x: token.document.x, y: token.document.y } });
+          ui.notifications.warn("Your token did not move (something blocked it). Move it by hand.");
+        }
       } catch (error) {
         console.error(`${MODULE} | ribbon landing failed`, error);
         ui.notifications.error(`Could not move your token: ${error.message}. Move it by hand.`);
@@ -147,12 +154,29 @@ export function isRibbonCast(item) {
   return typeof link === "string" && link.includes(`Activity.${RIBBON_ACTIVITY_ID}`);
 }
 
-/** Wire up the use of the ribbon: mark its card, then offer the landing prompt. */
+/** Pure: pick the chat message a cast produced (the hook result may be a message, a list, or nothing). */
+export function pickCastMessage(resultMessage, recent, activityId, userId) {
+  const direct = Array.isArray(resultMessage) ? resultMessage[0] : resultMessage;
+  if (direct) return direct;
+  return [...recent].reverse().find((m) => m.author?.id === userId && m.flags?.dnd5e?.activity?.id === activityId) ?? null;
+}
+
+/** Wire up the use of the ribbon: mark its card, strip its buttons now, then offer the landing prompt. */
 export function registerRibbonUse() {
   Hooks.on("dnd5e.postUseActivity", async (activity, _config, results) => {
     if (!isRibbonCast(activity?.item)) return;
-    const message = results?.message;
-    if (message && (message.isOwner ?? true)) await message.setFlag(MODULE, CARD_FLAG, true).catch(() => {});
+    const message = pickCastMessage(results?.message, game.messages.contents.slice(-10), activity.id, game.user.id);
+    if (message) {
+      try {
+        await message.setFlag(MODULE, CARD_FLAG, true);
+      } catch (error) {
+        console.warn(`${MODULE} | could not mark the ribbon card`, error);
+      }
+      const el = document.querySelector(`[data-message-id="${message.id}"]`);
+      if (el) stripRefundButtons(el);
+    } else {
+      console.warn(`${MODULE} | ribbon cast found no chat message to clean`);
+    }
     const token = activity.actor?.getActiveTokens?.(true)?.[0];
     if (token && token.isOwner) await promptLanding(token);
   });

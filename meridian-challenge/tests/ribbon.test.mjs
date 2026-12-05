@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ribbonData, ribbonRecipients, RIBBON_FLAG, landingCheck, isRefundButton, isRibbonCast, RIBBON_ACTIVITY_ID } from "../scripts/ribbon.js";
+import { ribbonData, ribbonRecipients, RIBBON_FLAG, landingCheck, isRefundButton, isRibbonCast, RIBBON_ACTIVITY_ID, pickCastMessage } from "../scripts/ribbon.js";
 
 test("ribbon is a one-use consumable that casts the given spell", () => {
   const d = ribbonData("Compendium.dnd5e.spells.Item.abc");
@@ -45,4 +45,14 @@ test("the temporary Misty Step copy is recognised by its cachedFor link", () => 
   assert.equal(isRibbonCast({ flags: {} }), false);
   assert.equal(isRibbonCast(null), false);
   assert.equal(isRibbonCast({ getFlag: () => true }), true);
+});
+
+test("the cast message comes from the hook result or the newest matching message", () => {
+  const m = { id: "m1" };
+  assert.equal(pickCastMessage(m, [], "x", "u"), m);
+  assert.equal(pickCastMessage([m], [], "x", "u"), m);
+  const old = { id: "a", author: { id: "u" }, flags: { dnd5e: { activity: { id: "x" } } } };
+  const other = { id: "b", author: { id: "z" }, flags: { dnd5e: { activity: { id: "x" } } } };
+  assert.equal(pickCastMessage(undefined, [old, other], "x", "u"), old);
+  assert.equal(pickCastMessage(undefined, [other], "x", "u"), null);
 });
