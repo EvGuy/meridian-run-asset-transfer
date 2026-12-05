@@ -146,7 +146,7 @@ async function chatCards(race, party, { run, result }) {
   const pub = `<div class="mc-chat"><h3>${esc(race.rounds[result.played].title)}</h3>
     <ul>${result.rolls.map((x) => `<li>${esc(x.name)} (${esc(SKILL_NAMES[skillOf(x.skill)])}${x.role ? `, ${x.role === "pick" ? "picking" : x.role}` : ""}): <b>${x.success ? "Success" : "Miss"}</b></li>`).join("")}</ul>
     <p>${esc(result.loss)}</p>${end && race.mode !== "team" ? `<p><b>${esc(end.title)}</b></p>` : ""}</div>`;
-  const gm = `<div class="mc-chat"><h3>GM notes: round ${result.played + 1}</h3><table>${result.rolls.map((x) => `<tr><td>${esc(x.name)}</td><td>${x.nat}${x.mod >= 0 ? "+" : ""}${x.mod} = <b>${x.total}</b></td><td>DC ${x.dc}</td></tr>`).join("")}</table></div>`;
+  const gm = `<div class="mc-chat"><h3>GM notes: ${race.rounds[result.played].rescue ? "rescue round" : `round ${result.played + 1}`}</h3><table>${result.rolls.map((x) => `<tr><td>${esc(x.name)}</td><td>${x.nat}${x.mod >= 0 ? "+" : ""}${x.mod} = <b>${x.total}</b></td><td>DC ${x.dc}</td></tr>`).join("")}</table></div>`;
   await ChatMessage.create({ content: pub, speaker });
   await ChatMessage.create({ content: gm, speaker, whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id) });
 }
