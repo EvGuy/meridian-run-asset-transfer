@@ -159,7 +159,8 @@ export function collect(root, prev) {
   }
   const intro = root.querySelector('[data-key="intro"]');
   d.intro = collectScene(intro);
-  d.rounds = [...root.querySelectorAll(".ms-round")].map((el) => {
+  d.rounds = [...root.querySelectorAll(".ms-round")].map((el, i) => {
+    if (prev.rounds?.[i]?.kind === "lock") return structuredClone(prev.rounds[i]);   // lock rounds are not editable here
     const r = { title: val(el, "title"), image: val(el, "image").trim(), text: val(el, "text"), speech: textToSpeech(val(el, "speech")), ...collectSkills(el) };
     if (team) {
       Object.assign(r, {

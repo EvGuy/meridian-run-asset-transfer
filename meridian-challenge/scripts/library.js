@@ -77,7 +77,12 @@ export async function seedBuiltIns() {
   const have = new Set(allDocs().map((j) => dataOf(j).builtinId ?? dataOf(j).id));
   const made = [];
   for (const built of Object.values(RACES)) {
-    if (have.has(built.id)) continue;
+    if (have.has(built.id)) {
+      // A stored copy made before the built-in gained its lock rules (Open Bertrude 0.8.0) is brought up to date.
+      const old = allDocs().find((j) => (dataOf(j).builtinId ?? dataOf(j).id) === built.id);
+      if (old && built.lock && !dataOf(old).lock) made.push(await saveChallenge(old.id, { ...structuredClone(built), builtinId: built.id }));
+      continue;
+    }
     made.push(await saveChallenge(null, { ...structuredClone(built), builtinId: built.id }));
   }
   return made;

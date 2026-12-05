@@ -1,7 +1,7 @@
 /** GM-side race controller. Same rule as the vote challenge: only the starting GM holds the run. */
 import { state } from "./state.js";
 import { createRace, playRound, activePower, dcFor, ending } from "./race-engine.js";
-import { createTeam, playTeamRound, needFor, latchTotal } from "./team-engine.js";
+import { createTeam, playTeamRound, needFor, latchTotal, lockReady, pickerCount, skillOf, roleOf } from "./team-engine.js";
 import { SKILL_NAMES } from "./race-data.js";
 import { broadcast, controllerActive } from "./controller.js";
 import { coverTitle } from "./cover.js";
@@ -24,7 +24,8 @@ export function racePublicView() {
   // A catch before the last round shows the player-wins picture at once, so the missing clothes make sense.
   const early = race.mode !== "team" && phase === "result" && run.winners.length > 0 && playedIdx < race.rounds.length - 1;
   const image = phase === "intro" ? race.intro.image : phase === "ending" ? end.image : early ? race.endings.player.image : round.image;
-  const team = race.mode === "team" ? { opened: run.opened, total: latchTotal(race), need: needFor(round, party.length) } : null;
+  const isLock = round.kind === "lock";
+  const team = race.mode === "team" ? { opened: run.opened, total: latchTotal(race), need: needFor(round, party.length), label: race.lock ? "Pins" : "Latches", lock: isLock, pickers: isLock ? pickerCount(ui.picks) : 0, groups: isLock ? round.groups : null } : null;
   const res = ui.result;
   return {
     closed: false, kind: "race", controllerId: state.ctl.controllerId, name: race.name, scene: image,
@@ -39,7 +40,7 @@ export function racePublicView() {
       runners: party.map((p) => ({ id: p.id, name: p.name, userId: p.userId, userName: p.userName, score: run.score[p.id], picked: !!ui.picks[p.id], skill: ui.picks[p.id] ?? "" })),
       // Totals and DCs stay on the GM client.
       result: res ? {
-        rolls: res.rolls.map((x) => ({ name: x.name, skill: x.skill, success: x.success })),
+        rolls: res.rolls.map((x) => ({ name: x.name, skill: x.skill, role: x.role ?? "", success: x.success })),
         loss: res.loss, verdict: team ? "" : end?.title ?? ""
       } : null,
       ending: phase === "ending" ? { title: end.title, text: end.text } : null
@@ -63,15 +64,24 @@ function gmSpeech() {
   return lines;
 }
 
+/** DC shown beside a player on the GM panel: the pin DC for the picker, the helper DC otherwise. */
+function dcOf(race, run, p, picks) {
+  const round = race.rounds[run.round];
+  if (round.kind !== "lock") return round.dc;
+  const role = roleOf(picks[p.id]);
+  if (role === "pick") return race.lock.pinDcs[Math.min(run.opened, race.lock.pinDcs.length - 1)];
+  return role === "assist" ? race.lock.assistDc : race.lock.distractDc;
+}
+
 export function raceGmView() {
   const { race, run, party, ui } = state.ctl;
   const round = race.rounds[ui.result ? ui.result.played : run.round];
   return {
     edges: ui.edges,
     speech: gmSpeech(),
-    dcs: Object.fromEntries(party.map((p) => [p.id, race.mode === "team" ? race.rounds[run.round].dc : dcFor(race, run.score[p.id])])),
-    mods: Object.fromEntries(party.map((p) => [p.id, Object.fromEntries(round.skills.map((s) => [s, p.skills[s] ?? 0]))])),
-    ready: party.every((p) => ui.picks[p.id]),
+    dcs: Object.fromEntries(party.map((p) => [p.id, race.mode === "team" ? dcOf(race, run, p, ui.picks) : dcFor(race, run.score[p.id])])),
+    mods: Object.fromEntries(party.map((p) => [p.id, Object.fromEntries(round.skills.map((s) => [s, p.skills[skillOf(s)] ?? 0]))])),
+    ready: race.mode === "team" ? lockReady(race.rounds[run.round], party, ui.picks) : party.every((p) => ui.picks[p.id]),
     detail: ui.result?.rolls ?? null
   };
 }
@@ -104,7 +114,7 @@ let rolling = false;
 export async function roll() {
   if (!live() || rolling) return;
   const { race, run, party, ui } = state.ctl;
-  if (ui.phase !== "pick" || !party.every((p) => ui.picks[p.id])) return;
+  if (ui.phase !== "pick" || (race.mode === "team" ? !lockReady(race.rounds[run.round], party, ui.picks) : !party.every((p) => ui.picks[p.id]))) return;
   rolling = true;
   try {
     const rng = () => (CONFIG.Dice?.randomUniform ? CONFIG.Dice.randomUniform() : Math.random());
@@ -134,7 +144,7 @@ async function chatCards(race, party, { run, result }) {
   const speaker = { alias: race.name };
   const end = ending(race, run, party);
   const pub = `<div class="mc-chat"><h3>${esc(race.rounds[result.played].title)}</h3>
-    <ul>${result.rolls.map((x) => `<li>${esc(x.name)} (${esc(SKILL_NAMES[x.skill])}): <b>${x.success ? "Success" : "Miss"}</b></li>`).join("")}</ul>
+    <ul>${result.rolls.map((x) => `<li>${esc(x.name)} (${esc(SKILL_NAMES[skillOf(x.skill)])}${x.role ? `, ${x.role === "pick" ? "picking" : x.role}` : ""}): <b>${x.success ? "Success" : "Miss"}</b></li>`).join("")}</ul>
     <p>${esc(result.loss)}</p>${end && race.mode !== "team" ? `<p><b>${esc(end.title)}</b></p>` : ""}</div>`;
   const gm = `<div class="mc-chat"><h3>GM notes: round ${result.played + 1}</h3><table>${result.rolls.map((x) => `<tr><td>${esc(x.name)}</td><td>${x.nat}${x.mod >= 0 ? "+" : ""}${x.mod} = <b>${x.total}</b></td><td>DC ${x.dc}</td></tr>`).join("")}</table></div>`;
   await ChatMessage.create({ content: pub, speaker });

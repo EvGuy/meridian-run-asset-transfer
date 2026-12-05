@@ -49,6 +49,7 @@ function normRaceRound(r = {}) {
 }
 
 function normTeamRound(r = {}) {
+  if (r.kind === "lock") return structuredClone(r);   // lock rounds carry role-encoded choices the Studio does not edit
   const spit = clean(r.spit);
   const need = int(r.need, 2, 1, 12);
   const out = {
@@ -112,6 +113,7 @@ export function validateChallenge(c) {
   if (!str(c.name).trim() || c.name === "Untitled challenge") warnings.push("Give the challenge a name.");
   if (!c.rounds?.length) errors.push("Add at least one round.");
   c.rounds?.forEach((r, i) => {
+    if (r.kind === "lock") return;
     const n = `Round ${i + 1}${r.title ? ` (${r.title})` : ""}`;
     if (!r.skills.length) errors.push(`${n}: choose at least one skill, or players have nothing to pick.`);
     if (!r.title) warnings.push(`${n}: no title.`);

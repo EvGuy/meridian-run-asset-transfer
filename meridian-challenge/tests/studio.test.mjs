@@ -21,7 +21,9 @@ function playAll(c, runners, seed = 7) {
   let run = (team ? createTeam : createRace)(c, runners);
   const log = [];
   for (let guard = 0; guard < 50 && !run.finished; guard++) {
-    const picks = Object.fromEntries(runners.map((r) => [r.id, c.rounds[run.round].skills[0]]));
+    const rd = c.rounds[run.round];
+    // A lock round needs exactly one picker: the first player picks, everyone else assists.
+    const picks = Object.fromEntries(runners.map((r, i) => [r.id, rd.kind === "lock" ? (i === 0 ? rd.skills.find((x) => x.startsWith("pick:")) : rd.skills.find((x) => x.startsWith("assist:"))) : rd.skills[0]]));
     const out = (team ? playTeamRound : playRound)(c, run, runners, picks, {}, rng);
     run = out.run;
     log.push(JSON.stringify(out.result));

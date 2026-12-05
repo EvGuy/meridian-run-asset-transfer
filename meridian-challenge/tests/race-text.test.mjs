@@ -28,7 +28,9 @@ const teamScreens = [T.intro, ...T.rounds, T.endings.final];
 
 test("mimic player-facing text holds no spoken lines", () => {
   for (const s of teamScreens) assert.doesNotMatch(s.text, /["“”]/);
-  for (const r of T.rounds) { assert.doesNotMatch(r.passText, /["“”]/); assert.doesNotMatch(r.forcedText, /["“”]/); }
+  for (const r of T.rounds.filter((x) => x.kind !== "lock")) { assert.doesNotMatch(r.passText, /["“”]/); assert.doesNotMatch(r.forcedText, /["“”]/); }
+  for (const v of T.lock.voices) for (const t of [v.text, v.pinText, v.missText]) assert.doesNotMatch(t, /["“”]/);
+  for (const t of [T.lock.openText, T.lock.forcedText]) assert.doesNotMatch(t, /["“”]/);
 });
 
 test("mimic: every screen has lines for the GM to read", () => {

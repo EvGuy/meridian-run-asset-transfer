@@ -260,3 +260,4 @@
 .mc-studio .ms-checks ul { margin: 2px 0 4px 18px; padding: 0; }
 .mc-studio .ms-actions { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 -10px; padding: 8px 10px; background: rgba(20, 16, 10, .98); border-top: 1px solid #3a2f1c; z-index: 3; }
 .mc-studio .ms-actions button { flex: 1 1 110px; }
+.mc-group{margin:.6em 0 .2em;font-variant:small-caps;opacity:.8}
