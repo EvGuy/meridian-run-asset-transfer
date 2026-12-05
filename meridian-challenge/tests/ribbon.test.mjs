@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ribbonData, ribbonRecipients, RIBBON_FLAG, landingCheck, isRefundButton } from "../scripts/ribbon.js";
+import { ribbonData, ribbonRecipients, RIBBON_FLAG, landingCheck, isRefundButton, isRibbonCast, RIBBON_ACTIVITY_ID } from "../scripts/ribbon.js";
 
 test("ribbon is a one-use consumable that casts the given spell", () => {
   const d = ribbonData("Compendium.dnd5e.spells.Item.abc");
@@ -37,4 +37,12 @@ test("Consume and Refund buttons are recognised, others are not", () => {
   assert.equal(isRefundButton("refundResource", ""), true);
   assert.equal(isRefundButton("", "Consume Resource"), true);
   assert.equal(isRefundButton("rollAttack", "Attack"), false);
+});
+
+test("the temporary Misty Step copy is recognised by its cachedFor link", () => {
+  assert.equal(isRibbonCast({ flags: { dnd5e: { cachedFor: `.Item.abc123.Activity.${RIBBON_ACTIVITY_ID}` } } }), true);
+  assert.equal(isRibbonCast({ flags: { dnd5e: { cachedFor: ".Item.abc123.Activity.otherActivity0000" } } }), false);
+  assert.equal(isRibbonCast({ flags: {} }), false);
+  assert.equal(isRibbonCast(null), false);
+  assert.equal(isRibbonCast({ getFlag: () => true }), true);
 });

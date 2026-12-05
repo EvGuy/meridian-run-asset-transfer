@@ -1,13 +1,14 @@
 /** Pudding's Prize Ribbon: a one-use Misty Step item given to the winner of Catch the Boggle. */
 export const RIBBON_FLAG = "prizeRibbon";
 const MODULE = "meridian-challenge";
+export const RIBBON_ACTIVITY_ID = "mistyStepRibbon0";
 
 const DESCRIPTION = `<p>A greasy prize ribbon that slips away and puts you somewhere else.</p>
 <p><strong>One use.</strong> As a Bonus Action, you teleport up to 30 feet to an unoccupied space you can see. The ribbon is used up.</p>`;
 
 /** Pure: the item data. spellUuid is the Misty Step spell found in a compendium. */
 export function ribbonData(spellUuid) {
-  const activityId = "mistyStepRibbon0"; // 16 chars
+  const activityId = RIBBON_ACTIVITY_ID; // 16 chars
   return {
     name: "Pudding's Prize Ribbon",
     type: "consumable",
@@ -125,7 +126,12 @@ export async function promptLanding(token) {
       const occupied = canvas.tokens.placeables.some((t) => t.id !== token.id && t.bounds.contains(point.x, point.y));
       const check = landingCheck({ distanceFeet, occupied });
       if (!check.ok) { ui.notifications.warn(check.reason); return; }
-      await token.document.update({ x: point.x - token.w / 2, y: point.y - token.h / 2 });
+      try {
+        await token.document.update({ x: point.x - token.w / 2, y: point.y - token.h / 2 }, { animate: true });
+      } catch (error) {
+        console.error(`${MODULE} | ribbon landing failed`, error);
+        ui.notifications.error(`Could not move your token: ${error.message}. Move it by hand.`);
+      }
       done(point);
     };
     canvas.stage.on("pointerdown", onClick);
@@ -133,10 +139,18 @@ export async function promptLanding(token) {
   });
 }
 
+/** Pure: the cast is the ribbon's when the item is the ribbon or the temporary Misty Step copy dnd5e made for it. */
+export function isRibbonCast(item) {
+  if (!item) return false;
+  if (item.getFlag?.(MODULE, RIBBON_FLAG)) return true;
+  const link = item.flags?.dnd5e?.cachedFor;
+  return typeof link === "string" && link.includes(`Activity.${RIBBON_ACTIVITY_ID}`);
+}
+
 /** Wire up the use of the ribbon: mark its card, then offer the landing prompt. */
 export function registerRibbonUse() {
   Hooks.on("dnd5e.postUseActivity", async (activity, _config, results) => {
-    if (!activity?.item?.getFlag(MODULE, RIBBON_FLAG)) return;
+    if (!isRibbonCast(activity?.item)) return;
     const message = results?.message;
     if (message && (message.isOwner ?? true)) await message.setFlag(MODULE, CARD_FLAG, true).catch(() => {});
     const token = activity.actor?.getActiveTokens?.(true)?.[0];
