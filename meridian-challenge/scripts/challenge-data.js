@@ -62,6 +62,7 @@ function normTeamRound(r = {}) {
     spit: spit.length ? spit : ["{name} is spat out."]
   };
   if (r.rescue) out.rescue = true;
+  if (str(r.resultImage).trim()) out.resultImage = str(r.resultImage).trim();
   if (out.small === null) delete out.small;
   return out;
 }

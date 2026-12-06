@@ -23,7 +23,7 @@ export function racePublicView() {
   const end = ending(race, run, party);
   // A catch before the last round shows the player-wins picture at once, so the missing clothes make sense.
   const early = race.mode !== "team" && phase === "result" && run.winners.length > 0 && playedIdx < race.rounds.length - 1;
-  const image = phase === "intro" ? race.intro.image : phase === "ending" ? end.image : early ? race.endings.player.image : round.image;
+  const image = phase === "intro" ? race.intro.image : phase === "ending" ? end.image : early ? race.endings.player.image : phase === "result" && ui.result?.passed && round.resultImage ? round.resultImage : round.image;
   const isLock = round.kind === "lock";
   const team = race.mode === "team" ? { opened: run.opened, total: latchTotal(race), need: needFor(round, party.length), label: race.lock ? "Pins" : "Latches", lock: isLock, pickers: isLock ? pickerCount(ui.picks) : 0, groups: isLock ? round.groups : null } : null;
   const res = ui.result;

@@ -178,3 +178,13 @@ test("the rescue still needs 3 successes, a miss is a slime and not a swallowing
   assert.throws(() => playTeamRound(T, out.run, runners, picks, {}, faces(1, 1, 1, 1)));
   assert.equal(teamEnding(T, { finished: false }), null);
 });
+
+test("the rescue round has a pass picture that is a real file and survives normalising", async () => {
+  const { normalizeChallenge } = await import("../scripts/challenge-data.js");
+  const fs = await import("node:fs");
+  const r = T.rounds[5];
+  assert.ok(r.resultImage && r.resultImage.endsWith("mimic-rescue.webp"));
+  assert.ok(fs.existsSync(new URL("../assets/scenes/mimic-rescue.webp", import.meta.url)));
+  const n = normalizeChallenge(structuredClone(T), "team");
+  assert.equal(n.rounds[5].resultImage, r.resultImage);
+});

@@ -70,6 +70,7 @@ export function render(d, { docs = [], docId = null, notes = null, open = new Se
         </div>
         ${field("Voice", text("voice", r.voice), "Who speaks on the spit-out lines.")}
         <label class="ms-check"><input type="checkbox" name="rescue" ${r.rescue ? "checked" : ""}> Rescue round (passing it does not count as a latch)</label>
+        ${field("Picture when the party passes", picture("resultImage", r.resultImage || ""), "Optional. Shown once the rolls are in and the party passes.")}
         ${field("Text when the party passes", area("passText", r.passText, 2))}
         ${field("Text when the party is forced through", area("forcedText", r.forcedText, 2))}
         ${field("GM read-aloud on a pass", speech("passSpeech", r.passSpeech))}
@@ -165,7 +166,7 @@ export function collect(root, prev) {
     if (team) {
       Object.assign(r, {
         dc: nval(el, "dc"), need: nval(el, "need"), small: nval(el, "small"), voice: val(el, "voice"),
-        rescue: !!el.querySelector('[name="rescue"]')?.checked,
+        rescue: !!el.querySelector('[name="rescue"]')?.checked, resultImage: val(el, "resultImage").trim(),
         passText: val(el, "passText"), forcedText: val(el, "forcedText"),
         passSpeech: textToSpeech(val(el, "passSpeech")), forcedSpeech: textToSpeech(val(el, "forcedSpeech")), spit: textToLines(val(el, "spit"))
       });

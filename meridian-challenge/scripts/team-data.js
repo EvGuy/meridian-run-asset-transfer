@@ -75,7 +75,7 @@ export const OPEN_BERTRUDE = {
   },
   rounds: [
     ...[0, 1, 2, 3, 4].map(lockRound),
-    { title: "The Toast", image: img("toast"), voice: "Berty", dc: 14, need: 3, rescue: true,
+    { title: "The Toast", image: img("toast"), resultImage: img("rescue"), voice: "Berty", dc: 14, need: 3, rescue: true,
       skills: ["ath", "thf", "per", "ani"],
       actions: {
         ath: "Haul on the boots like a rope in a tug-of-war.",

@@ -2,7 +2,7 @@
   "id": "meridian-challenge",
   "title": "Meridian Challenge",
   "description": "Skill and social challenges. Edit races and team puzzles in a Challenge Studio, then play them with the GM controls. Branching vote challenges and the Prize Ribbon included.",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -33,6 +33,6 @@
       }
     ]
   },
-  "manifest": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/bertrude-lock-0.8.1/meridian-challenge/module.json",
+  "manifest": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/bertrude-rescue-pic-0.8.2/meridian-challenge/module.json",
   "download": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/7929b0e834d350c0962b06fbe74c4c1b3a887324/meridian-challenge/meridian-challenge.zip"
 }
