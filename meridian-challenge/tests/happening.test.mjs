@@ -32,3 +32,10 @@ test("addHappening fills a stored copy by round title and never touches edited t
   assert.equal(out.rounds[3].happening, built.rounds[3].happening);
   assert.equal(addHappening(out, built), null, "second pass changes nothing");
 });
+
+import { readFileSync } from "node:fs";
+test("module.json is valid JSON and reads 0.9.1", () => {
+  const m = JSON.parse(readFileSync(new URL("../module.json", import.meta.url), "utf8"));
+  assert.equal(m.id, "meridian-challenge");
+  assert.equal(m.version, "0.9.1");
+});

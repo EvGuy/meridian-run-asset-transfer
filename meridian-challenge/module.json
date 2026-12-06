@@ -1,7 +1,7 @@
 {
   "id": "meridian-challenge",
   "title": "Meridian Challenge",
-  "description": "Skill and social challenges, each with an opening scene and a "what is happening" line. Edit races and team puzzles in a Challenge Studio, then play them with the GM controls. Branching vote challenges and the Prize Ribbon included.",
+  "description": "Skill and social challenges, each with an opening scene and a what-is-happening line. Edit races and team puzzles in a Challenge Studio, then play them with the GM controls. Branching vote challenges and the Prize Ribbon included.",
   "version": "0.9.1",
   "compatibility": {
     "minimum": "13",
