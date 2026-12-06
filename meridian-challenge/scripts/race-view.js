@@ -18,10 +18,10 @@ export function raceBodyHtml(v, { me, isCtl, esc, names }) {
   if (r.phase !== "intro") parts.push(`<div class="mc-board">${r.team ? teamBoard(r, esc) : board}</div>`);
 
   if (r.phase === "intro") {
-    parts.push(`<div class="mc-desc">${esc(r.text)}</div>`);
+    parts.push(r.happening ? `<div class="mc-happening">${esc(r.happening)}</div>` : `<div class="mc-desc">${esc(r.text)}</div>`);
     if (isCtl) parts.push(`<div class="mc-actions"><button data-act="race-begin">Start Round 1</button></div>`);
   } else if (r.phase === "pick") {
-    parts.push(`<div class="mc-desc">${esc(r.text)}</div>`);
+    parts.push(r.happening ? `<div class="mc-happening">${esc(r.happening)}</div>` : `<div class="mc-desc">${esc(r.text)}</div>`);
     if (r.team?.lock) parts.push(`<div class="mc-power">One of you picks the lock. Everyone else assists or distracts. <b>${r.team.pickers}</b> of 1 picker chosen.</div>`);
     else if (r.team) parts.push(`<div class="mc-power">The party needs <b>${r.team.need}</b> ${r.team.need === 1 ? "success" : "successes"} to get through this.</div>`);
     if (r.power) parts.push(`<div class="mc-power"><b>${esc(r.power.name)}.</b> ${esc(r.power.text)}</div>`);
@@ -68,7 +68,7 @@ export function raceGmHtml(v, g, { esc, names }) {
   const r = v.race;
   const parts = [];
   if (g.speech?.length) {
-    const lines = g.speech.map((x) => `<div class="mc-say"><span>${esc(x.who)}</span>"${esc(x.line)}"</div>`).join("");
+    const lines = g.speech.map((x) => `<div class="mc-say"><span>${esc(x.who)}</span>${x.who === "Read aloud" ? esc(x.line) : `"${esc(x.line)}"`}</div>`).join("");
     parts.push(`<div class="mc-gm-box mc-readaloud"><b>Read aloud</b>${lines}</div>`);
   }
   if (r.phase === "pick") {

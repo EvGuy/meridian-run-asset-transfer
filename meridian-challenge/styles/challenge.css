@@ -261,3 +261,29 @@
 .mc-studio .ms-actions { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 -10px; padding: 8px 10px; background: rgba(20, 16, 10, .98); border-top: 1px solid #3a2f1c; z-index: 3; }
 .mc-studio .ms-actions button { flex: 1 1 110px; }
 .mc-group{margin:.6em 0 .2em;font-variant:small-caps;opacity:.8}
+
+/* v0.9.1: "what is happening" line on every page, and social challenges use the same two-page layout as races
+   (picture whole on the right, never cropped). All sizes in em so the text fit can scale them. */
+.mc-race .mc-happening { font-size: 1.3em; line-height: 1.4; font-weight: 600; color: #2a1d10; margin: 0; padding-left: .6em; border-left: 3px solid #5a1c1c; }
+.mc-race.mc-compact .mc-happening { font-size: 1.1em; line-height: 1.3; }
+.mc-social .mc-card .mc-vote { font-size: 1.1em; padding: .5em .4em; }
+.mc-social .mc-card .mc-num { font-size: 1em; min-width: 1.6em; }
+.mc-social .mc-card .mc-label { min-width: 0; overflow-wrap: anywhere; }
+.mc-social .mc-card .mc-tag { font-size: .8em; padding: .1em .5em; }
+.mc-social .mc-card .mc-count { font-size: 1em; }
+.mc-social .mc-card .mc-voter { font-size: .9em; padding: .1em .6em; }
+.mc-social .mc-card .mc-mode-badge { font-size: .8em; padding: .15em .7em; }
+.mc-social .mc-card .mc-wait { font-size: 1em; text-align: center; }
+.mc-social .mc-card .mc-actions button { font-size: 1.1em; padding: .35em 1.2em; height: auto; line-height: 1.4; white-space: normal; }
+.mc-social .mc-card .mc-options { margin-top: 0; gap: .25em; }
+.mc-social .mc-card .mc-result-big { padding: 0; gap: .4em; }
+.mc-social .mc-card .mc-result-big .mc-result-title { font-size: 1.15em; }
+.mc-social .mc-card .mc-line { font-size: 1.5em; }
+.mc-social .mc-card .mc-bigverdict { font-size: 3.6em; }
+.mc-social .mc-card .mc-bigverdict.crit { font-size: 3.1em; }
+.mc-social .mc-card .mc-outcome-kind { font-size: 1.3em; }
+.mc-social .mc-card .mc-outcome-detail { font-size: .95em; }
+.mc-social .mc-card .mc-outcome { font-size: 1.05em; }
+.mc-social .mc-card .mc-learned { font-size: 1em; }
+.mc-social .mc-card .mc-desc.mc-epilogue { font-size: 1.1em; }
+.mc-social .mc-card .mc-main { font-size: 16px; }

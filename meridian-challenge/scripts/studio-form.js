@@ -42,6 +42,7 @@ export function render(d, { docs = [], docId = null, notes = null, open = new Se
 
   const intro = section("intro", "Introduction", `
     ${field("Picture", picture("image", d.intro.image))}
+    ${field("What is happening (one short line)", area("happening", d.intro.happening, 2), "What the game is and why the party is in it. When filled in, players see only this line; the longer text below goes to the GM read-aloud.")}
     ${field("Text everyone sees", area("text", d.intro.text, 5))}
     ${field("GM read-aloud", speech("speech", d.intro.speech), "Only the GM sees these.")}`);
 
@@ -59,6 +60,7 @@ export function render(d, { docs = [], docId = null, notes = null, open = new Se
     <div class="ms-round" data-i="${i}">
       ${field("Title", text("title", r.title))}
       ${field("Picture", picture("image", r.image))}
+      ${field("What is happening (one short line)", area("happening", r.happening, 2), "What is going on this round and what to do. When filled in, players see only this line; the longer text below goes to the GM read-aloud.")}
       ${field("Text everyone sees", area("text", r.text, 4))}
       ${field("GM read-aloud", speech("speech", r.speech))}
       <p class="ms-l">Skills players can pick</p>${skillGrid(r)}
@@ -126,7 +128,7 @@ const val = (el, n) => el?.querySelector(`[name="${n}"]`)?.value ?? "";
 const nval = (el, n) => { const x = el?.querySelector(`[name="${n}"]`)?.value; return x === "" || x == null ? "" : Number(x); };
 
 function collectScene(el, extra = {}) {
-  return { image: val(el, "image").trim(), text: val(el, "text"), speech: textToSpeech(val(el, "speech")), ...extra };
+  return { image: val(el, "image").trim(), happening: val(el, "happening"), text: val(el, "text"), speech: textToSpeech(val(el, "speech")), ...extra };
 }
 
 function collectSkills(el) {
@@ -162,7 +164,7 @@ export function collect(root, prev) {
   d.intro = collectScene(intro);
   d.rounds = [...root.querySelectorAll(".ms-round")].map((el, i) => {
     if (prev.rounds?.[i]?.kind === "lock") return structuredClone(prev.rounds[i]);   // lock rounds are not editable here
-    const r = { title: val(el, "title"), image: val(el, "image").trim(), text: val(el, "text"), speech: textToSpeech(val(el, "speech")), ...collectSkills(el) };
+    const r = { title: val(el, "title"), image: val(el, "image").trim(), happening: val(el, "happening"), text: val(el, "text"), speech: textToSpeech(val(el, "speech")), ...collectSkills(el) };
     if (team) {
       Object.assign(r, {
         dc: nval(el, "dc"), need: nval(el, "need"), small: nval(el, "small"), voice: val(el, "voice"),

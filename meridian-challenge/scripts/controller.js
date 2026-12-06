@@ -87,7 +87,7 @@ export async function startChallenge(seqId, actorsOverride) {
   if (!seq) return ui.notifications.error("Meridian Challenge: sequence not found.");
   const actors = actorsOverride ?? (await pickParty());
   if (!actors) return;
-  state.ctl = { seq, run: createRun(seq), party: actors.map(toParty), ui: freshUi(), controllerId: game.user.id, runId: foundry.utils.randomID() };
+  state.ctl = { seq, run: createRun(seq), party: actors.map(toParty), ui: { ...freshUi(), intro: !!seq.intro?.text }, controllerId: game.user.id, runId: foundry.utils.randomID() };
   await broadcast();
 }
 
@@ -113,7 +113,7 @@ export async function restart() {
     return broadcast();
   }
   const { seq, party } = state.ctl;
-  state.ctl = { seq, run: createRun(seq), party, ui: freshUi(), controllerId: game.user.id, runId: foundry.utils.randomID() };
+  state.ctl = { seq, run: createRun(seq), party, ui: { ...freshUi(), intro: !!seq.intro?.text }, controllerId: game.user.id, runId: foundry.utils.randomID() };
   await broadcast();
 }
 
@@ -194,16 +194,19 @@ export function publicView() {
     cover: coverTitle(seq.type),
     atStart: run.round === 0 && !run.finished && !ui.lastResult && !ui.winnerId && !ui.tie && !Object.values(ui.votes).some(Boolean),
     name: seq.name,
-    scene: sceneNode?.image || "",
+    scene: ui.intro ? seq.intro.image || "" : sceneNode?.image || "",
+    intro: ui.intro ? { text: seq.intro.text, happening: seq.intro.happening || "" } : null,
     track: seq.track ? { lanes: seq.track.lanes, threshold: seq.track.threshold, max: DEFAULTS.laneMax } : null,
     trackValues: run.track,
     rounds: seq.rounds,
     round: run.round,
     finished: run.finished,
     revealed: run.revealed,
-    node: node
+    node: node && !ui.intro
       ? {
           id: node.id,
+          title: node.title || "",
+          happening: node.happening || "",
           description: node.description,
           image: node.image || "",
           modeLabel: MODE_LABEL[node.rollMode ?? ROLL_MODES.INDIVIDUAL],
@@ -258,8 +261,10 @@ export function gmView() {
     winner,
     result: gmResult(ui.lastResult),
     leadId: ui.leadId,
-    waitingForVotes: !!node && !run.finished && !ui.lastResult && !ui.winnerId && !ui.tie,
-    canVote: !!node && !run.finished && !ui.lastResult,
+    intro: !!ui.intro,
+    speech: socialSpeech(),
+    waitingForVotes: !!node && !ui.intro && !run.finished && !ui.lastResult && !ui.winnerId && !ui.tie,
+    canVote: !!node && !ui.intro && !run.finished && !ui.lastResult,
     options: node && !run.finished ? availableOptions(seq, run, node).map((a) => ({ id: a.option.id, label: a.option.label, locked: a.locked })) : []
   };
 }
@@ -295,7 +300,7 @@ function optionOpen(optionId) {
 export async function castVote(userId, optionId) {
   if (!isController() || state.ctl.kind === "race") return;
   const { party, ui, run } = state.ctl;
-  if (run.finished || ui.lastResult) return;
+  if (run.finished || ui.lastResult || ui.intro) return;
   const member = party.find((p) => p.userId && p.userId === userId);
   if (!member || !optionOpen(optionId)) return;
   ui.votes[member.id] = optionId;
@@ -306,7 +311,7 @@ export async function castVote(userId, optionId) {
 export async function gmVote(actorId, optionId) {
   if (!isController()) return;
   const { ui, run } = state.ctl;
-  if (run.finished || ui.lastResult) return;
+  if (run.finished || ui.lastResult || ui.intro) return;
   if (!optionId) delete ui.votes[actorId];
   else if (optionOpen(optionId)) ui.votes[actorId] = optionId;
   updateVoteState();
@@ -316,6 +321,7 @@ export async function gmVote(actorId, optionId) {
 export async function autoVote(onlyUnvoted = true) {
   if (!isController()) return;
   const { party, ui } = state.ctl;
+  if (ui.intro) return;
   const node = currentNode();
   const open = availableOptions(state.ctl.seq, state.ctl.run, node).filter((a) => !a.locked);
   if (!open.length) return;
@@ -392,6 +398,22 @@ export async function confirmPending(id) {
 export async function dismissPending(id) {
   if (!isController()) return;
   state.ctl.run = dismissConsequence(state.ctl.run, id);
+  await broadcast();
+}
+
+/** What the GM reads aloud on this screen: the opening scene, or the round's narration. Never broadcast. */
+function socialSpeech() {
+  const { seq, run, ui } = state.ctl;
+  if (ui.intro) return seq.intro.speech ?? [];
+  const node = currentNode();
+  if (!node || run.finished || ui.lastResult) return [];
+  return [...(node.happening && node.description ? [{ who: "Read aloud", line: node.description }] : []), ...(node.speech ?? [])];
+}
+
+/** The GM ends the opening scene and the first round begins. */
+export async function beginRun() {
+  if (!isController() || state.ctl.kind === "race" || !state.ctl.ui.intro) return;
+  state.ctl.ui.intro = false;
   await broadcast();
 }
 

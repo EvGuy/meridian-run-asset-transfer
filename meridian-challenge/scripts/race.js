@@ -32,7 +32,9 @@ export function racePublicView() {
     runId: state.ctl.runId, cover: coverTitle(race.category), atStart: phase === "intro",
     race: {
       phase, target: race.target, rounds: race.rounds.length, roundNo: playedIdx + 1, team,
-      title: round.title, text: phase === "intro" ? race.intro.text : round.text,
+      title: round.title,
+      happening: phase === "intro" ? race.intro.happening : round.happening,
+      text: phase === "intro" ? race.intro.text : round.text,
       skills: round.skills,
       actions: round.actions,
       power: phase === "pick" ? activePower(race, run) : null,
@@ -51,9 +53,9 @@ export function racePublicView() {
 /** The lines the GM reads for the current screen. Never part of the public view. */
 function gmSpeech() {
   const { race, run, party, ui } = state.ctl;
-  if (ui.phase === "intro") return race.intro.speech;
+  if (ui.phase === "intro") return [...(race.intro.happening && race.intro.text ? [{ who: "Read aloud", line: race.intro.text }] : []), ...race.intro.speech];
   if (ui.phase === "ending") return ending(race, run, party).speech;
-  if (ui.phase === "pick") return race.rounds[run.round].speech;
+  if (ui.phase === "pick") { const r0 = race.rounds[run.round]; return [...(r0.happening && r0.text ? [{ who: "Read aloud", line: r0.text }] : []), ...r0.speech]; }
   const res = ui.result;
   if (race.mode === "team") return res.speech;
   const q = race.quarry || "The quarry";

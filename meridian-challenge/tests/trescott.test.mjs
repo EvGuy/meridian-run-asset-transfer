@@ -57,3 +57,18 @@ test("a miss on every round fails and never crashes", () => {
   assert.ok(run.finished);
   assert.ok(["failure", "crisis"].includes(run.outcome.kind));
 });
+
+test("0.9.1: opening scene and a 'what is happening' line on every round", () => {
+  assert.ok(T.intro.text && T.intro.happening && T.intro.image);
+  assert.ok(T.intro.speech.some((x) => /writ case/i.test(x.line)));
+  for (const id of ["r1", "r2", "r3"]) {
+    assert.ok(T.nodes[id].title, id);
+    assert.ok(T.nodes[id].happening && T.nodes[id].happening.length < 220, id);
+  }
+  assert.ok(!Object.values(T.nodes).some((n) => /^Round \d/.test(n.description)), "round label lives in the heading, not the narration");
+});
+
+test("the opening scene gives no DM-only information", () => {
+  const all = JSON.stringify(T.intro) + T.nodes.r1.happening + T.nodes.r2.happening + T.nodes.r3.happening;
+  assert.ok(!/shape|Leverage|Trust|Status|hidden|DC \d/i.test(all));
+});

@@ -14,6 +14,7 @@ export const CATCH_THE_BOGGLE = {
   prize: "ribbon",
   intro: {
     image: img("announce"),
+    happening: "The hedge wizard is hosting a wedding game. Catch Pudding the boggle before Granny Maud does: first to 3 successes wins.",
     text: "The hedge wizard clambers onto a feast table, plants one boot squarely in a pie and announces the first of the wedding games: Catch the Boggle. He nods to his apprentice over by the cake, a wily little boggle named Pudding in a prize ribbon, who gives the crowd a lazy wave. The wizard warns that of all the folk in the world, none are more mischievous than boggles, and Pudding is the worst of the lot. Pudding won this game last year, and he looks very pleased about it.",
     speech: [{ who: "Hedge wizard", line: "Game One: Catch the Boggle!" }, { who: "Hedge wizard", line: "Don't let Pudding fool you. Of all the folk in the world, none are more mischievous than boggles, and he's the worst of the lot." }, { who: "Pudding", line: "Sssame winner asss lassst year. Me." }]
   },
@@ -35,7 +36,7 @@ export const CATCH_THE_BOGGLE = {
     { leader: 2, name: "Rift Hopping", text: "He's blinking about. Grab for him and your hand may come out of a stranger's hat." }
   ],
   rounds: [
-    { title: "Open Lawn", image: img("round1"), skills: ["ath", "acr", "ste", "prc"],
+    { title: "Open Lawn", image: img("round1"), happening: "Pudding is running across the open lawn. Pick how you chase him.", skills: ["ath", "acr", "ste", "prc"],
       actions: {
         ath: "Put your head down and run him down across the open grass.",
         acr: "Dive, roll and come up right in his path.",
@@ -45,7 +46,7 @@ export const CATCH_THE_BOGGLE = {
       text: "Pudding trots out across the open lawn, grumbling and clutching his knees as though every step might be his last. He is much quicker than he looks. Guests drag their chairs out of the way, and a few garden gnomes offer the only cover.",
       speech: [{ who: "Pudding", line: "I've ssseen sssoup move fasssster, sssssweet pea." }],
       loses: "his hat", lossLine: "\"That wasss my good hat, sssweet pea!\"" },
-    { title: "Pie Tables", image: img("round2"), skills: ["acr", "slt", "per", "inv"],
+    { title: "Pie Tables", image: img("round2"), happening: "He is dodging between the pie tables. Pick how you corner him.", skills: ["acr", "slt", "per", "inv"],
       actions: {
         acr: "Hop across the tables without putting a foot in a pie.",
         slt: "Offer him a pie with one hand and snatch him with the other.",
@@ -55,7 +56,7 @@ export const CATCH_THE_BOGGLE = {
       text: "The chase spills over to the long tables, where what looks like every pie in the county has been set out. Pudding tiptoes between the dishes, sampling each one with the same finger. One wrong step and someone is going to be wearing dessert.",
       speech: [{ who: "Pudding", line: "Big talk for sssomeone with custard in their earsss, sssugarplum." }],
       loses: "his coat" },
-    { title: "Dance Floor", image: img("round3"), skills: ["prf", "ath", "dec", "ins"],
+    { title: "Dance Floor", image: img("round3"), happening: "He is cutting in on the dancers. Pick how you get hold of him.", skills: ["prf", "ath", "dec", "ins"],
       actions: {
         prf: "Dance so well that he can't resist cutting in on you.",
         ath: "Shoulder through the dancers and grab him mid-spin.",
@@ -65,7 +66,7 @@ export const CATCH_THE_BOGGLE = {
       text: "Pudding scampers onto the dance floor and starts cutting in on one couple after another. The enchanted fiddle notices and begins to play faster, and then faster still. Skirts swirl, boots stamp, and somewhere in the middle of it all is one very smug boggle.",
       speech: [{ who: "Pudding", line: "You dance like your bootsss are arguing, ssstring bean." }],
       loses: "his shirt and boots" },
-    { title: "The Cake", image: img("round4"), skills: ["ath", "slt", "ani", "itm"],
+    { title: "The Cake", image: img("round4"), happening: "He is up on top of the wedding cake. Pick how you get him down.", skills: ["ath", "slt", "ani", "itm"],
       actions: {
         ath: "Scramble up after him and pry him off the top tier.",
         slt: "Reach around the cake and pluck him off before he notices.",

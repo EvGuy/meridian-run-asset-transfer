@@ -25,11 +25,22 @@ export const TRESCOTT_CHALLENGE = {
     failure: "He doesn't raise his voice. \"Mayor. Your guests are leaving, and Millcross will keep paying what it has always paid.\" The footmen walk to either side of you and touch no one. A footman sets the strongbox on the road. It takes him two tries. Cowl takes his hat off and does not put it back on.",
     crisis: "He turns the handkerchief toward Cowl. \"Mayor. The star.\" Cowl looks at the pin for a long moment, unpins it and hands it up. \"Elected twice,\" he says to no one."
   },
+  intro: {
+    image: img("trescott-r1-deed"),
+    happening: "Lord Trescott has come to Millcross for the writ case you went into the crypt to find. You are carrying the old Millstone Deed instead. In three rounds, use it to settle the Fire-Debt and the Millstone claim.",
+    text: "The lord's carriage waits by the church, the horses blanketed. A footman opens the door and Lord Trescott steps down, scented handkerchief at his nose. The whole of Millcross has gathered at the crossroads: Mayor Cowl, and Walker Ysolde with her ledger open. The lord holds out a gloved hand for the case. What you have is a tube with the Millcross star on it.",
+    speech: [
+      { who: "Lord Trescott", line: "Well? What of the crypt? Where is my writ case?" },
+      { who: "Lord Trescott", line: "Hand it to my footman. Walker, you may write that down." }
+    ]
+  },
   startNodeId: "r1",
   nodes: {
     r1: {
       id: "r1", rollMode: ROLL_MODES.INDIVIDUAL, image: img("trescott-r1-deed"),
-      description: "The tube comes out with the Millcross star turned toward the carriage window. For a moment nothing happens. Then the carriage door opens, and the lord climbs down without waiting for the step.\n\nRound 1: Is it real?",
+      title: "Is it real?",
+      happening: "Lord Trescott doubts the Millstone Deed. One of you proves it is real: read the seal and signature, or ask Walker Ysolde to vouch for it.",
+      description: "The tube comes out with the Millcross star turned toward him. For a moment nothing happens. Then his hand lowers, and he looks at the seal instead of the case.",
       options: [
         { id: "r1-read", label: "Read the seal and the signature", requiresRoll: true, skill: "his", lane: "L", dc: 12, successNodeId: "r2", failureNodeId: "r2",
           successLine: "The seal held.", failureLine: "A clerk's fancy.", critSuccessLine: "Walker read it aloud.", critFailureLine: "A footman has the tube.",
@@ -47,7 +58,9 @@ export const TRESCOTT_CHALLENGE = {
     },
     r2: {
       id: "r2", rollMode: ROLL_MODES.RALLY, image: img("trescott-r2-crowd"),
-      description: "Round 2: Who stands with you? The party presents one position behind a lead speaker while his men stare the town down.",
+      title: "Who stands with you?",
+      happening: "The town of Millcross is watching. One of you speaks for the party while his men stare the crowd down: appeal to what the town stands to lose, or flash the Crown charter.",
+      description: "The party presents one position behind a lead speaker while his men stare the town down.",
       options: [
         { id: "r2-town", label: "An honest appeal to what the town stands to lose", requiresRoll: true, skill: "per", lane: "T", dc: 13, successNodeId: "r3", failureNodeId: "r3",
           successLine: "The town listened.", failureLine: "Boots.", critSuccessLine: "Elected twice.", critFailureLine: "Mind the stool.",
@@ -71,7 +84,9 @@ export const TRESCOTT_CHALLENGE = {
     },
     r3: {
       id: "r3", rollMode: ROLL_MODES.INDIVIDUAL, finalStage: true, image: img("trescott-r3-terms"),
-      description: "Round 3: Terms. One voice against his, in front of the town, until he says it out loud before Walker's ledger.",
+      title: "Terms",
+      happening: "Make him say it out loud, in front of the town and Walker's ledger. One of you faces him: hold him to his word, or threaten to report him to Crownspire.",
+      description: "One voice against his, in front of the town, until he says it out loud before Walker's ledger.",
       options: [
         { id: "r3-word", label: "Make him keep his word, in front of the town", requiresRoll: true, skill: "per", lane: "T", dc: 14, successNodeId: "end", failureNodeId: "end",
           successLine: "He said it aloud.", failureLine: "He said it quietly.", critSuccessLine: "The pen moved slowly.", critFailureLine: "He corrected your grammar.",

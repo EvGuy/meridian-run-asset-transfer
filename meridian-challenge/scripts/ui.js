@@ -64,6 +64,13 @@ function myActorId(v) {
 
 function bodyHtml(v, isCtl) {
   const parts = [];
+  if (v.intro) {
+    parts.push(`<div class="mc-race-head">${esc(v.name)}</div>`);
+    if (v.intro.happening) parts.push(`<div class="mc-happening">${esc(v.intro.happening)}</div>`);
+    parts.push(`<div class="mc-desc">${esc(v.intro.text)}</div>`);
+    parts.push(isCtl ? `<div class="mc-actions"><button data-act="begin">Start Round 1</button></div>` : `<div class="mc-wait">Waiting for the GM to begin…</div>`);
+    return parts.join("");
+  }
   if (v.lastResult) {
     parts.push(resultHtml(v.lastResult));
     if (v.finished && v.outcome) parts.push(outcomeHtml(v.outcome));
@@ -94,7 +101,9 @@ function bodyHtml(v, isCtl) {
     })
     .join("");
   const names = v.party.map((p) => `<span class="mc-voter ${v.votes[p.id] ? "voted" : ""}">${esc(p.name)}</span>`).join("");
-  parts.push(`<div class="mc-desc">${esc(v.node.description)}</div>
+  const head = v.node.title ? `<div class="mc-race-head">${v.rounds ? `Round ${Math.min(v.round + 1, v.rounds)} of ${v.rounds}: ` : ""}${esc(v.node.title)}</div>` : "";
+  const happening = v.node.happening ? `<div class="mc-happening">${esc(v.node.happening)}</div>` : `<div class="mc-desc">${esc(v.node.description)}</div>`;
+  parts.push(`${head}${happening}
     <div class="mc-mode-badge">${esc(v.node.modeLabel)}</div><div class="mc-options">${opts}</div>
     <div class="mc-voters">${names}</div>
     ${!me && !isCtl ? `<div class="mc-wait">You are not in this challenge.</div>` : ""}
@@ -104,6 +113,8 @@ function bodyHtml(v, isCtl) {
 
 function gmHtml(v, g) {
   const parts = [];
+  if (g.speech?.length) parts.push(`<div class="mc-gm-box mc-readaloud"><b>Read aloud</b>${g.speech.map((x) => `<div class="mc-say"><span>${esc(x.who)}</span>${x.who === "Read aloud" ? esc(x.line) : `"${esc(x.line)}"`}</div>`).join("")}</div>`);
+  if (g.intro) parts.push(`<div class="mc-gm-box mc-hint">Opening scene. Read it, then press Start Round 1 on the page.</div>`);
   if (g.hiddenShape) {
     parts.push(`<div class="mc-gm-box"><b>Hidden shape</b> ${Object.entries(g.hiddenShape).map(([k, n]) => `${k}≥${n}`).join(", ")} <span class="mc-hint">· revealed: ${g.revealedLanes.length ? g.revealedLanes.join(", ") : "nothing yet"}</span></div>`);
   }
@@ -167,7 +178,7 @@ export class ChallengeWindow extends ApplicationV2 {
       return `<div class="mc-frame mc-race"><div class="mc-stone"><div class="mc-card"><div class="mc-card-in">${scene}<div class="mc-wrap"><div class="mc-main">${body}</div></div></div></div>${g ? raceGmHtml(v, g, o) : ""}</div></div>`;
     }
     const main = `<div class="mc-main">${trackHtml(v)}${v.revealed.length ? `<div class="mc-learned"><b>What you've read in the room</b>${v.revealed.map((r) => `<div>· ${esc(r.text)}</div>`).join("")}</div>` : ""}${bodyHtml(v, !!g)}</div>`;
-    return `<div class="mc-frame"><div class="mc-stone"><div class="mc-card"><div class="mc-card-in">${scene}<div class="mc-wrap">${main}</div></div></div>${g ? gmHtml(v, g) : ""}</div></div>`;
+    return `<div class="mc-frame mc-race mc-social"><div class="mc-stone"><div class="mc-card"><div class="mc-card-in">${scene}<div class="mc-wrap">${main}</div></div></div>${g ? gmHtml(v, g) : ""}</div></div>`;
   }
 
   _replaceHTML(result, content) {
@@ -220,6 +231,7 @@ async function handle(act, n) {
       return;
     }
     case "race-begin": return R.begin();
+    case "begin": return C.beginRun();
     case "race-gmpick": return R.gmPick(n.dataset.actor, n.value);
     case "race-edge": return R.setEdge(n.dataset.actor, n.value);
     case "race-roll": return R.roll();
@@ -257,7 +269,7 @@ export function onSync(view) {
     state.cover.until = Date.now() + COVER_MS;
     state.cover.timer = setTimeout(() => { state.cover.until = 0; state.window?.render(); }, COVER_MS);
   }
-  if (!state.window) state.window = new ChallengeWindow(view.kind === "race" ? { position: raceSize() } : {});
+  if (!state.window) state.window = new ChallengeWindow({ position: raceSize() });
   state.window.render({ force: true });
 }
 

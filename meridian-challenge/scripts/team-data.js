@@ -10,6 +10,7 @@ const ASSIST = { inv: "Spot which pin is binding and call it out.", slt: "Hold t
 const VOICES = [
   { name: "Berty", image: img("latch1"),
     distract: { prf: "Out-yell him until he runs out of breath.", ani: "Hush him like a startled goose.", ath: "Sit on the lid and let him rant at the barrel.", ins: "Work out what he is really angry about (the draft from the barrel) and sympathize." },
+    happening: "Berty is awake and shouting. One of you picks the lock; the rest assist, or keep him busy.",
     text: "The lid rattles up and down with every word, and the brass lock waggles like a loose tooth. The crowd shuffles closer with pies in hand.",
     speech: [{ who: "Berty", line: "A LOCKPICK?! IS THAT A LOCKPICK?! MY GRANDMOTHER WAS A FIREPLACE POKER AND SHE HAD MORE FINESSE!" }],
     againSpeech: [{ who: "Berty", line: "BACK AGAIN?! DO YOU PEOPLE EVER STOP?!" }],
@@ -17,6 +18,7 @@ const VOICES = [
     missText: "The lid claps shut on the pick and spits it back, slimed.", missSpeech: [{ who: "Berty", line: "TOO SALTY! WHO RAISED YOU, {name}?!" }] },
   { name: "Lady Dowager", image: img("latch2"),
     distract: { per: "Compliment the pearls, and her excellent bloodline.", his: "Name-drop the kings she claims to have outlived.", dec: "Introduce yourself as visiting nobility.", ins: "Work out exactly how she wants to be addressed." },
+    happening: "Lady Dowager is awake and wants to be addressed properly. One of you picks; the rest assist, or flatter her.",
     text: "The shouting stops. A plum hat sits on the lid, and a string of pearls drapes over the brass lock. The lid stays perfectly still.",
     speech: [{ who: "Lady Dowager", line: "You may approach. Not that closely. And do mind your elbows." }],
     againSpeech: [{ who: "Lady Dowager", line: "Still here? Persistence is so common." }],
@@ -24,6 +26,7 @@ const VOICES = [
     missText: "The pick scrapes, and the lid sniffs it right out of the lock and drops it, slimed.", missSpeech: [{ who: "Lady Dowager", line: "Not a drop of breeding in that one, {name}." }] },
   { name: "The Hinge", image: img("latch3"),
     distract: { ins: "Work out whether he is really asleep, and say so out loud.", ste: "Creep around the chest while he pretends to sleep.", itm: "Stare down a chest.", slt: "Palm the butter knife standing in the lid so he has nothing to point at." },
+    happening: "The Hinge is pretending to sleep. One of you picks; the rest assist, or keep him from lunging.",
     text: "The plum hat is gone. A sackcloth hood hangs over the lid and a butter knife stands upright in the wood beside the lock. The chest does not move at all. The voice seems to come from nowhere.",
     speech: [{ who: "The Hinge", line: "Three pins, and I'm only pretending to sleep. Do carry on." }],
     againSpeech: [{ who: "The Hinge", line: "Still pretending. Still watching." }],
@@ -46,7 +49,7 @@ const lockRound = (i) => {
       { role: "assist", label: "Assist the picker (+1d4 if it works)", skills: Object.keys(enc("assist", ASSIST)) },
       { role: "distract", label: `Distract ${v.name} (advantage if it works)`, skills: Object.keys(enc("distract", v.distract)) }
     ],
-    text: v.text, speech: again ? v.againSpeech : v.speech
+    happening: v.happening, text: v.text, speech: again ? v.againSpeech : v.speech
   };
 };
 
@@ -59,6 +62,7 @@ export const OPEN_BERTRUDE = {
   target: 3,
   intro: {
     image: img("announce"),
+    happening: "The hedge wizard wants rid of Bertrude, a chest that talks. Open his lock together and you keep him.",
     text: "The hedge wizard drags a barrel onto the lawn and thumps an ornate painted chest on top of it. A blue ribbon is pinned crooked to the lid. Behind the barrel, a handcart waits with its handles already pointing at the road. The lid lifts an inch to show pink gums and not one tooth.",
     speech: [
       { who: "Hedge wizard", line: "Game Two: Open Bertrude! The finest chest in the county, and the prize of the fair. Open him up and he's yours to keep. With my compliments. Please." },
@@ -76,6 +80,7 @@ export const OPEN_BERTRUDE = {
   rounds: [
     ...[0, 1, 2, 3, 4].map(lockRound),
     { title: "The Toast", image: img("toast"), resultImage: img("rescue"), voice: "Berty", dc: 14, need: 3, rescue: true,
+      happening: "Berty has swallowed the groom. Get him out: the party needs 3 successes.",
       skills: ["ath", "thf", "per", "ani"],
       actions: {
         ath: "Haul on the boots like a rope in a tug-of-war.",

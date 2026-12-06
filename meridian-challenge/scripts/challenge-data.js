@@ -39,10 +39,11 @@ function normSkills(skills, actions) {
 }
 
 const scene = (v) => ({ image: str(v?.image).trim(), text: str(v?.text).trim(), speech: speechList(v?.speech) });
+const introScene = (v) => ({ ...scene(v), happening: str(v?.happening).trim() });
 
 function normRaceRound(r = {}) {
   return {
-    title: str(r.title).trim(), image: str(r.image).trim(), ...normSkills(r.skills, r.actions),
+    title: str(r.title).trim(), image: str(r.image).trim(), happening: str(r.happening).trim(), ...normSkills(r.skills, r.actions),
     text: str(r.text).trim(), speech: speechList(r.speech),
     loses: str(r.loses).trim() || "something", lossLine: str(r.lossLine).trim()
   };
@@ -53,7 +54,7 @@ function normTeamRound(r = {}) {
   const spit = clean(r.spit);
   const need = int(r.need, 2, 1, 12);
   const out = {
-    title: str(r.title).trim(), image: str(r.image).trim(), voice: str(r.voice).trim(), dc: int(r.dc, 13, 1, 40), need,
+    title: str(r.title).trim(), image: str(r.image).trim(), happening: str(r.happening).trim(), voice: str(r.voice).trim(), dc: int(r.dc, 13, 1, 40), need,
     small: r.small === null || r.small === undefined || r.small === "" ? null : int(r.small, need, 1, 12),
     ...normSkills(r.skills, r.actions),
     text: str(r.text).trim(), speech: speechList(r.speech),
@@ -79,7 +80,7 @@ export function normalizeChallenge(raw = {}, fallbackMode = "race") {
     ...structuredClone(raw),
     id: str(raw.id).trim() || slugify(raw.name),
     type: "race", mode, category, name: str(raw.name).trim() || "Untitled challenge",
-    intro: scene(raw.intro)
+    intro: introScene(raw.intro)
   };
   if (raw.builtinId) base.builtinId = str(raw.builtinId);
   const rounds = (Array.isArray(raw.rounds) ? raw.rounds : []);
@@ -118,7 +119,8 @@ export function validateChallenge(c) {
     const n = `Round ${i + 1}${r.title ? ` (${r.title})` : ""}`;
     if (!r.skills.length) errors.push(`${n}: choose at least one skill, or players have nothing to pick.`);
     if (!r.title) warnings.push(`${n}: no title.`);
-    if (!r.text) warnings.push(`${n}: no text for the players.`);
+    if (!r.text && !r.happening) warnings.push(`${n}: no text for the players.`);
+    if (!r.happening) warnings.push(`${n}: no "what is happening" line, so players see the long text.`);
     if (!r.image) warnings.push(`${n}: no picture.`);
     for (const s of r.skills) if (!r.actions[s]) warnings.push(`${n}: no action text for ${SKILL_NAMES[s]}.`);
     if (c.mode === "team") {

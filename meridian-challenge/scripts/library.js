@@ -80,10 +80,25 @@ export async function seedBuiltIns() {
     if (have.has(built.id)) {
       // A stored copy made before the built-in gained its lock rules (Open Bertrude 0.8.0) is brought up to date.
       const old = allDocs().find((j) => (dataOf(j).builtinId ?? dataOf(j).id) === built.id);
-      if (old && built.lock && !dataOf(old).lock) made.push(await saveChallenge(old.id, { ...structuredClone(built), builtinId: built.id }));
+      if (old && built.lock && !dataOf(old).lock) { made.push(await saveChallenge(old.id, { ...structuredClone(built), builtinId: built.id })); continue; }
+      // 0.9.1: add the short "what is happening" lines to a stored copy without touching any text the GM edited.
+      const filled = addHappening(dataOf(old), built);
+      if (filled) made.push(await saveChallenge(old.id, filled));
       continue;
     }
     made.push(await saveChallenge(null, { ...structuredClone(built), builtinId: built.id }));
   }
   return made;
+}
+
+/** Copy the built-in "what is happening" lines onto a stored copy that has none. Matches rounds by title. Returns null when nothing changed. */
+export function addHappening(stored, built) {
+  const out = structuredClone(stored);
+  let changed = false;
+  if (!out.intro.happening && built.intro?.happening) { out.intro.happening = built.intro.happening; changed = true; }
+  out.rounds.forEach((r, i) => {
+    const b = built.rounds?.find((x) => x.title === r.title) ?? null;
+    if (!r.happening && b?.happening) { r.happening = b.happening; changed = true; }
+  });
+  return changed ? out : null;
 }
