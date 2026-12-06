@@ -13,5 +13,5 @@
     "requires": [{ "id": "socketlib", "type": "module" }]
   },
   "manifest": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/combat-0.1.4/meridian-combat/module.json",
-  "download": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/55a83dd6fb0e8e101428e1ac82e3bad32efbf4c1/meridian-combat/meridian-combat.zip"
+  "download": "https://raw.githubusercontent.com/EvGuy/meridian-run-asset-transfer/b3031b3faedc08a2806a7bb333e0f9eb5323403c/meridian-combat/meridian-combat.zip"
 }
