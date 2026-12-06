@@ -169,13 +169,21 @@ test("disabling Prone from the sheet is held like deleting it", async () => {
   fresh(); spend(0);
   assert.equal(hooks.preUpdateActiveEffect(proneUpd(), { disabled: true }), undefined);
 });
-test("a blocked stand redraws the sheet so the switch is right", async () => {
+test("a blocked stand closes and reopens the sheet so the switch is right", async () => {
   fresh(); spend(15); pick = "stop";
-  let drawn = 0; actor.sheet = { render: () => drawn++ };
+  let drawn = 0, closed = 0; actor.sheet = { rendered: true, close: async () => closed++, render: () => drawn++ };
   hooks.preDeleteActiveEffect(prone());
   await tick(); await new Promise((r) => setTimeout(r, 150));
   delete actor.sheet;
-  assert.ok(drawn >= 1);
+  assert.ok(drawn >= 1 && closed >= 1);
+});
+test("a closed sheet is not reopened after a blocked stand", async () => {
+  fresh(); spend(15); pick = "stop";
+  let drawn = 0; actor.sheet = { rendered: false, close: async () => {}, render: () => drawn++ };
+  hooks.preDeleteActiveEffect(prone());
+  await tick(); await new Promise((r) => setTimeout(r, 300));
+  delete actor.sheet;
+  assert.equal(drawn, 0);
 });
 test("Dash works while the GM views a different scene", async () => {
   fresh(); spend(15); pick = "dash";

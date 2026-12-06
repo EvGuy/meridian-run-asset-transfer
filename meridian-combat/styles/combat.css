@@ -8,3 +8,6 @@
 /* Long Dash labels wrap inside their own button instead of spilling out (FQ-48). */
 .meridian-combat-dialog .form-footer { flex-wrap: wrap; }
 .meridian-combat-dialog .form-footer button { flex: 1 1 100%; height: auto; min-height: var(--button-size, 2rem); padding: 0.35em 0.75em; line-height: 1.3; white-space: normal; text-align: center; }
+
+/* The Out of movement prompt must open above the character sheet (FQ-80: it opened behind it). */
+.application.meridian-combat-dialog { z-index: 10000 !important; }

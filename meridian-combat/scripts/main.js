@@ -179,16 +179,20 @@ function holdStand(effect, retry) {
   if (!enabled() || game.user.isGM || !effect.statuses?.has("prone") || effect.statuses.size > 1) return;
   const combatant = combatantForActor(effect.parent);
   if (!combatant || !isPC(combatant.actor) || !isTurn(combatant)) return;
-  // A blocked stand leaves the sheet's switch looking changed; draw it again.
-  // Forced, and twice: the first draw can run before Foundry finishes cancelling the change.
-  const redraw = () => effect.parent?.sheet?.render?.({ force: true });
-  const refresh = () => { setTimeout(redraw, 100); setTimeout(redraw, 600); };
-  refresh();
+  // A blocked stand leaves the sheet's switch looking changed, and the sheet (Tidy5e) keeps its
+  // own stale switch state through a re-render (FQ-80). Close and reopen it, once the prompt is done.
+  const reopen = async () => {
+    const sheet = effect.parent?.sheet;
+    if (!sheet?.rendered) return;
+    try { await sheet.close(); await sheet.render({ force: true }); } catch (e) { console.error(ID, e); }
+  };
+  const refresh = () => { setTimeout(reopen, 150); };
   if (asking.has(combatant.tokenId)) return false;
   const check = standCheck(speeds(combatant.actor), stateFor(combatant), spentBy(combatant));
   if (check.ok) return;
   if (!check.speed) {
     ui.notifications.warn("You cannot stand up while your speed is 0.");
+    refresh();
     return false;
   }
   const left = Math.floor(check.remaining);
