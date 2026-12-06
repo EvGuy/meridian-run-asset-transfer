@@ -1,0 +1,623 @@
+{
+ "_note": "Level 1 master layout, v6 plan approved by Evan 2026-12-06 6:18 PM ET (live chat). Pixels, origin top-left, north up, 64 px squares. Positions are centers. Ground blocks, props, walls, terrain, chests and exits are all derived from this file.",
+ "size": {
+  "w": 6144,
+  "h": 7680,
+  "block": 1536,
+  "overlap": 192,
+  "cols": 4,
+  "rows": 5
+ },
+ "road": {
+  "name": "Main road",
+  "width_px": 320,
+  "centerline": [
+   [
+    3072,
+    7680
+   ],
+   [
+    3072,
+    5400
+   ],
+   [
+    3040,
+    3600
+   ],
+   [
+    3072,
+    1800
+   ],
+   [
+    3072,
+    0
+   ]
+  ]
+ },
+ "lanes": [
+  {
+   "name": "Cross lane",
+   "width_px": 160,
+   "points": [
+    [
+     300,
+     3700
+    ],
+    [
+     1500,
+     3640
+    ],
+    [
+     3072,
+     3600
+    ],
+    [
+     4400,
+     3660
+    ],
+    [
+     5800,
+     3700
+    ]
+   ]
+  },
+  {
+   "name": "Farmstead lane",
+   "width_px": 128,
+   "points": [
+    [
+     3040,
+     4300
+    ],
+    [
+     3700,
+     4300
+    ],
+    [
+     4900,
+     4200
+    ]
+   ]
+  },
+  {
+   "name": "Sinkhole lane",
+   "width_px": 128,
+   "points": [
+    [
+     3040,
+     5300
+    ],
+    [
+     2000,
+     5400
+    ],
+    [
+     1400,
+     5300
+    ]
+   ]
+  },
+  {
+   "name": "Gullet lane",
+   "width_px": 128,
+   "points": [
+    [
+     3072,
+     2300
+    ],
+    [
+     4000,
+     2300
+    ],
+    [
+     4900,
+     2200
+    ]
+   ]
+  },
+  {
+   "name": "Wreck lane",
+   "width_px": 160,
+   "points": [
+    [
+     3072,
+     6150
+    ],
+    [
+     3900,
+     6150
+    ],
+    [
+     4800,
+     6150
+    ]
+   ]
+  },
+  {
+   "name": "West lane",
+   "width_px": 128,
+   "points": [
+    [
+     1500,
+     3640
+    ],
+    [
+     1150,
+     2600
+    ],
+    [
+     900,
+     1700
+    ],
+    [
+     1200,
+     1000
+    ],
+    [
+     1500,
+     550
+    ]
+   ]
+  },
+  {
+   "name": "Copse path",
+   "width_px": 96,
+   "points": [
+    [
+     3072,
+     1400
+    ],
+    [
+     2600,
+     1400
+    ],
+    [
+     2200,
+     1400
+    ]
+   ]
+  },
+  {
+   "name": "Bone Hole path",
+   "width_px": 96,
+   "points": [
+    [
+     3072,
+     900
+    ],
+    [
+     4100,
+     900
+    ],
+    [
+     5100,
+     900
+    ]
+   ]
+  }
+ ],
+ "poi": [
+  {
+   "n": 1,
+   "name": "South Gate",
+   "x": 3072,
+   "y": 7450,
+   "role": "start",
+   "notes": "milestone, notice board"
+  },
+  {
+   "n": 2,
+   "name": "Scarecrow Rows",
+   "x": 850,
+   "y": 6500,
+   "notes": "one scarecrow in a chitin shell"
+  },
+  {
+   "n": 3,
+   "name": "Sinkhole Field",
+   "x": 1400,
+   "y": 5300,
+   "notes": "3 holes, 2 ankhegs, trap C"
+  },
+  {
+   "n": 4,
+   "name": "The Wreck",
+   "x": 4800,
+   "y": 6150,
+   "notes": "crater, 2 carriages, chests 3 and 4"
+  },
+  {
+   "n": 5,
+   "name": "Ribbon Stakes",
+   "x": 3072,
+   "y": 5450,
+   "notes": "chest 6, trap A"
+  },
+  {
+   "n": 6,
+   "name": "Drovers' Well",
+   "x": 900,
+   "y": 4400,
+   "notes": "clues, cover"
+  },
+  {
+   "n": 7,
+   "name": "Orren Farmstead",
+   "x": 4900,
+   "y": 4200,
+   "notes": "farmhouse, barn, hub NPCs"
+  },
+  {
+   "n": 8,
+   "name": "Wet Ditch Hollow",
+   "x": 1200,
+   "y": 3000,
+   "notes": "chests 1 and 2, reeds"
+  },
+  {
+   "n": 9,
+   "name": "The Gullet",
+   "x": 4900,
+   "y": 2200,
+   "notes": "huge sinkhole, rope down to Level 2, trap B"
+  },
+  {
+   "n": 10,
+   "name": "Bone Hole",
+   "x": 5100,
+   "y": 900,
+   "notes": "chest 5"
+  },
+  {
+   "n": 11,
+   "name": "Waystone and Boundary Wall",
+   "x": 900,
+   "y": 1700,
+   "notes": "lore, cover"
+  },
+  {
+   "n": 12,
+   "name": "Ruined Threshing Barn",
+   "x": 1500,
+   "y": 550,
+   "notes": "shelter, ambush cover"
+  },
+  {
+   "n": 13,
+   "name": "Fox Copse",
+   "x": 2200,
+   "y": 1400,
+   "notes": "HIDDEN Escape Shaft"
+  },
+  {
+   "n": 14,
+   "name": "Drovers' Cairn",
+   "x": 3072,
+   "y": 150,
+   "notes": "road runs on north"
+  }
+ ],
+ "traps": [
+  {
+   "id": "A",
+   "name": "False ribbon line",
+   "x": 3072,
+   "y": 5350
+  },
+  {
+   "id": "B",
+   "name": "Gullet rim collapse",
+   "x": 4750,
+   "y": 2330
+  },
+  {
+   "id": "C",
+   "name": "Thin crust over burrow",
+   "x": 1250,
+   "y": 5150
+  }
+ ],
+ "chests": [
+  {
+   "n": 1,
+   "name": "Field crate",
+   "x": 1150,
+   "y": 3150
+  },
+  {
+   "n": 2,
+   "name": "Footlocker",
+   "x": 1300,
+   "y": 2900
+  },
+  {
+   "n": 3,
+   "name": "Merchant chest",
+   "x": 4650,
+   "y": 6250
+  },
+  {
+   "n": 4,
+   "name": "Teamster's strongbox",
+   "x": 4950,
+   "y": 6050
+  },
+  {
+   "n": 5,
+   "name": "Passenger trunk",
+   "x": 5200,
+   "y": 1000
+  },
+  {
+   "n": 6,
+   "name": "Paymaster's cashbox",
+   "x": 3150,
+   "y": 5550
+  }
+ ],
+ "exits": [
+  {
+   "name": "The Gullet",
+   "x": 4900,
+   "y": 2200,
+   "hidden": false,
+   "links": "Level 2 Landing"
+  },
+  {
+   "name": "Escape Shaft",
+   "x": 2200,
+   "y": 1400,
+   "hidden": true,
+   "links": "Level 3 Escape Shaft"
+  }
+ ],
+ "ankhegs": [
+  {
+   "name": "Sinkhole West",
+   "x": 1300,
+   "y": 5200
+  },
+  {
+   "name": "Sinkhole East",
+   "x": 1600,
+   "y": 5400
+  }
+ ],
+ "props": [
+  {
+   "id": "farmhouse",
+   "lib": "house-thatch",
+   "x": 4850,
+   "y": 4150,
+   "w": 640
+  },
+  {
+   "id": "barn",
+   "lib": "barn-timber",
+   "x": 5300,
+   "y": 4350,
+   "w": 640
+  },
+  {
+   "id": "well-farm",
+   "lib": "well-stone",
+   "x": 4500,
+   "y": 4350,
+   "w": 160
+  },
+  {
+   "id": "well-drovers",
+   "lib": "well-stone",
+   "x": 900,
+   "y": 4400,
+   "w": 160
+  },
+  {
+   "id": "gullet",
+   "lib": "sinkhole-xl",
+   "x": 4900,
+   "y": 2200,
+   "w": 900
+  },
+  {
+   "id": "bonehole",
+   "lib": "sinkhole-bones",
+   "x": 5100,
+   "y": 900,
+   "w": 520
+  },
+  {
+   "id": "wreck-crater",
+   "lib": "crater-wreck",
+   "x": 4800,
+   "y": 6150,
+   "w": 1100
+  },
+  {
+   "id": "carriage-1",
+   "lib": "carriage-wrecked-a",
+   "x": 4650,
+   "y": 6150,
+   "w": 360
+  },
+  {
+   "id": "carriage-2",
+   "lib": "carriage-wrecked-b",
+   "x": 5000,
+   "y": 6100,
+   "w": 360
+  },
+  {
+   "id": "sink-1",
+   "lib": "sinkhole-m",
+   "x": 1300,
+   "y": 5200,
+   "w": 380
+  },
+  {
+   "id": "sink-2",
+   "lib": "sinkhole-m",
+   "x": 1600,
+   "y": 5400,
+   "w": 340
+  },
+  {
+   "id": "sink-3",
+   "lib": "sinkhole-s",
+   "x": 1450,
+   "y": 5000,
+   "w": 240
+  },
+  {
+   "id": "scarecrow-chitin",
+   "lib": "scarecrow-chitin",
+   "x": 850,
+   "y": 6500,
+   "w": 200
+  },
+  {
+   "id": "scarecrow-plain",
+   "lib": "scarecrow-plain",
+   "x": 600,
+   "y": 6650,
+   "w": 190
+  },
+  {
+   "id": "stakes",
+   "lib": "stakes-ribbon",
+   "x": 3072,
+   "y": 5450,
+   "w": 420
+  },
+  {
+   "id": "waystone",
+   "lib": "standing-stone",
+   "x": 900,
+   "y": 1700,
+   "w": 200
+  },
+  {
+   "id": "wall-ruin",
+   "lib": "wall-ruin",
+   "x": 1200,
+   "y": 1750,
+   "w": 520
+  },
+  {
+   "id": "threshing-ruin",
+   "lib": "barn-ruin",
+   "x": 1500,
+   "y": 550,
+   "w": 700
+  },
+  {
+   "id": "cairn",
+   "lib": "cairn",
+   "x": 3072,
+   "y": 150,
+   "w": 180
+  },
+  {
+   "id": "milestone",
+   "lib": "milestone",
+   "x": 3260,
+   "y": 7450,
+   "w": 120
+  },
+  {
+   "id": "notice-board",
+   "lib": "notice-board",
+   "x": 2880,
+   "y": 7450,
+   "w": 160
+  },
+  {
+   "id": "copse",
+   "lib": "tree-oak",
+   "x": 2200,
+   "y": 1400,
+   "w": 1,
+   "scatter": {
+    "count": 14,
+    "radius": 260,
+    "kinds": [
+     "tree-oak",
+     "tree-birch",
+     "tree-dead",
+     "bush"
+    ]
+   }
+  },
+  {
+   "id": "reeds-ditch",
+   "lib": "reeds",
+   "x": 1200,
+   "y": 3000,
+   "w": 1,
+   "scatter": {
+    "count": 10,
+    "radius": 220,
+    "kinds": [
+     "reeds",
+     "puddle"
+    ]
+   }
+  },
+  {
+   "id": "road-trees",
+   "lib": "tree-oak",
+   "x": 3072,
+   "y": 6800,
+   "w": 1,
+   "scatter": {
+    "count": 6,
+    "radius": 500,
+    "kinds": [
+     "tree-oak",
+     "tree-birch"
+    ]
+   }
+  }
+ ],
+ "lib_needed": [
+  "house-thatch",
+  "barn-timber",
+  "barn-ruin",
+  "well-stone",
+  "sinkhole-s",
+  "sinkhole-m",
+  "sinkhole-xl",
+  "sinkhole-bones",
+  "crater-wreck",
+  "carriage-wrecked-a",
+  "carriage-wrecked-b",
+  "scarecrow-chitin",
+  "scarecrow-plain",
+  "stakes-ribbon",
+  "standing-stone",
+  "wall-ruin",
+  "cairn",
+  "milestone",
+  "notice-board",
+  "tree-oak",
+  "tree-birch",
+  "tree-dead",
+  "bush",
+  "reeds",
+  "puddle",
+  "boulder-s",
+  "boulder-m",
+  "boulder-l",
+  "boulder-cluster",
+  "haystack",
+  "fence-rail",
+  "fence-gate",
+  "crates",
+  "barrels",
+  "woodpile",
+  "cart-intact",
+  "signpost",
+  "hedge-clump",
+  "stump"
+ ]
+}
