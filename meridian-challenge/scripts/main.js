@@ -4,6 +4,7 @@ import * as C from "./controller.js";
 import { pickSkill } from "./race.js";
 import { ChallengeManager, ChallengeWindow, onSync } from "./ui.js";
 import { SAMPLE_CHALLENGE } from "./sample-challenge.js";
+import { TRESCOTT_CHALLENGE } from "./trescott-challenge.js";
 import { giveRibbon, registerRibbonUse } from "./ribbon.js";
 import * as L from "./library.js";
 import { ChallengeStudio, registerContextMenu } from "./studio.js";
@@ -43,6 +44,7 @@ Hooks.once("ready", () => {
     close: () => C.closeAll(),
     store,
     sample: SAMPLE_CHALLENGE,
+    trescott: TRESCOTT_CHALLENGE,
     get view() { return state.view; },
     get ctl() { return state.ctl; }
   };

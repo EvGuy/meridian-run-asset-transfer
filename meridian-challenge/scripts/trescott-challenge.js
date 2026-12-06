@@ -1,0 +1,92 @@
+// Lord Trescott social challenge (Session 01-07, Part 2). Text approved by Evan 2026-12-04.
+// Shape (never shown to players): Leverage 2 and Trust 1. Status is the wrong currency.
+import { ROLL_MODES } from "./engine.js";
+
+const img = (name) => `modules/meridian-challenge/assets/scenes/${name}.webp`;
+
+export const TRESCOTT_CHALLENGE = {
+  schemaVersion: 1,
+  id: "trescott-deed-on-the-table",
+  name: "Lord Trescott: The Deed on the Table",
+  type: "social",
+  rounds: 3,
+  track: { lanes: [{ key: "T", name: "Trust" }, { key: "S", name: "Status" }, { key: "L", name: "Leverage" }], start: { T: 0, S: 0, L: 1 }, threshold: 3 },
+  hiddenShape: { L: 2, T: 1 },
+  // Final round: shape met is 3 easier, each missing point is 1 harder (both lanes missing is +3).
+  rules: { finalDcMetBonus: -3, finalDcPerShortfall: 1 },
+  shapeHints: {
+    L: "He looks at the crowd every time the paper is named. The paper frightens him, and the town seeing it frightens him more.",
+    T: "He fears the paper in a court, not in the road. Make him say it where Walker's pen can hear."
+  },
+  gmNotes: "Declare to players: 3 rounds, total 3, start T0 / S0 / L1 (the Millstone Deed is on the table). A different PC leads each round; offer Round 3 to Will's player first. Writ offer (once, before Round 3 resolves): handing over the true Trescott Oath-Roll gives Leverage +1 at once; cost is Flag Set 'Trescott Toll'. Insight (free, once per PC): DC 12 and DC 15 give the shape hints. Raise DC here is +2 (the text says +3).",
+  outcomeText: {
+    full: "The handkerchief comes down from his face and stays down. \"Walker,\" he says. \"Strike the fire-geld from your book. And write that the Millstone is Millcross's.\" Her pen moves slowly enough for the crowd to watch it. He climbs toward the carriage without the stool. It takes him two tries. Cowl studies the sky.",
+    partial: "\"The fire-geld is struck,\" he says, and Walker's pen moves. \"The mill, however, will grind Trescott's grain first, until a Crownspire court says otherwise.\" Nobody in the crowd answers. A child holding Cowl's halberd looks up at Cowl.",
+    failure: "He doesn't raise his voice. \"Mayor. Your guests are leaving, and Millcross will keep paying what it has always paid.\" The footmen walk to either side of you and touch no one. A footman sets the strongbox on the road. It takes him two tries. Cowl takes his hat off and does not put it back on.",
+    crisis: "He turns the handkerchief toward Cowl. \"Mayor. The star.\" Cowl looks at the pin for a long moment, unpins it and hands it up. \"Elected twice,\" he says to no one."
+  },
+  startNodeId: "r1",
+  nodes: {
+    r1: {
+      id: "r1", rollMode: ROLL_MODES.INDIVIDUAL, image: img("trescott-r1-deed"),
+      description: "The tube comes out with the Millcross star turned toward the carriage window. For a moment nothing happens. Then the carriage door opens, and the lord climbs down without waiting for the step.\n\nRound 1: Is it real?",
+      options: [
+        { id: "r1-read", label: "Read the seal and the signature", requiresRoll: true, skill: "his", lane: "L", dc: 12, successNodeId: "r2", failureNodeId: "r2",
+          successLine: "The seal held.", failureLine: "A clerk's fancy.", critSuccessLine: "Walker read it aloud.", critFailureLine: "A footman has the tube.",
+          successText: "The seal and the signature hold up.", failureText: "\"A town clerk's fancy.\" The deed does not move him.",
+          critSuccessText: "Walker reads the earlier lord's signature aloud for the whole crossroads. His eyes go to the crowd, not the paper.",
+          critFailureText: "A footman has the tube until Cowl \"trips\" over him and it comes back.",
+          failureTags: ["Raise DC"], critFailureTags: ["Gain Exhaustion (the reader)"], revealsShape: false },
+        { id: "r1-walker", label: "Ask Walker Ysolde to vouch for it", requiresRoll: true, skill: "per", lane: "L", dc: 12, successNodeId: "r2", failureNodeId: "r2",
+          successLine: "The seal held.", failureLine: "A clerk's fancy.", critSuccessLine: "Walker read it aloud.", critFailureLine: "A footman has the tube.",
+          successText: "Walker looks at the seal, then at the lord, and nods once.", failureText: "\"You record facts. That is a rumour with a seal.\"",
+          critSuccessText: "Walker reads the earlier lord's signature aloud for the whole crossroads. His eyes go to the crowd, not the paper.",
+          critFailureText: "A footman has the tube until Cowl \"trips\" over him and it comes back.",
+          failureTags: ["Raise DC"], critFailureTags: ["Gain Exhaustion (the reader)"] }
+      ]
+    },
+    r2: {
+      id: "r2", rollMode: ROLL_MODES.RALLY, image: img("trescott-r2-crowd"),
+      description: "Round 2: Who stands with you? The party presents one position behind a lead speaker while his men stare the town down.",
+      options: [
+        { id: "r2-town", label: "An honest appeal to what the town stands to lose", requiresRoll: true, skill: "per", lane: "T", dc: 13, successNodeId: "r3", failureNodeId: "r3",
+          successLine: "The town listened.", failureLine: "Boots.", critSuccessLine: "Elected twice.", critFailureLine: "Mind the stool.",
+          successText: "The crowd listens, and some of it nods.", failureText: "A few people look at their boots.",
+          critSuccessText: "Cowl takes the star pin off his cloak. \"Elected twice, my lord. Nobody else ran.\" The Mayor's seal opens as a Round 3 option.",
+          critFailureText: "A footman with a stool treads on the speaker's foot.",
+          failureTags: ["Raise DC"], critFailureTags: ["Take Damage 1d4"] },
+        { id: "r2-perform", label: "Speak for them as one voice", requiresRoll: true, skill: "prf", lane: "T", dc: 13, successNodeId: "r3", failureNodeId: "r3",
+          successLine: "The town listened.", failureLine: "Boots.", critSuccessLine: "Elected twice.", critFailureLine: "Mind the stool.",
+          successText: "The crowd listens, and some of it nods.", failureText: "A few people look at their boots.",
+          critSuccessText: "Cowl takes the star pin off his cloak. \"Elected twice, my lord. Nobody else ran.\" The Mayor's seal opens as a Round 3 option.",
+          critFailureText: "A footman with a stool treads on the speaker's foot.",
+          failureTags: ["Raise DC"], critFailureTags: ["Take Damage 1d4"] },
+        { id: "r2-charter", label: "Flash the Crown charter", requiresRoll: true, skill: "itm", lane: "S", dc: 13, successNodeId: "r3", failureNodeId: "r3",
+          successLine: "The town listened.", failureLine: "Boots.", critSuccessLine: "Elected twice.", critFailureLine: "Mind the stool.",
+          successText: "The crowd shifts. He outranks every one of you, and he knows it.", failureText: "A few people look at their boots.",
+          critSuccessText: "Cowl takes the star pin off his cloak. \"Elected twice, my lord. Nobody else ran.\"",
+          critFailureText: "A footman with a stool treads on the speaker's foot.",
+          failureTags: ["Raise DC"], critFailureTags: ["Take Damage 1d4"] }
+      ]
+    },
+    r3: {
+      id: "r3", rollMode: ROLL_MODES.INDIVIDUAL, finalStage: true, image: img("trescott-r3-terms"),
+      description: "Round 3: Terms. One voice against his, in front of the town, until he says it out loud before Walker's ledger.",
+      options: [
+        { id: "r3-word", label: "Make him keep his word, in front of the town", requiresRoll: true, skill: "per", lane: "T", dc: 14, successNodeId: "end", failureNodeId: "end",
+          successLine: "He said it aloud.", failureLine: "He said it quietly.", critSuccessLine: "The pen moved slowly.", critFailureLine: "He corrected your grammar.",
+          successText: "He says it where the whole crossroads can hear.", failureText: "He says it so quietly that Walker has to lean in.",
+          critSuccessText: "He signs in Walker's ledger with the pen where everyone can see it.",
+          critFailureText: "He corrects the speaker's grammar mid-sentence, and he is right.",
+          failureTags: ["Gain Disadvantage (carries into Holt's check)"], critFailureTags: ["Gain Exhaustion"] },
+        { id: "r3-report", label: "Threaten to report him to Crownspire", requiresRoll: true, skill: "itm", lane: "L", dc: 15, successNodeId: "end", failureNodeId: "end",
+          successLine: "He said it aloud.", failureLine: "He said it quietly.", critSuccessLine: "The pen moved slowly.", critFailureLine: "He corrected your grammar.",
+          successText: "He says it where the whole crossroads can hear. Any Intimidation success is a Reputation Drop in Trescott.", failureText: "He says it so quietly that Walker has to lean in.",
+          critSuccessText: "He signs in Walker's ledger with the pen where everyone can see it.",
+          critFailureText: "He corrects the speaker's grammar mid-sentence, and he is right.",
+          failureTags: ["Gain Disadvantage (carries into Holt's check)"], critFailureTags: ["Gain Exhaustion"] }
+      ]
+    },
+    end: { id: "end", image: img("trescott-r3-terms"), description: "Walker's pen stops. Every result: the party gets the caravan strongbox back, and Will is banished.", options: [] }
+  }
+};

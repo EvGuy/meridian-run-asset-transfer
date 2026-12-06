@@ -139,7 +139,8 @@ export function shapeShortfall(seq, run) {
  * DC breakdown. `visible` mods are shown to players; `hidden` ones (the final-stage
  * shape modifier) would leak the shape requirement, so only the GM sees those.
  */
-export function effectiveDc(seq, run, node, option, cfg = DEFAULTS) {
+export function effectiveDc(seq, run, node, option, cfgIn = DEFAULTS) {
+  const cfg = seq.rules ? { ...cfgIn, ...seq.rules } : cfgIn;   // a sequence may override the tunable numbers
   const visible = [];
   const hidden = [];
   if (run.dcMod) visible.push({ label: "Raised by consequence", value: run.dcMod });
