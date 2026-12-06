@@ -8,7 +8,12 @@ const FLAG = "challenge";
 const FOLDER_NAME = "Challenges";
 
 export const allDocs = () => game.journal.filter((j) => j.getFlag(MODULE_ID, FLAG));
-export const dataOf = (doc) => normalizeChallenge(doc.getFlag(MODULE_ID, FLAG));
+/** A stored copy with no "what is happening" lines gets the built-in ones when it is read, so it works even if the one-time store update has not run. Nothing the GM wrote is changed. */
+export function withHappening(data) {
+  const built = RACES[data.builtinId ?? data.id];
+  return (built && addHappening(data, built)) || data;
+}
+export const dataOf = (doc) => withHappening(normalizeChallenge(doc.getFlag(MODULE_ID, FLAG)));
 
 /** Find a stored challenge by journal id, challenge id or name. */
 export function findDoc(ref) {

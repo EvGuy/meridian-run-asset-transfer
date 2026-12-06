@@ -34,8 +34,18 @@ test("addHappening fills a stored copy by round title and never touches edited t
 });
 
 import { readFileSync } from "node:fs";
-test("module.json is valid JSON and reads 0.9.1", () => {
+test("module.json is valid JSON and reads 0.9.2", () => {
   const m = JSON.parse(readFileSync(new URL("../module.json", import.meta.url), "utf8"));
   assert.equal(m.id, "meridian-challenge");
-  assert.equal(m.version, "0.9.1");
+  assert.equal(m.version, "0.9.2");
+});
+
+test("withHappening fills a stored copy at read time and leaves a complete one alone", async () => {
+  const { withHappening } = await import("../scripts/library.js");
+  const stored = normalizeChallenge(structuredClone(RACES["open-bertrude"]));
+  stored.intro.happening = ""; stored.rounds.forEach((r) => { r.happening = ""; });
+  const out = withHappening(stored);
+  assert.ok(out.intro.happening);
+  assert.ok(out.rounds.every((r) => r.happening), "every round, lock rounds included");
+  assert.equal(withHappening(out), out);
 });

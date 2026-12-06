@@ -266,7 +266,7 @@
    (picture whole on the right, never cropped). All sizes in em so the text fit can scale them. */
 .mc-race .mc-happening { font-size: 1.3em; line-height: 1.4; font-weight: 600; color: #2a1d10; margin: 0; padding-left: .6em; border-left: 3px solid #5a1c1c; }
 .mc-race.mc-compact .mc-happening { font-size: 1.1em; line-height: 1.3; }
-.mc-social .mc-card .mc-vote { font-size: 1.1em; padding: .5em .4em; }
+.mc-social .mc-card .mc-vote { font-size: 1.1em; padding: .5em .4em; height: auto; min-height: 0; line-height: 1.3; white-space: normal; text-align: left; align-items: center; overflow: hidden; }
 .mc-social .mc-card .mc-num { font-size: 1em; min-width: 1.6em; }
 .mc-social .mc-card .mc-label { min-width: 0; overflow-wrap: anywhere; }
 .mc-social .mc-card .mc-tag { font-size: .8em; padding: .1em .5em; }
