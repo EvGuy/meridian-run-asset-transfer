@@ -34,10 +34,10 @@ test("addHappening fills a stored copy by round title and never touches edited t
 });
 
 import { readFileSync } from "node:fs";
-test("module.json is valid JSON and reads 0.9.2", () => {
+test("module.json is valid JSON and reads 0.9.3", () => {
   const m = JSON.parse(readFileSync(new URL("../module.json", import.meta.url), "utf8"));
   assert.equal(m.id, "meridian-challenge");
-  assert.equal(m.version, "0.9.2");
+  assert.equal(m.version, "0.9.3");
 });
 
 test("withHappening fills a stored copy at read time and leaves a complete one alone", async () => {

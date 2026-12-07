@@ -72,3 +72,15 @@ test("the opening scene gives no DM-only information", () => {
   const all = JSON.stringify(T.intro) + T.nodes.r1.happening + T.nodes.r2.happening + T.nodes.r3.happening;
   assert.ok(!/shape|Leverage|Trust|Status|hidden|DC \d/i.test(all));
 });
+
+test("0.9.3: every Trescott option says what happened on every result (player line is a full outcome)", async () => {
+  const { TRESCOTT_CHALLENGE: T } = await import("../scripts/trescott-challenge.js");
+  for (const n of Object.values(T.nodes)) for (const o of n.options) {
+    for (const k of ["successLine", "failureLine", "critSuccessLine", "critFailureLine"]) {
+      assert.ok(o[k] && o[k].split(/\s+/).length >= 12, `${o.id} ${k} should be a full outcome sentence`);
+    }
+    const lines = [o.successLine, o.failureLine, o.critSuccessLine, o.critFailureLine];
+    assert.equal(new Set(lines).size, 4, `${o.id} four distinct outcomes`);
+    assert.ok(!/shape|lane|leverage|trust|status/i.test(lines.join(" ")), `${o.id} no hidden-shape words`);
+  }
+});
