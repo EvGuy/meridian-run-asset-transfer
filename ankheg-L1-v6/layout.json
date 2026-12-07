@@ -1,5 +1,5 @@
 {
- "_note": "Level 1 master layout, v6 plan approved by Evan 2026-12-06 6:18 PM ET (live chat). Pixels, origin top-left, north up, 64 px squares. Positions are centers. Ground blocks, props, walls, terrain, chests and exits are all derived from this file. | 2026-12-06: rescaled to 4x4 (6144x6144) by scaling all y by 0.8; positions NOT yet re-mapped to the actual master features.",
+ "_note": "Level 1 master layout, v6 plan approved by Evan 2026-12-06 6:18 PM ET (live chat). Pixels, origin top-left, north up, 64 px squares. Positions are centers. Ground blocks, props, walls, terrain, chests and exits are all derived from this file. | 2026-12-06: re-mapped onto the stitched master ground (x,y in 6144 px map space; lanes 3-10 partly unpainted paths).",
  "size": {
   "w": 6144,
   "h": 6144,
@@ -10,26 +10,26 @@
  },
  "road": {
   "name": "Main road",
-  "width_px": 320,
+  "width_px": 360,
   "centerline": [
    [
-    3072,
+    2980,
     6144
    ],
    [
-    3072,
-    4320
+    2940,
+    4600
    ],
    [
-    3040,
-    2880
+    2980,
+    3080
    ],
    [
-    3072,
-    1440
+    2980,
+    1600
    ],
    [
-    3072,
+    3090,
     0
    ]
   ]
@@ -40,158 +40,206 @@
    "width_px": 160,
    "points": [
     [
-     300,
-     2960
+     840,
+     2060
     ],
     [
-     1500,
-     2912
+     1300,
+     2100
     ],
     [
-     3072,
-     2880
-    ],
-    [
-     4400,
-     2928
-    ],
-    [
-     5800,
-     2960
+     1720,
+     2160
     ]
    ]
   },
   {
    "name": "Farmstead lane",
-   "width_px": 128,
+   "width_px": 160,
    "points": [
     [
-     3040,
-     3440
+     3000,
+     2620
     ],
     [
-     3700,
-     3440
+     3400,
+     2620
     ],
     [
-     4900,
-     3360
+     3750,
+     2600
     ]
    ]
   },
   {
    "name": "Sinkhole lane",
-   "width_px": 128,
-   "points": [
-    [
-     3040,
-     4240
-    ],
-    [
-     2000,
-     4320
-    ],
-    [
-     1400,
-     4240
-    ]
-   ]
-  },
-  {
-   "name": "Gullet lane",
-   "width_px": 128,
-   "points": [
-    [
-     3072,
-     1840
-    ],
-    [
-     4000,
-     1840
-    ],
-    [
-     4900,
-     1760
-    ]
-   ]
-  },
-  {
-   "name": "Wreck lane",
    "width_px": 160,
    "points": [
     [
-     3072,
-     4920
+     2800,
+     3980
     ],
     [
-     3900,
-     4920
+     2400,
+     4000
     ],
     [
-     4800,
-     4920
+     2200,
+     4500
+    ],
+    [
+     1700,
+     4700
+    ],
+    [
+     1360,
+     4900
     ]
    ]
   },
   {
    "name": "West lane",
-   "width_px": 128,
+   "width_px": 160,
    "points": [
     [
-     1500,
-     2912
-    ],
-    [
-     1150,
-     2080
-    ],
-    [
-     900,
-     1360
-    ],
-    [
-     1200,
-     800
+     1400,
+     3300
     ],
     [
      1500,
-     440
+     2800
+    ],
+    [
+     1700,
+     2200
+    ],
+    [
+     2200,
+     1500
+    ],
+    [
+     2400,
+     900
+    ],
+    [
+     2500,
+     860
+    ]
+   ]
+  },
+  {
+   "name": "Gullet lane",
+   "width_px": 160,
+   "points": [
+    [
+     3750,
+     2600
+    ],
+    [
+     4300,
+     2400
+    ],
+    [
+     4900,
+     2200
+    ]
+   ]
+  },
+  {
+   "name": "Wreck lane",
+   "width_px": 140,
+   "points": [
+    [
+     3000,
+     5600
+    ],
+    [
+     3800,
+     5700
+    ],
+    [
+     4600,
+     5800
+    ],
+    [
+     5000,
+     5800
     ]
    ]
   },
   {
    "name": "Copse path",
-   "width_px": 96,
+   "width_px": 140,
    "points": [
     [
-     3072,
-     1120
+     2500,
+     860
     ],
     [
-     2600,
-     1120
+     2100,
+     500
     ],
     [
-     2200,
-     1120
+     1700,
+     240
     ]
    ]
   },
   {
    "name": "Bone Hole path",
-   "width_px": 96,
+   "width_px": 140,
    "points": [
     [
-     3072,
-     720
+     3090,
+     500
     ],
     [
-     4100,
-     720
+     4200,
+     420
     ],
     [
-     5100,
-     720
+     5000,
+     420
+    ],
+    [
+     5750,
+     420
+    ]
+   ]
+  },
+  {
+   "name": "Hollow path",
+   "width_px": 140,
+   "points": [
+    [
+     840,
+     2060
+    ],
+    [
+     500,
+     1800
+    ],
+    [
+     230,
+     1550
+    ]
+   ]
+  },
+  {
+   "name": "Scarecrow path",
+   "width_px": 140,
+   "points": [
+    [
+     1360,
+     4900
+    ],
+    [
+     1200,
+     5200
+    ],
+    [
+     900,
+     5400
     ]
    ]
   }
@@ -200,99 +248,99 @@
   {
    "n": 1,
    "name": "South Gate",
-   "x": 3072,
-   "y": 5960,
+   "x": 3000,
+   "y": 5950,
    "role": "start",
    "notes": "milestone, notice board"
   },
   {
    "n": 2,
    "name": "Scarecrow Rows",
-   "x": 850,
-   "y": 5200,
+   "x": 900,
+   "y": 5400,
    "notes": "one scarecrow in a chitin shell"
   },
   {
    "n": 3,
    "name": "Sinkhole Field",
-   "x": 1400,
-   "y": 4240,
+   "x": 700,
+   "y": 4500,
    "notes": "3 holes, 2 ankhegs, trap C"
   },
   {
    "n": 4,
    "name": "The Wreck",
-   "x": 4800,
-   "y": 4920,
+   "x": 5000,
+   "y": 5800,
    "notes": "crater, 2 carriages, chests 3 and 4"
   },
   {
    "n": 5,
    "name": "Ribbon Stakes",
-   "x": 3072,
-   "y": 4360,
+   "x": 3000,
+   "y": 5000,
    "notes": "chest 6, trap A"
   },
   {
    "n": 6,
    "name": "Drovers' Well",
-   "x": 900,
-   "y": 3520,
+   "x": 2400,
+   "y": 2650,
    "notes": "clues, cover"
   },
   {
    "n": 7,
    "name": "Orren Farmstead",
-   "x": 4900,
-   "y": 3360,
+   "x": 4000,
+   "y": 2350,
    "notes": "farmhouse, barn, hub NPCs"
   },
   {
    "n": 8,
    "name": "Wet Ditch Hollow",
-   "x": 1200,
-   "y": 2400,
+   "x": 230,
+   "y": 1550,
    "notes": "chests 1 and 2, reeds"
   },
   {
    "n": 9,
    "name": "The Gullet",
-   "x": 4900,
-   "y": 1760,
+   "x": 5000,
+   "y": 2100,
    "notes": "huge sinkhole, rope down to Level 2, trap B"
   },
   {
    "n": 10,
    "name": "Bone Hole",
-   "x": 5100,
-   "y": 720,
+   "x": 5800,
+   "y": 500,
    "notes": "chest 5"
   },
   {
    "n": 11,
    "name": "Waystone and Boundary Wall",
-   "x": 900,
-   "y": 1360,
+   "x": 360,
+   "y": 1100,
    "notes": "lore, cover"
   },
   {
    "n": 12,
    "name": "Ruined Threshing Barn",
-   "x": 1500,
-   "y": 440,
+   "x": 700,
+   "y": 300,
    "notes": "shelter, ambush cover"
   },
   {
    "n": 13,
    "name": "Fox Copse",
-   "x": 2200,
-   "y": 1120,
+   "x": 1700,
+   "y": 240,
    "notes": "HIDDEN Escape Shaft"
   },
   {
    "n": 14,
    "name": "Drovers' Cairn",
-   "x": 3072,
+   "x": 3090,
    "y": 120,
    "notes": "road runs on north"
   }
@@ -301,72 +349,72 @@
   {
    "id": "A",
    "name": "False ribbon line",
-   "x": 3072,
-   "y": 4280
+   "x": 3000,
+   "y": 4900
   },
   {
    "id": "B",
    "name": "Gullet rim collapse",
-   "x": 4750,
-   "y": 1864
+   "x": 4850,
+   "y": 2000
   },
   {
    "id": "C",
    "name": "Thin crust over burrow",
-   "x": 1250,
-   "y": 4120
+   "x": 800,
+   "y": 4400
   }
  ],
  "chests": [
   {
    "n": 1,
    "name": "Field crate",
-   "x": 1150,
-   "y": 2520
+   "x": 230,
+   "y": 1650
   },
   {
    "n": 2,
    "name": "Footlocker",
-   "x": 1300,
-   "y": 2320
+   "x": 380,
+   "y": 1500
   },
   {
    "n": 3,
    "name": "Merchant chest",
-   "x": 4650,
-   "y": 5000
+   "x": 4900,
+   "y": 5700
   },
   {
    "n": 4,
    "name": "Teamster's strongbox",
-   "x": 4950,
-   "y": 4840
+   "x": 5150,
+   "y": 5850
   },
   {
    "n": 5,
    "name": "Passenger trunk",
-   "x": 5200,
-   "y": 800
+   "x": 5700,
+   "y": 650
   },
   {
    "n": 6,
    "name": "Paymaster's cashbox",
-   "x": 3150,
-   "y": 4440
+   "x": 3140,
+   "y": 5050
   }
  ],
  "exits": [
   {
    "name": "The Gullet",
-   "x": 4900,
-   "y": 1760,
+   "x": 5000,
+   "y": 2100,
    "hidden": false,
    "links": "Level 2 Landing"
   },
   {
    "name": "Escape Shaft",
-   "x": 2200,
-   "y": 1120,
+   "x": 1700,
+   "y": 240,
    "hidden": true,
    "links": "Level 3 Escape Shaft"
   }
@@ -374,168 +422,168 @@
  "ankhegs": [
   {
    "name": "Sinkhole West",
-   "x": 1300,
-   "y": 4160
+   "x": 650,
+   "y": 4450
   },
   {
    "name": "Sinkhole East",
-   "x": 1600,
-   "y": 4320
+   "x": 900,
+   "y": 4600
   }
  ],
  "props": [
   {
    "id": "farmhouse",
    "lib": "house-thatch",
-   "x": 4850,
-   "y": 3320,
+   "x": 4000,
+   "y": 2300,
    "w": 640
   },
   {
    "id": "barn",
    "lib": "barn-timber",
-   "x": 5300,
-   "y": 3480,
+   "x": 4500,
+   "y": 2550,
    "w": 640
   },
   {
    "id": "well-farm",
    "lib": "well-stone",
-   "x": 4500,
-   "y": 3480,
+   "x": 3750,
+   "y": 2650,
    "w": 160
   },
   {
    "id": "well-drovers",
    "lib": "well-stone",
-   "x": 900,
-   "y": 3520,
+   "x": 2400,
+   "y": 2650,
    "w": 160
   },
   {
    "id": "gullet",
    "lib": "sinkhole-xl",
-   "x": 4900,
-   "y": 1760,
+   "x": 5000,
+   "y": 2100,
    "w": 900
   },
   {
    "id": "bonehole",
    "lib": "sinkhole-bones",
-   "x": 5100,
-   "y": 720,
+   "x": 5800,
+   "y": 500,
    "w": 520
   },
   {
    "id": "wreck-crater",
    "lib": "crater-wreck",
-   "x": 4800,
-   "y": 4920,
+   "x": 5000,
+   "y": 5800,
    "w": 1100
   },
   {
    "id": "carriage-1",
    "lib": "carriage-wrecked-a",
-   "x": 4650,
-   "y": 4920,
+   "x": 4850,
+   "y": 5800,
    "w": 360
   },
   {
    "id": "carriage-2",
    "lib": "carriage-wrecked-b",
-   "x": 5000,
-   "y": 4880,
+   "x": 5200,
+   "y": 5760,
    "w": 360
   },
   {
    "id": "sink-1",
    "lib": "sinkhole-m",
-   "x": 1300,
-   "y": 4160,
+   "x": 650,
+   "y": 4450,
    "w": 380
   },
   {
    "id": "sink-2",
    "lib": "sinkhole-m",
-   "x": 1600,
-   "y": 4320,
+   "x": 950,
+   "y": 4600,
    "w": 340
   },
   {
    "id": "sink-3",
    "lib": "sinkhole-s",
-   "x": 1450,
-   "y": 4000,
+   "x": 800,
+   "y": 4250,
    "w": 240
   },
   {
    "id": "scarecrow-chitin",
    "lib": "scarecrow-chitin",
-   "x": 850,
-   "y": 5200,
+   "x": 900,
+   "y": 5400,
    "w": 200
   },
   {
    "id": "scarecrow-plain",
    "lib": "scarecrow-plain",
    "x": 600,
-   "y": 5320,
+   "y": 5500,
    "w": 190
   },
   {
    "id": "stakes",
    "lib": "stakes-ribbon",
-   "x": 3072,
-   "y": 4360,
+   "x": 3000,
+   "y": 5000,
    "w": 420
   },
   {
    "id": "waystone",
    "lib": "standing-stone",
-   "x": 900,
-   "y": 1360,
+   "x": 360,
+   "y": 1100,
    "w": 200
   },
   {
    "id": "wall-ruin",
    "lib": "wall-ruin",
-   "x": 1200,
-   "y": 1400,
+   "x": 700,
+   "y": 1200,
    "w": 520
   },
   {
    "id": "threshing-ruin",
    "lib": "barn-ruin",
-   "x": 1500,
-   "y": 440,
+   "x": 700,
+   "y": 300,
    "w": 700
   },
   {
    "id": "cairn",
    "lib": "cairn",
-   "x": 3072,
+   "x": 3090,
    "y": 120,
    "w": 180
   },
   {
    "id": "milestone",
    "lib": "milestone",
-   "x": 3260,
-   "y": 5960,
+   "x": 3200,
+   "y": 5950,
    "w": 120
   },
   {
    "id": "notice-board",
    "lib": "notice-board",
-   "x": 2880,
-   "y": 5960,
+   "x": 2800,
+   "y": 5950,
    "w": 160
   },
   {
    "id": "copse",
    "lib": "tree-oak",
-   "x": 2200,
-   "y": 1120,
+   "x": 1700,
+   "y": 240,
    "w": 1,
    "scatter": {
     "count": 14,
@@ -551,8 +599,8 @@
   {
    "id": "reeds-ditch",
    "lib": "reeds",
-   "x": 1200,
-   "y": 2400,
+   "x": 230,
+   "y": 1550,
    "w": 1,
    "scatter": {
     "count": 10,
@@ -566,8 +614,8 @@
   {
    "id": "road-trees",
    "lib": "tree-oak",
-   "x": 3072,
-   "y": 5440,
+   "x": 3300,
+   "y": 5450,
    "w": 1,
    "scatter": {
     "count": 6,
