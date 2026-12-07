@@ -1,0 +1,1017 @@
+[
+ {
+  "lib": "hedge-clump",
+  "x": 281,
+  "y": 111,
+  "w": 260,
+  "center": false
+ },
+ {
+  "lib": "cairn",
+  "x": 3090,
+  "y": 120,
+  "w": 180,
+  "center": false
+ },
+ {
+  "lib": "tree-birch",
+  "x": 5369,
+  "y": 123,
+  "w": 330,
+  "center": false
+ },
+ {
+  "lib": "tree-birch",
+  "x": 5832,
+  "y": 126,
+  "w": 330,
+  "center": false
+ },
+ {
+  "lib": "boulder-l",
+  "x": 5144,
+  "y": 145,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "tree-birch",
+  "x": 1240,
+  "y": 160,
+  "w": 330,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 85,
+  "y": 204,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 1700,
+  "y": 240,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 5614,
+  "y": 242,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "barn-ruin",
+  "x": 700,
+  "y": 300,
+  "w": 700,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 6063,
+  "y": 379,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "outcrop-small",
+  "x": 238,
+  "y": 416,
+  "w": 440,
+  "center": false
+ },
+ {
+  "lib": "sinkhole-bones",
+  "x": 5800,
+  "y": 500,
+  "w": 520,
+  "center": true
+ },
+ {
+  "lib": "boulder-cluster",
+  "x": 1035,
+  "y": 609,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "boulder-s",
+  "x": 1748,
+  "y": 621,
+  "w": 110,
+  "center": false
+ },
+ {
+  "lib": "boulder-s",
+  "x": 1831,
+  "y": 625,
+  "w": 110,
+  "center": false
+ },
+ {
+  "lib": "boulder-cluster",
+  "x": 364,
+  "y": 687,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "boulder-m",
+  "x": 3791,
+  "y": 702,
+  "w": 180,
+  "center": false
+ },
+ {
+  "lib": "hedge-clump",
+  "x": 1658,
+  "y": 726,
+  "w": 260,
+  "center": false
+ },
+ {
+  "lib": "tree-birch",
+  "x": 720,
+  "y": 737,
+  "w": 330,
+  "center": false
+ },
+ {
+  "lib": "boulder-m",
+  "x": 4039,
+  "y": 739,
+  "w": 180,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 122,
+  "y": 753,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "boulder-m",
+  "x": 3673,
+  "y": 764,
+  "w": 180,
+  "center": false
+ },
+ {
+  "lib": "hedge-clump",
+  "x": 2664,
+  "y": 810,
+  "w": 260,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 4217,
+  "y": 827,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 3434,
+  "y": 841,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "clump-autumn",
+  "x": 1881,
+  "y": 860,
+  "w": 820,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 6059,
+  "y": 877,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "clump-copse",
+  "x": 3882,
+  "y": 932,
+  "w": 760,
+  "center": false
+ },
+ {
+  "lib": "boulder-m",
+  "x": 5550,
+  "y": 995,
+  "w": 180,
+  "center": false
+ },
+ {
+  "lib": "boulder-s",
+  "x": 5946,
+  "y": 996,
+  "w": 110,
+  "center": false
+ },
+ {
+  "lib": "outcrop-small",
+  "x": 647,
+  "y": 1013,
+  "w": 440,
+  "center": false
+ },
+ {
+  "lib": "boulder-m",
+  "x": 4887,
+  "y": 1075,
+  "w": 180,
+  "center": false
+ },
+ {
+  "lib": "tree-birch",
+  "x": 6042,
+  "y": 1084,
+  "w": 330,
+  "center": false
+ },
+ {
+  "lib": "outcrop-small",
+  "x": 5837,
+  "y": 1093,
+  "w": 440,
+  "center": false
+ },
+ {
+  "lib": "standing-stone",
+  "x": 360,
+  "y": 1100,
+  "w": 200,
+  "center": false
+ },
+ {
+  "lib": "clump-copse",
+  "x": 3564,
+  "y": 1132,
+  "w": 760,
+  "center": false
+ },
+ {
+  "lib": "wall-ruin",
+  "x": 700,
+  "y": 1200,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "tree-dead",
+  "x": 4912,
+  "y": 1219,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "boulder-s",
+  "x": 4408,
+  "y": 1230,
+  "w": 110,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 3984,
+  "y": 1232,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "clump-copse",
+  "x": 4618,
+  "y": 1257,
+  "w": 760,
+  "center": false
+ },
+ {
+  "lib": "boulder-l",
+  "x": 6089,
+  "y": 1315,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-l",
+  "x": 4299,
+  "y": 1408,
+  "w": 700,
+  "center": false
+ },
+ {
+  "lib": "reeds",
+  "x": 230,
+  "y": 1550,
+  "w": 210,
+  "center": false
+ },
+ {
+  "lib": "hedge-clump",
+  "x": 55,
+  "y": 1994,
+  "w": 260,
+  "center": false
+ },
+ {
+  "lib": "sinkhole-xl",
+  "x": 5000,
+  "y": 2100,
+  "w": 900,
+  "center": true
+ },
+ {
+  "lib": "tree-birch",
+  "x": 6102,
+  "y": 2214,
+  "w": 330,
+  "center": false
+ },
+ {
+  "lib": "hedge-clump",
+  "x": 49,
+  "y": 2293,
+  "w": 260,
+  "center": false
+ },
+ {
+  "lib": "house-thatch",
+  "x": 4000,
+  "y": 2300,
+  "w": 640,
+  "center": false
+ },
+ {
+  "lib": "barn-timber",
+  "x": 4500,
+  "y": 2550,
+  "w": 640,
+  "center": false
+ },
+ {
+  "lib": "well-stone",
+  "x": 3750,
+  "y": 2650,
+  "w": 160,
+  "center": false
+ },
+ {
+  "lib": "well-stone",
+  "x": 2400,
+  "y": 2650,
+  "w": 160,
+  "center": false
+ },
+ {
+  "lib": "boulder-m",
+  "x": 55,
+  "y": 2753,
+  "w": 180,
+  "center": false
+ },
+ {
+  "lib": "outcrop-small",
+  "x": 456,
+  "y": 3078,
+  "w": 440,
+  "center": false
+ },
+ {
+  "lib": "boulder-m",
+  "x": 2311,
+  "y": 3125,
+  "w": 180,
+  "center": false
+ },
+ {
+  "lib": "hedge-clump",
+  "x": 432,
+  "y": 3284,
+  "w": 260,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 626,
+  "y": 3317,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "tree-birch",
+  "x": 5778,
+  "y": 3324,
+  "w": 330,
+  "center": false
+ },
+ {
+  "lib": "outcrop-small",
+  "x": 2197,
+  "y": 3385,
+  "w": 440,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 5013,
+  "y": 3402,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "clump-autumn",
+  "x": 105,
+  "y": 3422,
+  "w": 820,
+  "center": false
+ },
+ {
+  "lib": "tree-birch",
+  "x": 2412,
+  "y": 3457,
+  "w": 330,
+  "center": false
+ },
+ {
+  "lib": "outcrop-small",
+  "x": 5326,
+  "y": 3486,
+  "w": 440,
+  "center": false
+ },
+ {
+  "lib": "boulder-cluster",
+  "x": 2618,
+  "y": 3506,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-l",
+  "x": 6028,
+  "y": 3524,
+  "w": 700,
+  "center": false
+ },
+ {
+  "lib": "boulder-m",
+  "x": 5750,
+  "y": 3573,
+  "w": 180,
+  "center": false
+ },
+ {
+  "lib": "hedge-clump",
+  "x": 45,
+  "y": 3797,
+  "w": 260,
+  "center": false
+ },
+ {
+  "lib": "boulder-l",
+  "x": 6096,
+  "y": 3833,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "boulder-cluster",
+  "x": 5799,
+  "y": 3861,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-l",
+  "x": 5978,
+  "y": 4097,
+  "w": 700,
+  "center": false
+ },
+ {
+  "lib": "boulder-m",
+  "x": 114,
+  "y": 4192,
+  "w": 180,
+  "center": false
+ },
+ {
+  "lib": "sinkhole-s",
+  "x": 800,
+  "y": 4250,
+  "w": 240,
+  "center": true
+ },
+ {
+  "lib": "boulder-s",
+  "x": 57,
+  "y": 4259,
+  "w": 110,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-l",
+  "x": 282,
+  "y": 4329,
+  "w": 700,
+  "center": false
+ },
+ {
+  "lib": "boulder-cluster",
+  "x": 5200,
+  "y": 4352,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "sinkhole-m",
+  "x": 650,
+  "y": 4450,
+  "w": 380,
+  "center": true
+ },
+ {
+  "lib": "clump-copse",
+  "x": 6042,
+  "y": 4465,
+  "w": 760,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 5673,
+  "y": 4476,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "hedge-clump",
+  "x": 5226,
+  "y": 4525,
+  "w": 260,
+  "center": false
+ },
+ {
+  "lib": "tree-birch",
+  "x": 208,
+  "y": 4575,
+  "w": 330,
+  "center": false
+ },
+ {
+  "lib": "sinkhole-m",
+  "x": 950,
+  "y": 4600,
+  "w": 340,
+  "center": true
+ },
+ {
+  "lib": "clump-autumn",
+  "x": 5071,
+  "y": 4740,
+  "w": 820,
+  "center": false
+ },
+ {
+  "lib": "tree-birch",
+  "x": 2375,
+  "y": 4742,
+  "w": 330,
+  "center": false
+ },
+ {
+  "lib": "tree-birch",
+  "x": 2545,
+  "y": 4777,
+  "w": 330,
+  "center": false
+ },
+ {
+  "lib": "boulder-cluster",
+  "x": 5515,
+  "y": 4826,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "clump-copse",
+  "x": 170,
+  "y": 4851,
+  "w": 760,
+  "center": false
+ },
+ {
+  "lib": "boulder-m",
+  "x": 5740,
+  "y": 4855,
+  "w": 180,
+  "center": false
+ },
+ {
+  "lib": "boulder-s",
+  "x": 872,
+  "y": 4962,
+  "w": 110,
+  "center": false
+ },
+ {
+  "lib": "clump-copse",
+  "x": 5965,
+  "y": 4964,
+  "w": 760,
+  "center": false
+ },
+ {
+  "lib": "stakes-ribbon",
+  "x": 3000,
+  "y": 5000,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "boulder-m",
+  "x": 5749,
+  "y": 5030,
+  "w": 180,
+  "center": false
+ },
+ {
+  "lib": "boulder-s",
+  "x": 2157,
+  "y": 5043,
+  "w": 110,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-l",
+  "x": 2422,
+  "y": 5062,
+  "w": 700,
+  "center": false
+ },
+ {
+  "lib": "boulder-s",
+  "x": 294,
+  "y": 5064,
+  "w": 110,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 1006,
+  "y": 5068,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "clump-autumn",
+  "x": 557,
+  "y": 5076,
+  "w": 820,
+  "center": false
+ },
+ {
+  "lib": "clump-copse",
+  "x": 1866,
+  "y": 5097,
+  "w": 760,
+  "center": false
+ },
+ {
+  "lib": "tree-birch",
+  "x": 2192,
+  "y": 5208,
+  "w": 330,
+  "center": false
+ },
+ {
+  "lib": "clump-autumn",
+  "x": 202,
+  "y": 5310,
+  "w": 820,
+  "center": false
+ },
+ {
+  "lib": "boulder-l",
+  "x": 2537,
+  "y": 5310,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "clump-autumn",
+  "x": 5720,
+  "y": 5318,
+  "w": 820,
+  "center": false
+ },
+ {
+  "lib": "boulder-s",
+  "x": 6025,
+  "y": 5348,
+  "w": 110,
+  "center": false
+ },
+ {
+  "lib": "clump-autumn",
+  "x": 1556,
+  "y": 5398,
+  "w": 820,
+  "center": false
+ },
+ {
+  "lib": "scarecrow-chitin",
+  "x": 900,
+  "y": 5400,
+  "w": 200,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 3300,
+  "y": 5450,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "scarecrow-plain",
+  "x": 600,
+  "y": 5500,
+  "w": 190,
+  "center": false
+ },
+ {
+  "lib": "boulder-cluster",
+  "x": 3962,
+  "y": 5521,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-l",
+  "x": 6002,
+  "y": 5575,
+  "w": 700,
+  "center": false
+ },
+ {
+  "lib": "boulder-s",
+  "x": 266,
+  "y": 5609,
+  "w": 110,
+  "center": false
+ },
+ {
+  "lib": "hedge-clump",
+  "x": 5770,
+  "y": 5622,
+  "w": 260,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 5576,
+  "y": 5625,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 79,
+  "y": 5660,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "wagon-wrecked-b",
+  "x": 5200,
+  "y": 5760,
+  "w": 360,
+  "center": false
+ },
+ {
+  "lib": "boulder-m",
+  "x": 5741,
+  "y": 5760,
+  "w": 180,
+  "center": false
+ },
+ {
+  "lib": "crater-wreck",
+  "x": 5000,
+  "y": 5800,
+  "w": 1100,
+  "center": true
+ },
+ {
+  "lib": "carriage-wrecked-a",
+  "x": 4850,
+  "y": 5800,
+  "w": 360,
+  "center": false
+ },
+ {
+  "lib": "clump-copse",
+  "x": 309,
+  "y": 5874,
+  "w": 760,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 917,
+  "y": 5911,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "clump-copse",
+  "x": 5929,
+  "y": 5930,
+  "w": 760,
+  "center": false
+ },
+ {
+  "lib": "milestone",
+  "x": 3200,
+  "y": 5950,
+  "w": 120,
+  "center": false
+ },
+ {
+  "lib": "notice-board",
+  "x": 2800,
+  "y": 5950,
+  "w": 160,
+  "center": false
+ },
+ {
+  "lib": "boulder-m",
+  "x": 75,
+  "y": 5950,
+  "w": 180,
+  "center": false
+ },
+ {
+  "lib": "tree-birch",
+  "x": 2106,
+  "y": 5959,
+  "w": 330,
+  "center": false
+ },
+ {
+  "lib": "boulder-s",
+  "x": 2617,
+  "y": 5972,
+  "w": 110,
+  "center": false
+ },
+ {
+  "lib": "boulder-s",
+  "x": 588,
+  "y": 5987,
+  "w": 110,
+  "center": false
+ },
+ {
+  "lib": "boulder-m",
+  "x": 3347,
+  "y": 5989,
+  "w": 180,
+  "center": false
+ },
+ {
+  "lib": "boulder-s",
+  "x": 5656,
+  "y": 5989,
+  "w": 110,
+  "center": false
+ },
+ {
+  "lib": "hedge-clump",
+  "x": 2257,
+  "y": 6004,
+  "w": 260,
+  "center": false
+ },
+ {
+  "lib": "tree-dead",
+  "x": 3706,
+  "y": 6011,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 1616,
+  "y": 6102,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "boulder-s",
+  "x": 1776,
+  "y": 6116,
+  "w": 110,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 3953,
+  "y": 6124,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-m",
+  "x": 5620,
+  "y": 6138,
+  "w": 520,
+  "center": false
+ },
+ {
+  "lib": "tree-birch",
+  "x": 4692,
+  "y": 6169,
+  "w": 330,
+  "center": false
+ },
+ {
+  "lib": "tree-birch",
+  "x": 4506,
+  "y": 6170,
+  "w": 330,
+  "center": false
+ },
+ {
+  "lib": "tree-birch",
+  "x": 6001,
+  "y": 6183,
+  "w": 330,
+  "center": false
+ },
+ {
+  "lib": "clump-copse",
+  "x": 2446,
+  "y": 6195,
+  "w": 760,
+  "center": false
+ },
+ {
+  "lib": "tree-dead",
+  "x": 1032,
+  "y": 6202,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-l",
+  "x": 535,
+  "y": 6204,
+  "w": 700,
+  "center": false
+ },
+ {
+  "lib": "boulder-l",
+  "x": 4275,
+  "y": 6204,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "tree-oak-l",
+  "x": 3500,
+  "y": 6205,
+  "w": 700,
+  "center": false
+ },
+ {
+  "lib": "boulder-cluster",
+  "x": 1263,
+  "y": 6205,
+  "w": 420,
+  "center": false
+ },
+ {
+  "lib": "clump-autumn",
+  "x": 1977,
+  "y": 6230,
+  "w": 820,
+  "center": false
+ },
+ {
+  "lib": "clump-autumn",
+  "x": 145,
+  "y": 6237,
+  "w": 820,
+  "center": false
+ }
+]
